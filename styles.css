@@ -928,6 +928,90 @@ a:hover {
   border-bottom: none;
 }
 
+/* Compact Swaps Subsection inside Itinerary */
+.swaps-sub {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.swaps-sub-head {
+  margin-bottom: 8px;
+}
+
+.swaps-sub-head h3 {
+  margin: 0 0 2px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.swaps-sub-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tabs-bar-compact {
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.tabs-bar-compact .tab-btn {
+  font-size: 0.76rem;
+  padding: 5px 11px;
+  min-height: 30px;
+}
+
+.swaps-compact .swap-grid,
+.swaps-compact .swap-grid-2 {
+  gap: 8px;
+}
+
+.swaps-compact .swap-card {
+  padding: 11px 12px;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.swaps-compact .swap-card h3 {
+  font-size: 0.86rem;
+}
+
+.swaps-compact .swap-card p,
+.swaps-compact .swap-card ul {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.swaps-compact .swap-card li {
+  margin-bottom: 2px;
+}
+
+.swaps-compact .swap-card-footer {
+  padding-top: 4px;
+  gap: 5px;
+}
+
+.swaps-compact .btn-sm {
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  min-height: 28px;
+}
+
+.swaps-compact .card {
+  padding: 10px 12px;
+}
+
+.swaps-compact .dropped-table {
+  font-size: 0.78rem;
+}
+
+.swaps-compact .dropped-table th,
+.swaps-compact .dropped-table td {
+  padding: 6px 8px;
+}
+
 /* Toggle Switch */
 .toggle-row {
   display: flex;
@@ -1548,7 +1632,7 @@ a:hover {
     bottom: 0;
     z-index: 1000;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -1563,7 +1647,7 @@ a:hover {
     justify-content: center;
     gap: 2px;
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     font-weight: 600;
     padding: 4px 2px;
     border-radius: 8px;
@@ -1571,8 +1655,8 @@ a:hover {
   }
 
   .mobile-bottom-nav a svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.9;

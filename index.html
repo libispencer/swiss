@@ -11,7 +11,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261228f" />
+  <link rel="stylesheet" href="styles.css?v=20261228g" />
 </head>
 <body>
   <header class="site-header">
@@ -27,8 +27,7 @@
       <nav class="top-nav" aria-label="Main navigation">
         <a href="#bookings" data-page-link="bookings" class="active">Bookings</a>
         <a href="#map" data-page-link="map">Map</a>
-        <a href="#days" data-page-link="days">Days</a>
-        <a href="#swaps" data-page-link="swaps">Swaps</a>
+        <a href="#itinerary" data-page-link="itinerary">Itinerary</a>
         <a href="#budget" data-page-link="budget">Budget</a>
         <a href="#pack" data-page-link="pack">Pack</a>
       </nav>
@@ -110,7 +109,7 @@
     </section>
 
     <!-- Day-by-Day Itinerary Page -->
-    <section id="itinerary" class="section page-view" data-page="days">
+    <section id="itinerary" class="section page-view" data-page="itinerary">
       <div class="section-head">
         <div>
           <h2>Itinerary</h2>
@@ -123,26 +122,21 @@
       </div>
 
       <div class="itinerary-list" id="itinerary-list"></div>
-    </section>
 
-    <!-- Swaps & Decision Options Page -->
-    <section id="swaps" class="section page-view" data-page="swaps">
-      <div class="section-head">
-        <div>
-          <h2>Swaps &amp; Decisions</h2>
-          <p class="section-desc">Flexible backups, weather rules, thrill toggles, and dropped ideas.</p>
+      <div id="swaps" class="swaps-sub">
+        <div class="swaps-sub-head">
+          <h3>Swaps &amp; Backups</h3>
+          <p>Flexible plans, weather rules, thrill toggles, and dropped ideas.</p>
         </div>
+        <div class="tabs-bar tabs-bar-compact" role="tablist" aria-label="Swap option categories">
+          <button class="tab-btn active" data-tab="thu10" role="tab" aria-selected="true">Thu 10 Jun</button>
+          <button class="tab-btn" data-tab="weather" role="tab" aria-selected="false">Weather</button>
+          <button class="tab-btn" data-tab="rain" role="tab" aria-selected="false">Rain</button>
+          <button class="tab-btn" data-tab="thrills" role="tab" aria-selected="false">Thrills</button>
+          <button class="tab-btn" data-tab="dropped" role="tab" aria-selected="false">Dropped</button>
+        </div>
+        <div class="tab-panel-container swaps-compact" id="swaps-panel"></div>
       </div>
-
-      <div class="tabs-bar" role="tablist" aria-label="Swap option categories">
-        <button class="tab-btn active" data-tab="thu10" role="tab" aria-selected="true">Thu 10 Jun</button>
-        <button class="tab-btn" data-tab="weather" role="tab" aria-selected="false">Weather</button>
-        <button class="tab-btn" data-tab="rain" role="tab" aria-selected="false">Rain</button>
-        <button class="tab-btn" data-tab="thrills" role="tab" aria-selected="false">Thrills</button>
-        <button class="tab-btn" data-tab="dropped" role="tab" aria-selected="false">Dropped</button>
-      </div>
-
-      <div class="tab-panel-container" id="swaps-panel"></div>
     </section>
 
     <!-- Budget & Checklists Page -->
@@ -276,13 +270,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
       <span>Map</span>
     </a>
-    <a href="#days" data-page-link="days">
+    <a href="#itinerary" data-page-link="itinerary">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      <span>Days</span>
-    </a>
-    <a href="#swaps" data-page-link="swaps">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
-      <span>Swaps</span>
+      <span>Itinerary</span>
     </a>
     <a href="#budget" data-page-link="budget">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.8-1.4-1.3-2.5-1.3-1.5 0-2.5.8-2.5 1.9 0 1.2 1 1.6 2.5 1.9 1.6.3 2.6.8 2.6 2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.7-1.4M12 6.8v10.4"/></svg>
@@ -316,7 +306,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261228f"></script>
-  <script src="app.js?v=20261228f"></script>
+  <script src="data.js?v=20261228g"></script>
+  <script src="app.js?v=20261228g"></script>
 </body>
 </html>

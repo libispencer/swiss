@@ -27,10 +27,11 @@
     _migratedNightsBooked: true
   };
 
-  const VALID_PAGES = ["bookings", "map", "days", "swaps", "budget", "pack"];
+  const VALID_PAGES = ["bookings", "map", "itinerary", "budget", "pack"];
   const LEGACY_HASH_MAP = {
     "map-section": "map",
-    itinerary: "days",
+    days: "itinerary",
+    swaps: "itinerary",
     packing: "pack"
   };
 
