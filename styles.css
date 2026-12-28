@@ -844,6 +844,103 @@ a:hover {
   margin-top: 10px;
 }
 
+/* Nested Collapsible Guide Inside a Day Card */
+.day-collapsible {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.day-collapsible summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  font-size: 0.84rem;
+}
+
+.day-collapsible summary::-webkit-details-marker {
+  display: none;
+}
+
+.day-collapsible-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.day-collapsible-head strong {
+  color: var(--text);
+  font-size: 0.84rem;
+}
+
+.day-collapsible-head span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.day-collapsible-chevron {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.day-collapsible[open] .day-collapsible-chevron {
+  transform: rotate(180deg);
+}
+
+.day-collapsible-body {
+  padding: 11px 13px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.81rem;
+}
+
+.day-collapsible-note {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 0.79rem;
+}
+
+.day-collapsible-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.day-collapsible-item-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.day-collapsible-list li p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.79rem;
+  line-height: 1.42;
+}
+
+.day-collapsible-tip {
+  margin: 9px 0 0;
+  padding: 8px 10px;
+  background: var(--alpine-soft);
+  color: var(--alpine-dark);
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
 /* Swaps */
 .swap-grid {
   display: grid;

@@ -314,14 +314,27 @@ window.TRIP_DATA = {
         "Plan A: 10-min bus to Ballenberg Swiss Open-Air Museum (3–4 hrs outdoors) + 25-min Brunngasse chalet stroll.",
         "Plan B (no boat): 15-min bus to Giessbach Falls, walk behind waterfalls, hike ~5 km Giessbach→Brienz lakeside trail.",
         "Arrive Lucerne (Appartements Hofquartier) ~15:00–15:30 (5.5+ hrs before ~21:00 Shavuot candle lighting). Set up Eruv Tavshilin!",
-        "Optional 16:00–19:30 souvenir & photo loop right from Hofquartier (Thursday Abendverkauf — many shops open until 20:00–21:00): Hertensteinstrasse → Weggisgasse → Hirschenplatz (Victorinox custom knife engraving) → Weinmarkt → Kornmarkt → Kapellgasse → Schwanenplatz (+ Coop Löwencenter open until 21:00)."
+        "Optional 16:00–19:30 Old Town souvenir & photo walk (Thursday late shopping until 20:00–21:00) — expand the street & shop guide below."
       ],
       links: [
         { label: "Ballenberg Museum", url: "https://ballenberg.ch/en/" },
         { label: "Giessbach Falls", url: "https://www.giessbach.ch/en/" },
         { label: "Old Town Loop (Maps)", url: "https://www.google.com/maps/search/?api=1&query=Hirschenplatz+Lucerne" },
         { label: "SBB Timetable", url: "https://www.sbb.ch/en" }
-      ]
+      ],
+      collapsible: {
+        title: "🛍️ Lucerne Old Town Souvenir Walk (Streets & Shops)",
+        subtitle: "16:00–20:30 · starts 4 min from Hofquartier",
+        note: "The main stops below are pedestrian streets & squares in walking order, with standout shops noted inside them:",
+        items: [
+          { place: "Hertensteinstrasse", kind: "Street", detail: "Lively pedestrian street (~4 min from Hofquartier) lined with local specialty stores and Swiss staples." },
+          { place: "Weggisgasse", kind: "Street", detail: "Heart of Old Town shopping (watches, jewelry, gifts). Standout shop: Schweizer Heimatwerk for authentic Swiss crafts, textiles & wooden keepsakes." },
+          { place: "Hirschenplatz", kind: "Square", detail: "Standout shop: Victorinox Flagship (Hirschenplatz 12) — build your own Swiss Army Knife and get it custom-engraved on the spot." },
+          { place: "Weinmarkt & Kornmarkt", kind: "Squares", detail: "Lucerne's prettiest painted fresco squares with smaller independent boutiques and great golden-hour photos." },
+          { place: "Kapellgasse → Kapellplatz → Schwanenplatz", kind: "Street & Squares", detail: "Classic souvenir shops right by Chapel Bridge, then a ~7-min walk back along the lakefront to Hofquartier." }
+        ],
+        tip: "Timing tip: Hit Victorinox & small boutiques first (~16:00–18:30). Larger Old Town shops & Coop Löwencenter (3–4 min from Hofquartier) stay open until 20:00–21:00 on Thursdays (Abendverkauf). Most shops close Sundays."
+      }
     },
     {
       dayNum: 6,

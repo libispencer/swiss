@@ -689,6 +689,32 @@
                   <div><strong>🌤️ Tip / Weather:</strong> ${escapeHtml(day.weatherNote)}</div>
                 </div>
               </div>
+              ${day.collapsible ? `
+                <details class="day-collapsible">
+                  <summary>
+                    <div class="day-collapsible-head">
+                      <strong>${escapeHtml(day.collapsible.title)}</strong>
+                      <span>${escapeHtml(day.collapsible.subtitle)}</span>
+                    </div>
+                    <span class="day-collapsible-chevron" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="day-collapsible-body">
+                    <p class="day-collapsible-note">${escapeHtml(day.collapsible.note)}</p>
+                    <ol class="day-collapsible-list">
+                      ${day.collapsible.items.map((item) => `
+                        <li>
+                          <div class="day-collapsible-item-head">
+                            <strong>${escapeHtml(item.place)}</strong>
+                            <span class="badge badge-neutral">${escapeHtml(item.kind)}</span>
+                          </div>
+                          <p>${escapeHtml(item.detail)}</p>
+                        </li>
+                      `).join("")}
+                    </ol>
+                    ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
+                  </div>
+                </details>
+              ` : ""}
             </div>
           </article>
         `;
