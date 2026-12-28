@@ -870,13 +870,13 @@
     if (calc.remaining >= 0) {
       remCell.textContent = `+${fmtUsd(calc.remaining)} buffer`;
       remRow.classList.remove("over");
-      badge.textContent = `${fmtUsd(calc.remaining)} under $5,500 cap`;
+      badge.textContent = `${fmtUsd(calc.remaining)} under ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = calc.remaining < 180 ? "badge badge-warn" : "badge badge-success";
       if (calc.remaining < 180) fill.classList.add("near-cap");
     } else {
       remCell.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
       remRow.classList.add("over");
-      badge.textContent = `${fmtUsd(Math.abs(calc.remaining))} over $5,500 cap`;
+      badge.textContent = `${fmtUsd(Math.abs(calc.remaining))} over ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = "badge badge-danger";
       fill.classList.add("over-cap");
     }
