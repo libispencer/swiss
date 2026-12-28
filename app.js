@@ -683,9 +683,9 @@
                 </div>
                 <div class="day-info-box">
                   <div><strong>Tags:</strong> ${day.badges.map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join(" ")}</div>
-                  <div><strong>Transit:</strong> ${escapeHtml(day.transit)}</div>
-                  <div><strong>Est. Cost:</strong> ${escapeHtml(day.costEst)}</div>
-                  <div><strong>Tip / Weather:</strong> ${escapeHtml(day.weatherNote)}</div>
+                  <div><strong>🚆 Transit:</strong> ${escapeHtml(day.transit)}</div>
+                  <div><strong>💰 Est. Cost:</strong> ${escapeHtml(day.costEst)}</div>
+                  <div><strong>🌤️ Tip / Weather:</strong> ${escapeHtml(day.weatherNote)}</div>
                 </div>
               </div>
             </div>
