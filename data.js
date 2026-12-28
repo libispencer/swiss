@@ -184,8 +184,9 @@ window.TRIP_DATA = {
     { id: "giessbach", name: "Giessbach Falls", coords: [46.7347, 8.0241], group: "optional", badge: "W", day: "Thu 10 Jun (Plan B, no boat)", desc: "15-min bus from Brienz to walk behind 14-tier waterfalls + hike ~5 km Giessbach→Brienz trail.", links: [{ label: "Giessbach", url: "https://www.giessbach.ch/en/" }] },
     { id: "lungern", name: "Lake Lungern", coords: [46.7867, 8.1575], group: "optional", badge: "L", day: "Thu 10 Jun (Plan C)", desc: "Emerald-green alpine lake with flat peaceful shoreline walk right on the Brienz→Lucerne train line.", links: [{ label: "SBB Timetable", url: "https://www.sbb.ch/en" }] },
     { id: "lucerne", name: "Lucerne — Hofquartier (Base 2)", coords: [47.0558, 8.3133], group: "base", badge: "2", day: "Thu 10 – Tue 15 Jun (5 nights)", desc: "Appartements Hofquartier (CHF 1,126 Genius · 9.3/10). 17 min Chabad, 20 min Shul (no eruv), 13 min Luzern Bhf.", links: [{ label: "Hofquartier", url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF" }, { label: "Chabad Lucerne", url: "https://www.chabadluzern.com" }] },
-    { id: "titlis", name: "Mt. Titlis (Engelberg)", coords: [46.7720, 8.4378], group: "base2", badge: "M", day: "Sun 13 Jun (flex)", desc: "Rotating cable car (08:30–17:00, last up 15:30), Cliff Walk, Glacier Cave & Ice Flyer. ~45 min direct from Luzern Bhf!", links: [{ label: "Mt. Titlis", url: "https://www.titlis.ch/en" }] },
-    { id: "stoos", name: "Stoos Ridge (Klingenstock–Fronalpstock)", coords: [46.9688, 8.6373], group: "base2", badge: "S", day: "Mon 14 Jun (flex finale)", desc: "Klingenstock chairlift opens Sat 12 June 2027! Iconic panoramic ridge hike (~1h15–1h25 from Lucerne).", links: [{ label: "Stoos", url: "https://www.stoos.ch/en" }] }
+    { id: "titlis", name: "Mt. Titlis (Engelberg)", coords: [46.7720, 8.4378], group: "base2", badge: "M", day: "Mon 14 Jun (weather-flex)", desc: "Rotating cable car (08:30–17:00, last up 15:30), Cliff Walk, Glacier Cave & Ice Flyer. ~45 min direct from Luzern Bhf!", links: [{ label: "Mt. Titlis", url: "https://www.titlis.ch/en" }] },
+    { id: "glasi", name: "Glasi Hergiswil (Glassworks)", coords: [46.9834, 8.3125], group: "base2", badge: "G", day: "Mon 14 Jun afternoon (closed Sun)", desc: "Live Swiss glassblowing, museum (CHF 7), glass labyrinth (CHF 5) & optional blow-your-own ball (CHF 20). 3-min walk from Hergiswil station (right on the Engelberg → Luzern train line; Mon–Fri 09:00–17:00, lunch pause 13:00–13:30).", links: [{ label: "Glasi Hergiswil", url: "https://www.glasi.ch/en/" }] },
+    { id: "stoos", name: "Stoos Ridge (Klingenstock–Fronalpstock)", coords: [46.9688, 8.6373], group: "base2", badge: "S", day: "Sun 13 Jun (weather-flex)", desc: "Klingenstock chairlift opens Sat 12 June 2027! Iconic panoramic ridge hike (~1h15–1h25 from Lucerne).", links: [{ label: "Stoos", url: "https://www.stoos.ch/en" }] }
   ],
 
   routePolyline: [
@@ -372,21 +373,21 @@ window.TRIP_DATA = {
       weekday: "Day 8",
       base: "Base 2 · Lucerne",
       cardType: "normal",
-      title: "❄️🚠 Mt. Titlis (Glacier, Cliff Walk & Ice Flyer)",
-      summary: "Direct ~45-min train from Luzern Bhf to Engelberg! Cable cars 08:30–17:00 (last up 15:30).",
-      badges: ["Weather-Flex (Sun–Mon)", "Direct Train"],
-      transit: "Luzern Bhf → Engelberg: ~43–45 min direct (Zentralbahn IR42)",
-      costEst: "Cable car ~CHF 51–55/p (Half Fare) · Ice Flyer optional",
-      weatherNote: "Early start for crisp glacier visibility before clouds build. Swap with Stoos Ridge if Sunday looks clearer for hiking.",
-      mapPinId: "titlis",
+      title: "⛰️🥾 Stoos Ridge Hike (Klingenstock → Fronalpstock)",
+      summary: "Iconic panoramic ridge hike (Klingenstock opens Sat 12 Jun) — swap with Mon if weather looks clearer!",
+      badges: ["Weather-Flex (Sun–Mon)", "Opens Sat 12 Jun"],
+      transit: "Luzern Bhf → Schwyz → Bus 501 → Stoosbahn (~1h15–1h25)",
+      costEst: "Stoos Peak Experience ~CHF 30–35/p (Half Fare)",
+      weatherNote: "Check live Stoos webcam & trail status Saturday night after Havdalah (~22:15) — ridge trails need dry, clear conditions; swap Sun/Mon freely if Monday looks better.",
+      mapPinId: "stoos",
       highlights: [
-        "13-min walk to Luzern Bhf → direct ~45-min Zentralbahn train to Engelberg.",
-        "Includes Titlis Cliff Walk suspension bridge & Glacier Cave.",
-        "Ice Flyer chairlift operates 09:30–16:00, weather permitting."
+        "Unlocked by the 6–15 June dates (Klingenstock chairlift opens Sat 12 June 2027) — and putting Stoos on Sunday frees Monday afternoon for Glasi Hergiswil (closed Sundays).",
+        "Steepest funicular (gentle seated ride!) + chairlift to Klingenstock → ~2.5-hr ridge hike with 360° lake & alpine views to Fronalpstock.",
+        "Check weather/webcams Saturday night after Havdalah (~22:15) — swap with Mt. Titlis on Monday if Monday has clearer hiking skies."
       ],
       links: [
-        { label: "Mt. Titlis Official", url: "https://www.titlis.ch/en" },
-        { label: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=Titlis+Engelberg" }
+        { label: "Stoos Official", url: "https://www.stoos.ch/en" },
+        { label: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=Stoos+Fronalpstock" }
       ]
     },
     {
@@ -395,21 +396,22 @@ window.TRIP_DATA = {
       weekday: "Day 9",
       base: "Base 2 · Lucerne",
       cardType: "normal",
-      title: "⛰️🥾 Stoos Ridge Hike (Klingenstock → Fronalpstock)",
-      summary: "Iconic panoramic ridge hike — unlocked by shifting to 6–15 June! Your Peak-End finale.",
-      badges: ["Peak-End Finale", "Weather-Flex (Sun–Mon)"],
-      transit: "Luzern Bhf → Schwyz → Bus 501 → Stoosbahn (~1h15–1h25)",
-      costEst: "Stoos Peak Experience ~CHF 30–35/p (Half Fare)",
-      weatherNote: "Check Stoos webcam & trail status before leaving — ridge trails require dry, safe conditions.",
-      mapPinId: "stoos",
+      title: "❄️🚠 Mt. Titlis + 🔥 Glasi Hergiswil (Glassworks)",
+      summary: "Early Titlis cable car (08:30), then hop off the return train right at Hergiswil (~14:30–16:30) for live glassblowing!",
+      badges: ["Weather-Flex (Sun–Mon)", "Direct Train", "Glasi Open Mon"],
+      transit: "Luzern Bhf → Engelberg (~45 min direct IR42) → hop off at Hergiswil (~34 min) → 10 min to Luzern",
+      costEst: "Titlis ~CHF 51–55/p (Half Fare) · Glasi CHF 7 museum / CHF 5 labyrinth / CHF 20 ball",
+      weatherNote: "Check Titlis webcams early for clear glacier views before clouds build. Note: Glasi is closed Sundays (Mon–Fri 09:00–17:00, glassblower lunch break 13:00–13:30) — if you swap Titlis to Sunday for weather, Glasi can still fit Monday afternoon after an early Stoos start.",
+      mapPinId: "titlis",
       highlights: [
-        "Unlocked specifically by the 6–15 June dates (Klingenstock opens Sat 12 June 2027).",
-        "Steepest funicular (gentle seated ride!) + chairlift to Klingenstock → ~2.5-hr ridge hike with 360° lake & alpine views to Fronalpstock.",
-        "Return to Lucerne for a calm final dinner & easy packing before Tuesday morning."
+        "Early start: 13-min walk to Luzern Bhf → direct ~45-min train to Engelberg for the 08:30 Mt. Titlis cable car, Cliff Walk, Glacier Cave & Ice Flyer (09:30–16:00).",
+        "Finish Titlis ~13:00–13:30 → ride the Engelberg→Luzern train straight to Hergiswil (~34 min, 3-min walk to Glasi — zero detour!).",
+        "Spend ~14:30–16:30 at Glasi Hergiswil watching live glassblowing (until 17:00), museum & glass labyrinth, then 10-min train back to Lucerne for your final evening & packing."
       ],
       links: [
-        { label: "Stoos Official", url: "https://www.stoos.ch/en" },
-        { label: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=Stoos+Fronalpstock" }
+        { label: "Mt. Titlis Official", url: "https://www.titlis.ch/en" },
+        { label: "Glasi Hergiswil", url: "https://www.glasi.ch/en/" },
+        { label: "Google Maps", url: "https://www.google.com/maps/search/?api=1&query=Titlis+Engelberg" }
       ]
     },
     {
@@ -486,9 +488,9 @@ window.TRIP_DATA = {
       title: "Base 2 Flexibility (Sun 13 – Mon 14 June)",
       badge: "2-Day Swap Pool",
       rules: [
-        "Stoos Ridge needs dry, safe visibility — check the live Stoos webcam Saturday night after Havdalah (~22:15).",
-        "Mt. Titlis is fantastic on clear mornings (08:30–11:30 before summit clouds build). Swap Sun/Mon freely so the clearest hiking day lands on Stoos Ridge!",
-        "Zero pre-booking on either lift, so swapping costs nothing."
+        "Default order is Sun = Stoos Ridge / Mon = Mt. Titlis + Glasi Hergiswil (because Glasi is closed Sundays and sits right on the Engelberg → Luzern train line).",
+        "Always check live webcams Saturday night after Havdalah (~22:15): Stoos Ridge needs dry, safe visibility, and Mt. Titlis is sharpest early (08:30–11:30 before summit clouds build).",
+        "Swap Sun/Mon freely whenever weather favors Stoos on Monday — with an early Stoos start, the 10-min hop from Luzern Bhf to Glasi still fits before 17:00. Zero pre-booking on any of these, so swapping costs nothing."
       ]
     }
   ],
@@ -497,7 +499,7 @@ window.TRIP_DATA = {
     { title: "Ballenberg Open-Air Museum", desc: "Historic indoor chalets & craft workshops — great mixed/rain option (10:00–17:00).", url: "https://ballenberg.ch/en/" },
     { title: "Aare Gorge", desc: "Sheltered limestone canyon walls with dramatic roaring water even in steady rain.", url: "https://aareschlucht.ch/en" },
     { title: "Trümmelbach Falls", desc: "Entirely inside the mountain rock face — rain makes the glacial falls even louder!", url: "https://www.truemmelbachfaelle.ch/e/" },
-    { title: "Glasi Hergiswil (Glassworks)", desc: "Right next to Stans (Mon–Fri 09:00–17:00, closed Sunday) — interactive glassblowing & museum.", url: "https://www.glasi.ch/en/" }
+    { title: "Glasi Hergiswil (Glassworks)", desc: "10 min by train from Luzern Bhf right on the Mt. Titlis line (Mon–Fri 09:00–17:00, closed Sunday) — live glassblowing, museum (CHF 7) & glass labyrinth (CHF 5).", url: "https://www.glasi.ch/en/" }
   ],
 
   optionalThrills: [
