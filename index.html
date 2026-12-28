@@ -11,12 +11,12 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261228e" />
+  <link rel="stylesheet" href="styles.css?v=20261228f" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Swiss 2027 home">
+      <a class="brand" href="#bookings" data-page-link="bookings" aria-label="Swiss 2027 home">
         <span class="swiss-cross" aria-hidden="true">+</span>
         <div class="brand-text">
           <h1>Swiss 2027</h1>
@@ -25,15 +25,15 @@
       </a>
 
       <nav class="top-nav" aria-label="Main navigation">
-        <a href="#bookings" data-nav="bookings">Bookings</a>
-        <a href="#map-section" data-nav="map-section">Map</a>
-        <a href="#itinerary" data-nav="itinerary">Days</a>
-        <a href="#swaps" data-nav="swaps">Swaps</a>
-        <a href="#budget" data-nav="budget">Budget</a>
-        <a href="#packing" data-nav="packing">Pack</a>
+        <a href="#bookings" data-page-link="bookings" class="active">Bookings</a>
+        <a href="#map" data-page-link="map">Map</a>
+        <a href="#days" data-page-link="days">Days</a>
+        <a href="#swaps" data-page-link="swaps">Swaps</a>
+        <a href="#budget" data-page-link="budget">Budget</a>
+        <a href="#pack" data-page-link="pack">Pack</a>
       </nav>
 
-      <a class="header-kpi" href="#budget" id="header-budget-kpi">
+      <a class="header-kpi" href="#budget" data-page-link="budget" id="header-budget-kpi">
         <strong class="kpi-value" id="header-total-usd">$5,572</strong>
         <span class="kpi-sub" id="header-budget-pill">$228 left</span>
       </a>
@@ -41,32 +41,31 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Minimal Summary Strip -->
-    <section class="hero-strip" aria-label="Trip summary">
-      <div class="hero-stat">
-        <span class="stat-label">Dates</span>
-        <strong>6–15 June 2027</strong>
-        <small>Shavuot Fri 11 · Shabbat Sat 12</small>
+    <!-- Bookings Page -->
+    <section id="bookings" class="section page-view active" data-page="bookings">
+      <div class="hero-strip" aria-label="Trip summary">
+        <div class="hero-stat">
+          <span class="stat-label">Dates</span>
+          <strong>6–15 June 2027</strong>
+          <small>Shavuot Fri 11 · Shabbat Sat 12</small>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Lodging Pair</span>
+          <strong id="hero-lodging-pair">Studio Regina + Hofquartier</strong>
+          <small id="hero-lodging-cost">CHF 1,913 (~$2,219)</small>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Flights (EL AL)</span>
+          <strong id="hero-flight-summary">LY347 / LY348 · Classic</strong>
+          <small>07:50 → 11:15 · 12:30 → 17:25</small>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label">Booked</span>
+          <strong id="hero-progress">2 / 6 Done</strong>
+          <small>Flights · Bases · Insurance · Pass</small>
+        </div>
       </div>
-      <div class="hero-stat">
-        <span class="stat-label">Lodging Pair</span>
-        <strong id="hero-lodging-pair">Studio Regina + Hofquartier</strong>
-        <small id="hero-lodging-cost">CHF 1,913 (~$2,219)</small>
-      </div>
-      <div class="hero-stat">
-        <span class="stat-label">Flights (EL AL)</span>
-        <strong id="hero-flight-summary">LY347 / LY348 · Classic</strong>
-        <small>07:50 → 11:15 · 12:30 → 17:25</small>
-      </div>
-      <div class="hero-stat">
-        <span class="stat-label">Booked</span>
-        <strong id="hero-progress">0 / 6 Done</strong>
-        <small>Flights · Bases · Insurance · Pass</small>
-      </div>
-    </section>
 
-    <!-- Bookings Section -->
-    <section id="bookings" class="section">
       <div class="section-head">
         <div>
           <h2>Bookings</h2>
@@ -80,8 +79,8 @@
       <div class="bookings-grid" id="bookings-grid"></div>
     </section>
 
-    <!-- Interactive Overview Map Section -->
-    <section id="map-section" class="section">
+    <!-- Interactive Overview Map Page -->
+    <section id="map-section" class="section page-view" data-page="map">
       <div class="section-head">
         <div>
           <h2>Map</h2>
@@ -110,8 +109,8 @@
       </div>
     </section>
 
-    <!-- Day-by-Day Itinerary Section -->
-    <section id="itinerary" class="section">
+    <!-- Day-by-Day Itinerary Page -->
+    <section id="itinerary" class="section page-view" data-page="days">
       <div class="section-head">
         <div>
           <h2>Itinerary</h2>
@@ -126,8 +125,8 @@
       <div class="itinerary-list" id="itinerary-list"></div>
     </section>
 
-    <!-- Swaps & Decision Options Section -->
-    <section id="swaps" class="section">
+    <!-- Swaps & Decision Options Page -->
+    <section id="swaps" class="section page-view" data-page="swaps">
       <div class="section-head">
         <div>
           <h2>Swaps &amp; Decisions</h2>
@@ -146,8 +145,8 @@
       <div class="tab-panel-container" id="swaps-panel"></div>
     </section>
 
-    <!-- Budget & Checklists Section -->
-    <section id="budget" class="section">
+    <!-- Budget & Checklists Page -->
+    <section id="budget" class="section page-view" data-page="budget">
       <div class="section-head">
         <div>
           <h2>Budget</h2>
@@ -221,7 +220,7 @@
           <div class="card checklist-card">
             <div class="card-header-row">
               <h3>Action Timeline</h3>
-              <span class="badge badge-neutral" id="timeline-count">0/6</span>
+              <span class="badge badge-neutral" id="timeline-count">1/6</span>
             </div>
             <div id="checklist-timeline" class="checklist-items"></div>
           </div>
@@ -229,8 +228,8 @@
       </div>
     </section>
 
-    <!-- Expandable Packing & Shopping List Section -->
-    <section id="packing" class="section">
+    <!-- Expandable Packing & Shopping List Page -->
+    <section id="packing" class="section page-view" data-page="pack">
       <div class="section-head">
         <div>
           <h2>Packing &amp; Shopping</h2>
@@ -269,23 +268,27 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <a href="#bookings" data-nav="bookings" class="active">
+    <a href="#bookings" data-page-link="bookings" class="active">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
       <span>Bookings</span>
     </a>
-    <a href="#map-section" data-nav="map-section">
+    <a href="#map" data-page-link="map">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
       <span>Map</span>
     </a>
-    <a href="#itinerary" data-nav="itinerary">
+    <a href="#days" data-page-link="days">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Days</span>
     </a>
-    <a href="#swaps" data-nav="swaps">
+    <a href="#swaps" data-page-link="swaps">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
       <span>Swaps</span>
     </a>
-    <a href="#packing" data-nav="packing">
+    <a href="#budget" data-page-link="budget">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.8-1.4-1.3-2.5-1.3-1.5 0-2.5.8-2.5 1.9 0 1.2 1 1.6 2.5 1.9 1.6.3 2.6.8 2.6 2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.7-1.4M12 6.8v10.4"/></svg>
+      <span>Budget</span>
+    </a>
+    <a href="#pack" data-page-link="pack">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
       <span>Pack</span>
     </a>
@@ -313,7 +316,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261228e"></script>
-  <script src="app.js?v=20261228e"></script>
+  <script src="data.js?v=20261228f"></script>
+  <script src="app.js?v=20261228f"></script>
 </body>
 </html>

@@ -16,14 +16,22 @@
     bookingMeta: {
       flights: { status: "Not Started", confirmation: "", notes: "" },
       insurance: { status: "Not Started", confirmation: "", notes: "" },
-      base1: { status: "Not Started", confirmation: "", notes: "" },
-      base2: { status: "Not Started", confirmation: "", notes: "" },
+      base1: { status: "Booked", confirmation: "", notes: "" },
+      base2: { status: "Booked", confirmation: "", notes: "" },
       half_fare: { status: "Not Started", confirmation: "", notes: "" },
       spring_checks: { status: "Not Started", confirmation: "", notes: "" }
     },
-    checks: {},
+    checks: { t2: true },
     expandedDays: { 1: true, 5: true, 9: true },
-    expandedPacking: { shabbat_gear: true, pantry_pack: true }
+    expandedPacking: { shabbat_gear: true, pantry_pack: true },
+    _migratedNightsBooked: true
+  };
+
+  const VALID_PAGES = ["bookings", "map", "days", "swaps", "budget", "pack"];
+  const LEGACY_HASH_MAP = {
+    "map-section": "map",
+    itinerary: "days",
+    packing: "pack"
   };
 
   let state = loadState();
@@ -39,15 +47,27 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return clone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
-      return {
+      const merged = {
         ...clone(DEFAULT_STATE),
         ...parsed,
         optionalThrills: { ...DEFAULT_STATE.optionalThrills, ...(parsed.optionalThrills || {}) },
         bookingMeta: { ...DEFAULT_STATE.bookingMeta, ...(parsed.bookingMeta || {}) },
-        checks: { ...(parsed.checks || {}) },
+        checks: { ...DEFAULT_STATE.checks, ...(parsed.checks || {}) },
         expandedDays: { ...DEFAULT_STATE.expandedDays, ...(parsed.expandedDays || {}) },
         expandedPacking: { ...DEFAULT_STATE.expandedPacking, ...(parsed.expandedPacking || {}) }
       };
+      if (!parsed._migratedNightsBooked) {
+        merged.bookingMeta.base1 = { ...merged.bookingMeta.base1, status: "Booked" };
+        merged.bookingMeta.base2 = { ...merged.bookingMeta.base2, status: "Booked" };
+        merged.checks.t2 = true;
+        merged._migratedNightsBooked = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      return merged;
     } catch {
       return clone(DEFAULT_STATE);
     }
@@ -596,8 +616,7 @@
   }
 
   function focusPinOnMap(pinId) {
-    const mapSection = document.getElementById("map-section");
-    mapSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    navigateToPage("map");
     if (!mapInstance) return;
 
     if (!markersById[pinId]) {
@@ -611,9 +630,10 @@
     const marker = markersById[pinId];
     if (marker) {
       setTimeout(() => {
+        mapInstance.invalidateSize();
         mapInstance.setView(marker.getLatLng(), 11, { animate: true });
         marker.openPopup();
-      }, 320);
+      }, 250);
     }
   }
 
@@ -1085,24 +1105,45 @@
     });
   }
 
-  function setupScrollSpy() {
-    const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
-    if (!navLinks.length || !("IntersectionObserver" in window)) return;
-    const sectionIds = [...new Set(navLinks.map((a) => a.dataset.nav))];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const id = visible.target.id;
-        navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === id));
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+  function getPageFromHash() {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    const mapped = LEGACY_HASH_MAP[raw] || raw;
+    return VALID_PAGES.includes(mapped) ? mapped : "bookings";
+  }
+
+  function navigateToPage(pageId, { updateHash = true } = {}) {
+    const target = VALID_PAGES.includes(pageId) ? pageId : "bookings";
+    document.querySelectorAll(".page-view[data-page]").forEach((section) => {
+      section.classList.toggle("active", section.dataset.page === target);
+    });
+    document.querySelectorAll("[data-page-link]").forEach((link) => {
+      link.classList.toggle("active", link.dataset.pageLink === target);
+    });
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+      history.pushState(null, "", `#${target}`);
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (target === "map" && mapInstance) {
+      setTimeout(() => {
+        mapInstance.invalidateSize();
+        fitVisibleMarkers();
+      }, 60);
+    }
+  }
+
+  function setupRouter() {
+    document.querySelectorAll("[data-page-link]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateToPage(link.dataset.pageLink);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      navigateToPage(getPageFromHash(), { updateHash: false });
     });
   }
 
@@ -1111,7 +1152,8 @@
     renderItinerary();
     renderSwapsTab();
     wireGlobalEvents();
-    setupScrollSpy();
     initMap();
+    setupRouter();
+    navigateToPage(getPageFromHash(), { updateHash: false });
   });
 })();

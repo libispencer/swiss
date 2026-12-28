@@ -64,7 +64,7 @@ window.TRIP_DATA = {
       cons: ["Compact 20 m² & small bath", "No post-checkout luggage storage (take bags to Brienz!)"],
       url: "https://www.airbnb.com/rooms/29800993?adults=2&check_in=2027-06-06&check_out=2027-06-10&currency=CHF",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Matten+bei+Interlaken+Switzerland",
-      statusTag: "Current Base 1",
+      statusTag: "Booked Base 1",
       declined: false
     }
   ],
@@ -87,7 +87,7 @@ window.TRIP_DATA = {
       cons: ["CHF 1,251 without free Genius login", "No A/C (fan provided); compact bath without exhaust fan"],
       url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Appartements+Hofquartier+Lucerne",
-      statusTag: "Current Base 2",
+      statusTag: "Booked Base 2",
       declined: false
     }
   ],
@@ -127,7 +127,7 @@ window.TRIP_DATA = {
       subtitle: "Matten bei Interlaken · Sun 6 – Thu 10 June",
       deadline: "Free cancel before 1 Jun 2027",
       summaryMeta: "Airbnb · Private bath + kitchenette",
-      defaultStatus: "Not Started",
+      defaultStatus: "Booked",
       notesPrompt: "Confirmation #, tourist tax, check-in details."
     },
     {
@@ -137,7 +137,7 @@ window.TRIP_DATA = {
       subtitle: "Lucerne 6006 · Thu 10 – Tue 15 June · Shavuot + Shabbat",
       deadline: "Free cancel before 5 Jun 2027",
       summaryMeta: "Booking.com · Studio Apt · Full kitchenette",
-      defaultStatus: "Not Started",
+      defaultStatus: "Booked",
       notesPrompt: "Confirmation #, floor/stairs & Shabbat check-in notes."
     },
     {
@@ -625,7 +625,7 @@ window.TRIP_DATA = {
       { id: "sh5", label: "Local tourist tax & Guest Card confirmed + Eruv Tavshilin prep" }
     ],
     timeline: [
-      { id: "t2", label: "Message & lock free-cancellation Base 1 & Base 2 holds" },
+      { id: "t2", label: "All 9 nights booked (Studio Regina + Appartements Hofquartier)" },
       { id: "t3", label: "Book EL AL 6–15 June flights (check Classic + Protect vs Flex)" },
       { id: "t4", label: "Buy Israeli travel/cancellation insurance WITHIN 7 DAYS of flights" },
       { id: "t5", label: "Spring 2027: Check Oeschinensee gondola rules & Grosse Scheidegg bus" },

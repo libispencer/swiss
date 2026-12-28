@@ -236,10 +236,30 @@ a:hover {
   text-overflow: ellipsis;
 }
 
-/* Sections */
+/* Sections & Multi-Page Views */
 .section {
-  padding: 26px 0 6px;
+  padding: 20px 0 6px;
   scroll-margin-top: 66px;
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+  animation: pageFadeIn 0.14s ease;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .section-head {
@@ -1463,7 +1483,7 @@ a:hover {
   }
 
   #overview-map {
-    height: 310px;
+    height: min(62dvh, 520px);
   }
 
   .filter-btn-reset {
@@ -1528,7 +1548,7 @@ a:hover {
     bottom: 0;
     z-index: 1000;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -1543,7 +1563,7 @@ a:hover {
     justify-content: center;
     gap: 2px;
     color: var(--text-muted);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     font-weight: 600;
     padding: 4px 2px;
     border-radius: 8px;
@@ -1551,8 +1571,8 @@ a:hover {
   }
 
   .mobile-bottom-nav a svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.9;
@@ -1588,6 +1608,9 @@ a:hover {
   body {
     background: #fff;
     padding-bottom: 0;
+  }
+  .page-view {
+    display: block !important;
   }
   .day-body,
   .packing-group-body {
