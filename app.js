@@ -7,7 +7,7 @@
   const DEFAULT_STATE = {
     selectedFlightId: "classic",
     selectedBase1Id: "studio_regina",
-    selectedBase2Id: "stans_apt",
+    selectedBase2Id: "hofquartier",
     selectedThuPlan: "plan_a",
     optionalThrills: {
       oeschinensee_coaster: false,
@@ -302,49 +302,29 @@
         </div>
       `;
     } else if (bookingId === "base1" || bookingId === "base2") {
-      const list = bookingId === "base1" ? DATA.base1Options : DATA.base2Options;
-      const selectedId = bookingId === "base1" ? state.selectedBase1Id : state.selectedBase2Id;
-      const selectAttr = bookingId === "base1" ? "data-select-base1" : "data-select-base2";
+      const opt = bookingId === "base1" ? getSelectedBase1() : getSelectedBase2();
+      const datesLabel = bookingId === "base1" ? "Sun 6 – Thu 10 Jun · 4 nights" : "Thu 10 – Tue 15 Jun · 5 nights";
       optionsHtml = `
         <div class="modal-section">
-          <h4>Compare ${bookingId === "base1" ? "Base 1 (Sun 6–Thu 10 Jun · 4 nights)" : "Base 2 (Thu 10–Tue 15 Jun · 5 nights)"} Options</h4>
-          <div class="option-list">
-            ${list
-              .map((opt) => {
-                const isActive = selectedId === opt.id;
-                return `
-                  <div class="option-item ${isActive ? "active-option" : ""} ${opt.declined ? "declined-option" : ""}">
-                    <div class="option-head">
-                      <div>
-                        <h5 class="option-title">${escapeHtml(opt.name)} <span class="badge ${opt.declined ? "badge-danger" : isActive ? "badge-success" : "badge-neutral"}">${opt.declined ? "Declined" : isActive ? "Active" : escapeHtml(opt.statusTag)}</span></h5>
-                        <small style="color:var(--text-muted)">${escapeHtml(opt.area)} · ${escapeHtml(opt.platform)} · ${escapeHtml(opt.rating)}</small>
-                      </div>
-                      <span class="option-price">CHF ${opt.priceChf} (~${fmtUsd(chfToUsd(opt.priceChf))})</span>
-                    </div>
-                    <p class="option-specs">
-                      <strong>Bed/Bath:</strong> ${escapeHtml(opt.bed)} · ${escapeHtml(opt.bathroom)}<br/>
-                      <strong>Kitchen:</strong> ${escapeHtml(opt.kitchen)}<br/>
-                      <strong>Key &amp; Walk:</strong> ${escapeHtml(opt.keyType)} · ${escapeHtml(opt.walkInfo)}<br/>
-                      <strong>Cancel:</strong> <span class="booking-deadline">${escapeHtml(opt.cancelDeadline)}</span>
-                    </p>
-                    <div class="pros-cons">
-                      <div class="pros-box"><strong>Pros:</strong> ${opt.pros.map(escapeHtml).join(" · ")}</div>
-                      <div class="cons-box"><strong>Caveats:</strong> ${opt.cons.map(escapeHtml).join(" · ")}</div>
-                    </div>
-                    <div class="option-actions">
-                      ${
-                        opt.declined
-                          ? `<span class="badge badge-danger">Kept for history only</span>`
-                          : `<button class="btn btn-sm ${isActive ? "btn-secondary" : "btn-primary"}" ${selectAttr}="${escapeHtml(opt.id)}" type="button">${isActive ? "Active Option" : "Set as Active Option"}</button>`
-                      }
-                      <a class="btn btn-sm btn-glacier" href="${escapeHtml(opt.url)}" target="_blank" rel="noopener noreferrer">Open Listing ↗</a>
-                      ${opt.secondaryUrl ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(opt.secondaryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(opt.secondaryLabel || "Direct Site")} ↗</a>` : ""}
-                      ${opt.mapsUrl ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(opt.mapsUrl)}" target="_blank" rel="noopener noreferrer">Map ↗</a>` : ""}
-                    </div>
-                  </div>
-                `;
-              })
-              .join("")}
+          <h4>Selected Stay (${datesLabel})</h4>
+          <div class="option-item active-option">
+            <div class="option-head">
+              <div>
+                <h5 class="option-title">${escapeHtml(opt.name)}</h5>
+                <small style="color:var(--text-muted)">${escapeHtml(opt.area)} · ${escapeHtml(opt.platform)} · ${escapeHtml(opt.rating)}</small>
+              </div>
+              <span class="option-price">CHF ${opt.priceChf.toLocaleString("en-US")} (~${fmtUsd(chfToUsd(opt.priceChf))})</span>
+            </div>
+            <p class="option-specs">
+              <strong>Bed/Bath:</strong> ${escapeHtml(opt.bed)} · ${escapeHtml(opt.bathroom)}<br/>
+              <strong>Kitchen:</strong> ${escapeHtml(opt.kitchen)}<br/>
+              <strong>Key &amp; Walk:</strong> ${escapeHtml(opt.keyType)} · ${escapeHtml(opt.walkInfo)}<br/>
+              <strong>Cancel:</strong> <span class="booking-deadline">${escapeHtml(opt.cancelDeadline)}</span>
+            </p>
+            <div class="option-actions">
+              <a class="btn btn-sm btn-glacier" href="${escapeHtml(opt.url)}" target="_blank" rel="noopener noreferrer">Open Listing ↗</a>
+              ${opt.mapsUrl ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(opt.mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
+            </div>
           </div>
         </div>
       `;
@@ -857,20 +837,9 @@
   // Budget & Quick Selectors
   function renderQuickSelectors() {
     const fSel = document.getElementById("quick-flight-select");
+    if (!fSel) return;
     fSel.innerHTML = DATA.flightTiers
       .map((f) => `<option value="${escapeHtml(f.id)}" ${state.selectedFlightId === f.id ? "selected" : ""}>${escapeHtml(f.label)}</option>`)
-      .join("");
-
-    const b1Sel = document.getElementById("quick-base1-select");
-    b1Sel.innerHTML = DATA.base1Options
-      .filter((o) => !o.declined)
-      .map((o) => `<option value="${escapeHtml(o.id)}" ${state.selectedBase1Id === o.id ? "selected" : ""}>${escapeHtml(o.name)} — CHF ${o.priceChf} (~${fmtUsd(chfToUsd(o.priceChf))})</option>`)
-      .join("");
-
-    const b2Sel = document.getElementById("quick-base2-select");
-    b2Sel.innerHTML = DATA.base2Options
-      .filter((o) => !o.declined)
-      .map((o) => `<option value="${escapeHtml(o.id)}" ${state.selectedBase2Id === o.id ? "selected" : ""}>${escapeHtml(o.name)} — CHF ${o.priceChf} (~${fmtUsd(chfToUsd(o.priceChf))})</option>`)
       .join("");
   }
 
@@ -1088,18 +1057,6 @@
 
     document.getElementById("quick-flight-select").addEventListener("change", (e) => {
       state.selectedFlightId = e.target.value;
-      saveState();
-      refreshAll();
-    });
-
-    document.getElementById("quick-base1-select").addEventListener("change", (e) => {
-      state.selectedBase1Id = e.target.value;
-      saveState();
-      refreshAll();
-    });
-
-    document.getElementById("quick-base2-select").addEventListener("change", (e) => {
-      state.selectedBase2Id = e.target.value;
       saveState();
       refreshAll();
     });
