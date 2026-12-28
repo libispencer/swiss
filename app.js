@@ -192,7 +192,7 @@
 
     const statuses = Object.values(state.bookingMeta);
     const readyCount = statuses.filter((s) => s.status === "Booked" || s.status === "On Hold").length;
-    document.getElementById("hero-progress").textContent = `${readyCount} / ${DATA.bookings.length} Hold/Booked`;
+    document.getElementById("hero-progress").textContent = `${readyCount} / ${DATA.bookings.length} Done`;
   }
 
   function renderBookings() {

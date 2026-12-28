@@ -749,7 +749,7 @@ window.TRIP_DATA = {
   ],
 
   kosherLinks: [
-    { label: "Swiss Kosher Lists Portal (SIG · Coop/Migros/ICZ/IRGZ)", url: "https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" },
+    { label: "Swiss Kosher Lists (SIG)", url: "https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" },
     { label: "IRGZ Zurich Koscherliste", url: "https://www.irgz.ch/" },
     { label: "ICZ Zurich", url: "https://www.icz.org/" }
   ],
