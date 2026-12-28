@@ -22,7 +22,8 @@
       spring_checks: { status: "Not Started", confirmation: "", notes: "" }
     },
     checks: {},
-    expandedDays: { 1: true, 5: true, 9: true }
+    expandedDays: { 1: true, 5: true, 9: true },
+    expandedPacking: { shabbat_gear: true, pantry_pack: true }
   };
 
   let state = loadState();
@@ -44,7 +45,8 @@
         optionalThrills: { ...DEFAULT_STATE.optionalThrills, ...(parsed.optionalThrills || {}) },
         bookingMeta: { ...DEFAULT_STATE.bookingMeta, ...(parsed.bookingMeta || {}) },
         checks: { ...(parsed.checks || {}) },
-        expandedDays: { ...DEFAULT_STATE.expandedDays, ...(parsed.expandedDays || {}) }
+        expandedDays: { ...DEFAULT_STATE.expandedDays, ...(parsed.expandedDays || {}) },
+        expandedPacking: { ...DEFAULT_STATE.expandedPacking, ...(parsed.expandedPacking || {}) }
       };
     } catch {
       return clone(DEFAULT_STATE);
@@ -943,14 +945,105 @@
     });
   }
 
+  function renderKosherLinks() {
+    const bar = document.getElementById("kosher-links-bar");
+    if (!bar || !DATA.kosherLinks) return;
+    bar.innerHTML = DATA.kosherLinks
+      .map(
+        (l) =>
+          `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
+      )
+      .join("");
+  }
+
+  function renderPackingList() {
+    const container = document.getElementById("packing-groups");
+    if (!container || !DATA.packingGroups) return;
+
+    let totalItems = 0;
+    let totalDone = 0;
+
+    container.innerHTML = DATA.packingGroups
+      .map((group) => {
+        const isOpen = !!state.expandedPacking[group.id];
+        let doneInGroup = 0;
+        group.items.forEach((item) => {
+          totalItems++;
+          if (state.checks[item.id]) {
+            doneInGroup++;
+            totalDone++;
+          }
+        });
+
+        const badgeCls = doneInGroup === group.items.length ? "badge-success" : "badge-neutral";
+        return `
+          <article class="packing-group ${isOpen ? "open" : ""}" data-packing-id="${escapeHtml(group.id)}">
+            <button class="packing-group-header" type="button" aria-expanded="${isOpen}">
+              <div class="packing-group-title">
+                <h3>${escapeHtml(group.title)}</h3>
+                <p>${escapeHtml(group.subtitle)}</p>
+              </div>
+              <div class="packing-group-right">
+                <span class="badge ${badgeCls}">${doneInGroup}/${group.items.length}</span>
+                <span class="chevron" aria-hidden="true">▾</span>
+              </div>
+            </button>
+            <div class="packing-group-body">
+              <div class="packing-items-grid">
+                ${group.items
+                  .map((item) => {
+                    const checked = !!state.checks[item.id];
+                    return `
+                      <label class="check-row ${checked ? "checked" : ""}">
+                        <input type="checkbox" data-packing-check-id="${escapeHtml(item.id)}" ${checked ? "checked" : ""} />
+                        <span>${escapeHtml(item.label)}</span>
+                      </label>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    const totalBadge = document.getElementById("packing-total-count");
+    if (totalBadge) {
+      totalBadge.textContent = `${totalDone}/${totalItems} packed`;
+      totalBadge.className = totalDone === totalItems && totalItems > 0 ? "badge badge-success" : "badge badge-alpine";
+    }
+
+    container.querySelectorAll(".packing-group-header").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".packing-group");
+        const gid = card.dataset.packingId;
+        const nowOpen = !card.classList.contains("open");
+        card.classList.toggle("open", nowOpen);
+        btn.setAttribute("aria-expanded", String(nowOpen));
+        state.expandedPacking[gid] = nowOpen;
+        saveState();
+      });
+    });
+
+    container.querySelectorAll("[data-packing-check-id]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        state.checks[cb.dataset.packingCheckId] = cb.checked;
+        saveState();
+        renderPackingList();
+      });
+    });
+  }
+
   function refreshAll() {
     renderHeaderAndHero();
     renderBookings();
     renderQuickSelectors();
     renderBudget();
     renderChecklist("shabbat", "checklist-shabbat", "shabbat-count");
-    renderChecklist("pantry", "checklist-pantry", "pantry-count");
     renderChecklist("timeline", "checklist-timeline", "timeline-count");
+    renderKosherLinks();
+    renderPackingList();
   }
 
   function wireGlobalEvents() {
@@ -972,6 +1065,18 @@
       DATA.itinerary.forEach((d) => { state.expandedDays[d.dayNum] = false; });
       saveState();
       renderItinerary();
+    });
+
+    document.getElementById("expand-all-packing").addEventListener("click", () => {
+      DATA.packingGroups.forEach((g) => { state.expandedPacking[g.id] = true; });
+      saveState();
+      renderPackingList();
+    });
+
+    document.getElementById("collapse-all-packing").addEventListener("click", () => {
+      DATA.packingGroups.forEach((g) => { state.expandedPacking[g.id] = false; });
+      saveState();
+      renderPackingList();
     });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {

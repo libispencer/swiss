@@ -708,6 +708,87 @@ window.TRIP_DATA = {
     { id: "misc", label: "Lockers / Misc", note: "Backup lockers & small items ($30–$60)", usd: 45 }
   ],
 
+  kosherLinks: [
+    { label: "Swiss Kosher Lists Portal (SIG · Coop/Migros/ICZ/IRGZ)", url: "https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" },
+    { label: "IRGZ Zurich Koscherliste", url: "https://www.irgz.ch/" },
+    { label: "ICZ Zurich", url: "https://www.icz.org/" }
+  ],
+
+  packingGroups: [
+    {
+      id: "shabbat_gear",
+      title: "Shabbat & Shavuot Essentials",
+      subtitle: "Prayers, candles, Havdalah & Shabbat prep items",
+      defaultOpen: true,
+      items: [
+        { id: "pk_s1", label: "Siddur (with Shabbat & Shavuot / Yom Tov prayers)" },
+        { id: "pk_s2", label: "Havdalah candle (braided)" },
+        { id: "pk_s3", label: "Besamim (spices) & small kiddush cup" },
+        { id: "pk_s4", label: "Shabbat & Yom Tov tealights (4–6) + small metal tray + matches/lighter" },
+        { id: "pk_s5", label: "Shabbat tape (to tape down fridge light switch)" },
+        { id: "pk_s6", label: "Foil / disposable mats to cover kosher prep surfaces" }
+      ]
+    },
+    {
+      id: "pantry_pack",
+      title: "Kosher Kitchen & Fish-Free Pantry (Pack From Home)",
+      subtitle: "Bring dry goods in your checked bag — no meat/dairy per Swiss customs",
+      defaultOpen: true,
+      items: [
+        { id: "pk_p1", label: "Small travel pot + lid + sponge & dish soap" },
+        { id: "pk_p2", label: "Travel knife, peeler, small cutting board & utensils" },
+        { id: "pk_p3", label: "Reusable water bottles, picnic containers & ziplock bags" },
+        { id: "pk_p4", label: "Red/green lentils & chickpeas (no fish)" },
+        { id: "pk_p5", label: "Canned/dried beans & instant legumes" },
+        { id: "pk_p6", label: "Tahini & nut butters (peanut/almond)" },
+        { id: "pk_p7", label: "Oats, crackers/rice cakes, pasta/rice & energy bars" },
+        { id: "pk_p8", label: "Spices, salt, olive oil & herbal tea bags" }
+      ]
+    },
+    {
+      id: "buy_local",
+      title: "Buy Locally in Switzerland (Coop / Migros / Aldi / Lidl)",
+      subtitle: "Fresh foods & kosher-listed supermarket items",
+      defaultOpen: false,
+      items: [
+        { id: "pk_l1", label: "Install \"Swiss Kosher\" barcode app (SIG) before shopping" },
+        { id: "pk_l2", label: "Fresh eggs (no meat/dairy from home per Swiss customs)" },
+        { id: "pk_l3", label: "Fresh produce & fruit (tomatoes, cucumbers, peppers, avocados, apples/berries)" },
+        { id: "pk_l4", label: "Kosher-listed bread, dairy & snacks (verify via Swiss Kosher List)" },
+        { id: "pk_l5", label: "Kosher grape juice / wine for Kiddush & Havdalah" }
+      ]
+    },
+    {
+      id: "alpine_gear",
+      title: "Alpine Hiking & Weather Gear (500 m – 3,020 m)",
+      subtitle: "June valley warmth + snow/glacier temps on Mt. Titlis & Stoos Ridge",
+      defaultOpen: false,
+      items: [
+        { id: "pk_a1", label: "Broken-in waterproof hiking shoes/boots" },
+        { id: "pk_a2", label: "Warm layers: fleece + packable down jacket (for Mt. Titlis & Stoos Ridge)" },
+        { id: "pk_a3", label: "Waterproof rain jacket" },
+        { id: "pk_a4", label: "Quick-dry hiking pants & breathable layers" },
+        { id: "pk_a5", label: "Warm hat & light gloves (Mt. Titlis snow / Ice Flyer)" },
+        { id: "pk_a6", label: "Sunglasses, high-SPF sunscreen & lip balm (glacier glare)" },
+        { id: "pk_a7", label: "20–30 L daypack + rain cover" }
+      ]
+    },
+    {
+      id: "docs_tech",
+      title: "Documents, Tech & Travel Logistics",
+      subtitle: "Swiss adapters, transit apps & backup essentials",
+      defaultOpen: false,
+      items: [
+        { id: "pk_d1", label: "Passports + offline/printed bookings & travel insurance docs" },
+        { id: "pk_d2", label: "Swiss Half Fare Cards + SBB Mobile app (co-passenger setup)" },
+        { id: "pk_d3", label: "Type J Swiss 3-pin plug adapter (recessed Swiss outlets)" },
+        { id: "pk_d4", label: "Power bank + phone charging cables" },
+        { id: "pk_d5", label: "No-FX credit cards + small CHF coins (station lockers / gorges)" },
+        { id: "pk_d6", label: "Basic first-aid kit, blister plasters & personal meds" }
+      ]
+    }
+  ],
+
   checklists: {
     shabbat: [
       { id: "sh1", label: "Physical metal keys for BOTH main entrance & apartment door" },
@@ -716,18 +797,7 @@ window.TRIP_DATA = {
       { id: "sh4", label: "Permission to light 2 small tealight candles on a metal tray" },
       { id: "sh5", label: "Local tourist tax & Guest Card confirmed + Eruv Tavshilin prep" }
     ],
-    pantry: [
-      { id: "p1", label: "Red/green lentils & dried/canned chickpeas (no fish!)" },
-      { id: "p2", label: "Canned beans / instant legumes" },
-      { id: "p3", label: "Tahini & nut butters (peanut/almond)" },
-      { id: "p4", label: "Oats, crackers, rice/pasta & energy bars" },
-      { id: "p5", label: "Small kosher pot, cutting board, peeler & foil to cover counters" },
-      { id: "p6", label: "Spices, salt, olive oil & herbal tea bags" },
-      { id: "p7", label: "2–4 tealights + metal tray + matches + Shabbat tape" },
-      { id: "p8", label: "Buy locally in Switzerland: fresh eggs, produce & fruit (no meat/dairy from IL)" }
-    ],
     timeline: [
-      { id: "t1", label: "Add Airbnb profile photo, short bio & complete ID verification" },
       { id: "t2", label: "Message & lock free-cancellation Base 1 & Base 2 holds" },
       { id: "t3", label: "Book EL AL 6–15 June flights (check Classic + Protect vs Flex)" },
       { id: "t4", label: "Buy Israeli travel/cancellation insurance WITHIN 7 DAYS of flights" },

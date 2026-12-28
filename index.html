@@ -29,6 +29,7 @@
         <a href="#itinerary">Itinerary</a>
         <a href="#swaps">Swaps &amp; Decisions</a>
         <a href="#budget">Budget &amp; Checklists</a>
+        <a href="#packing">Packing &amp; Shopping</a>
       </nav>
 
       <div class="header-kpi" id="header-budget-kpi">
@@ -226,22 +227,38 @@
 
           <div class="card checklist-card">
             <div class="card-header-row">
-              <h3>Fish-Free Kosher Pantry</h3>
-              <span class="badge badge-neutral" id="pantry-count">0/8</span>
-            </div>
-            <p class="small-note">Swiss customs: no meat or dairy from Israel. Bring dry goods in your checked bag; buy eggs &amp; produce locally.</p>
-            <div id="checklist-pantry" class="checklist-items"></div>
-          </div>
-
-          <div class="card checklist-card">
-            <div class="card-header-row">
               <h3>Action Timeline</h3>
-              <span class="badge badge-neutral" id="timeline-count">0/7</span>
+              <span class="badge badge-neutral" id="timeline-count">0/6</span>
             </div>
             <div id="checklist-timeline" class="checklist-items"></div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Expandable Packing & Shopping List Section -->
+    <section id="packing" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Packing &amp; Shopping List</h2>
+          <p class="section-desc">Expandable checklist for everything to pack from home and buy locally in Switzerland (including Shabbat/Shavuot items &amp; fish-free kosher pantry).</p>
+        </div>
+        <div class="section-actions">
+          <span class="badge badge-alpine" id="packing-total-count">0/32 packed</span>
+          <button class="btn btn-secondary btn-sm" id="expand-all-packing" type="button">Expand All</button>
+          <button class="btn btn-secondary btn-sm" id="collapse-all-packing" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="kosher-banner">
+        <div class="kosher-banner-text">
+          <strong>Swiss Kosher Supermarket Lists (Coop &amp; Migros)</strong>
+          <span>Use the official community lists or the free <strong>&ldquo;Swiss Kosher&rdquo;</strong> mobile barcode app (SIG) when shopping locally.</span>
+        </div>
+        <div class="kosher-banner-links" id="kosher-links-bar"></div>
+      </div>
+
+      <div class="packing-list" id="packing-groups"></div>
     </section>
   </main>
 
@@ -251,7 +268,8 @@
       <p class="footer-links">
         <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer">SBB Timetable</a> ·
         <a href="https://www.elal.com" target="_blank" rel="noopener noreferrer">EL AL</a> ·
-        <a href="https://www.chabadluzern.com" target="_blank" rel="noopener noreferrer">Chabad Lucerne</a>
+        <a href="https://www.chabadluzern.com" target="_blank" rel="noopener noreferrer">Chabad Lucerne</a> ·
+        <a href="https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" target="_blank" rel="noopener noreferrer">Swiss Kosher Lists</a>
       </p>
     </div>
   </footer>

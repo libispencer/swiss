@@ -1377,6 +1377,117 @@ a:hover {
   margin: 0;
 }
 
+/* Packing & Shopping Accordion */
+.kosher-banner {
+  background: var(--alpine-soft);
+  border: 1px solid #bfd7de;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kosher-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.86rem;
+  color: var(--alpine-dark);
+}
+
+.kosher-banner-text span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.kosher-banner-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.packing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.packing-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.packing-group.open {
+  border-color: var(--alpine);
+}
+
+.packing-group-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+.packing-group-header:hover {
+  background: var(--surface-alt);
+}
+
+.packing-group-title h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  color: var(--alpine-dark);
+}
+
+.packing-group-title p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.packing-group-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.packing-group.open .chevron {
+  transform: rotate(180deg);
+}
+
+.packing-group-body {
+  display: none;
+  padding: 10px 18px 16px;
+  border-top: 1px solid var(--border);
+  background: #fcfdfe;
+}
+
+.packing-group.open .packing-group-body {
+  display: block;
+}
+
+.packing-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-strip {
@@ -1400,7 +1511,8 @@ a:hover {
   .swap-grid-2,
   .day-details-grid,
   .tracking-form,
-  .pros-cons {
+  .pros-cons,
+  .packing-items-grid {
     grid-template-columns: 1fr;
   }
   .header-kpi {
@@ -1434,10 +1546,11 @@ a:hover {
   body {
     background: #fff;
   }
-  .day-body {
+  .day-body,
+  .packing-group-body {
     display: block !important;
   }
-  .card, .booking-card, .day-card, .swap-card {
+  .card, .booking-card, .day-card, .swap-card, .packing-group {
     box-shadow: none;
     break-inside: avoid;
   }
