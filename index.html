@@ -11,7 +11,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261228c" />
 </head>
 <body>
   <header class="site-header">
@@ -203,11 +203,13 @@
               <tbody id="budget-tbody"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="2" class="total-label-cell"><strong>Estimated Total</strong></td>
+                  <td><strong>Estimated Total</strong></td>
+                  <td class="hide-sm"></td>
                   <td class="num"><strong id="budget-total-cell">$5,230</strong></td>
                 </tr>
                 <tr class="remaining-row">
-                  <td colspan="2" class="total-label-cell">Remaining vs. $5,500</td>
+                  <td>Remaining vs. $5,500</td>
+                  <td class="hide-sm"></td>
                   <td class="num" id="budget-remaining-cell">+$270</td>
                 </tr>
               </tfoot>
@@ -319,7 +321,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261228c"></script>
+  <script src="app.js?v=20261228c"></script>
 </body>
 </html>
