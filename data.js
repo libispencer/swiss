@@ -302,9 +302,9 @@ window.TRIP_DATA = {
       weekday: "Day 5",
       base: "Transition → Base 2",
       cardType: "travel",
-      title: "🚆🏛️ Brienz Stop (Ballenberg OR Giessbach Trail) → Lucerne + Erev Shavuot 🕯️",
-      summary: "No boat, no advance booking! Store bags free in Brienz, pick Plan A or B morning-of, arrive Hofquartier ~15:00–15:30.",
-      badges: ["Erev Shavuot (~21:00)", "No Pre-Booking"],
+      title: "🚆🏛️ Brienz Stop → Lucerne Old Town Shops 🛍️ + Erev Shavuot 🕯️",
+      summary: "Store bags free in Brienz (Ballenberg or Giessbach trail), arrive Hofquartier ~15:00–15:30, then Old Town souvenir walk before Shavuot.",
+      badges: ["Erev Shavuot (~21:00)", "Thu Late Shopping", "No Pre-Booking"],
       transit: "Interlaken Ost → Brienz (18 min) → Luzern Bhf (~1h25) + 13 min walk",
       costEst: "Ballenberg CHF 32/ad (10% off online) OR Giessbach bus + free trail",
       weatherNote: "Cloudy/museum mood → Plan A (Ballenberg). Sunny/trail mood → Plan B (Giessbach Falls → Brienz trail). See Swaps tab!",
@@ -313,11 +313,13 @@ window.TRIP_DATA = {
         "Check out ~08:30–09:00 → train to Brienz (18 min) → leave luggage FREE at Brienz Tourist Office (station lockers backup).",
         "Plan A: 10-min bus to Ballenberg Swiss Open-Air Museum (3–4 hrs outdoors) + 25-min Brunngasse chalet stroll.",
         "Plan B (no boat): 15-min bus to Giessbach Falls, walk behind waterfalls, hike ~5 km Giessbach→Brienz lakeside trail.",
-        "Arrive Lucerne (Appartements Hofquartier) ~15:00–15:30 (5.5+ hrs before ~21:00 Shavuot candle lighting). Set up Eruv Tavshilin!"
+        "Arrive Lucerne (Appartements Hofquartier) ~15:00–15:30 (5.5+ hrs before ~21:00 Shavuot candle lighting). Set up Eruv Tavshilin!",
+        "Optional 16:00–19:30 souvenir & photo loop right from Hofquartier (Thursday Abendverkauf — many shops open until 20:00–21:00): Hertensteinstrasse → Weggisgasse → Hirschenplatz (Victorinox custom knife engraving) → Weinmarkt → Kornmarkt → Kapellgasse → Schwanenplatz (+ Coop Löwencenter open until 21:00)."
       ],
       links: [
         { label: "Ballenberg Museum", url: "https://ballenberg.ch/en/" },
         { label: "Giessbach Falls", url: "https://www.giessbach.ch/en/" },
+        { label: "Old Town Loop (Maps)", url: "https://www.google.com/maps/search/?api=1&query=Hirschenplatz+Lucerne" },
         { label: "SBB Timetable", url: "https://www.sbb.ch/en" }
       ]
     },
