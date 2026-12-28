@@ -176,15 +176,15 @@
     document.getElementById("header-total-usd").textContent = fmtUsd(calc.total);
     const pill = document.getElementById("header-budget-pill");
     if (calc.remaining >= 0) {
-      pill.textContent = `${fmtUsd(calc.remaining)} under $5,500`;
+      pill.textContent = `${fmtUsd(calc.remaining)} left`;
       pill.classList.remove("over-budget");
     } else {
-      pill.textContent = `${fmtUsd(Math.abs(calc.remaining))} over $5,500`;
+      pill.textContent = `${fmtUsd(Math.abs(calc.remaining))} over`;
       pill.classList.add("over-budget");
     }
 
     document.getElementById("hero-lodging-pair").textContent =
-      `${calc.b1.name.split(" ")[0] === "Apartment" ? "Apt Heidi" : calc.b1.name.replace("Backpackers ", "")} + ${calc.b2.name.replace(" Ground-Floor 2-Room Apt", " Apt").replace(" Modern 2.5-Room Duplex", " Duplex")}`;
+      `${calc.b1.name.split(" ")[0] === "Apartment" ? "Apt Heidi" : calc.b1.name.replace("Backpackers ", "")} + ${calc.b2.name.replace(" Ground-Floor 2-Room Apt", " Apt").replace(" Modern 2.5-Room Duplex", " Duplex").replace("Appartements ", "")}`;
     document.getElementById("hero-lodging-cost").textContent =
       `CHF ${(calc.b1.priceChf + calc.b2.priceChf).toLocaleString("en-US")} (~${fmtUsd(calc.b1Usd + calc.b2Usd)}) total`;
 
@@ -574,7 +574,7 @@
       const detailTrigger =
         loc.id === "interlaken"
           ? `<button class="btn btn-sm btn-primary" type="button" data-open-booking="base1">Open Base 1</button>`
-          : loc.id === "stans"
+          : loc.id === "stans" || loc.id === "lucerne"
           ? `<button class="btn btn-sm btn-primary" type="button" data-open-booking="base2">Open Base 2</button>`
           : "";
 
@@ -1128,11 +1128,33 @@
     });
   }
 
+  function setupScrollSpy() {
+    const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+    if (!navLinks.length || !("IntersectionObserver" in window)) return;
+    const sectionIds = [...new Set(navLinks.map((a) => a.dataset.nav))];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = visible.target.id;
+        navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === id));
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     refreshAll();
     renderItinerary();
     renderSwapsTab();
     wireGlobalEvents();
+    setupScrollSpy();
     initMap();
   });
 })();

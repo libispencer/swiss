@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Switzerland Trip Hub — 6–15 June 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Swiss 2027 — 6–15 June</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -15,53 +16,52 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
+      <a class="brand" href="#top" aria-label="Swiss 2027 home">
         <span class="swiss-cross" aria-hidden="true">+</span>
-        <div>
-          <h1>Switzerland Trip Hub</h1>
-          <p class="subtitle">Sun 6 – Tue 15 June 2027 · 10 Days / 9 Nights · 2 Adults</p>
+        <div class="brand-text">
+          <h1>Swiss 2027</h1>
+          <p class="subtitle">6–15 June · 9 Nights</p>
         </div>
-      </div>
+      </a>
 
       <nav class="top-nav" aria-label="Main navigation">
-        <a href="#bookings">Bookings</a>
-        <a href="#map-section">Overview Map</a>
-        <a href="#itinerary">Itinerary</a>
-        <a href="#swaps">Swaps &amp; Decisions</a>
-        <a href="#budget">Budget &amp; Checklists</a>
-        <a href="#packing">Packing &amp; Shopping</a>
+        <a href="#bookings" data-nav="bookings">Bookings</a>
+        <a href="#map-section" data-nav="map-section">Map</a>
+        <a href="#itinerary" data-nav="itinerary">Days</a>
+        <a href="#swaps" data-nav="swaps">Swaps</a>
+        <a href="#budget" data-nav="budget">Budget</a>
+        <a href="#packing" data-nav="packing">Pack</a>
       </nav>
 
-      <div class="header-kpi" id="header-budget-kpi">
-        <span class="kpi-label">Est. Total</span>
+      <a class="header-kpi" href="#budget" id="header-budget-kpi">
         <strong class="kpi-value" id="header-total-usd">$5,230</strong>
-        <span class="kpi-sub" id="header-budget-pill">$270 under $5,500</span>
-      </div>
+        <span class="kpi-sub" id="header-budget-pill">$270 left</span>
+      </a>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Summary Strip -->
+  <main class="container" id="top">
+    <!-- Minimal Summary Strip -->
     <section class="hero-strip" aria-label="Trip summary">
       <div class="hero-stat">
-        <span class="stat-label">Trip Dates</span>
+        <span class="stat-label">Dates</span>
         <strong>6–15 June 2027</strong>
         <small>Shavuot Fri 11 · Shabbat Sat 12</small>
       </div>
       <div class="hero-stat">
-        <span class="stat-label">Active Lodging Pairing</span>
+        <span class="stat-label">Lodging Pair</span>
         <strong id="hero-lodging-pair">Studio Regina + Stans Apt</strong>
-        <small id="hero-lodging-cost">CHF 1,618 (~$1,877) total</small>
+        <small id="hero-lodging-cost">CHF 1,618 (~$1,877)</small>
       </div>
       <div class="hero-stat">
-        <span class="stat-label">Flights (EL AL Nonstop)</span>
+        <span class="stat-label">Flights (EL AL)</span>
         <strong id="hero-flight-summary">LY347 / LY348 · Classic</strong>
-        <small>07:50 TLV → 11:15 ZRH · 12:30 → 17:25</small>
+        <small>07:50 → 11:15 · 12:30 → 17:25</small>
       </div>
       <div class="hero-stat">
-        <span class="stat-label">Transport &amp; Booking Progress</span>
+        <span class="stat-label">Status</span>
         <strong id="hero-progress">0 / 6 Ready</strong>
-        <small>100% Public Transit · Half Fare Card</small>
+        <small>Public Transit · Half Fare</small>
       </div>
     </section>
 
@@ -69,11 +69,11 @@
     <section id="bookings" class="section">
       <div class="section-head">
         <div>
-          <h2>Bookings &amp; Key Decisions</h2>
-          <p class="section-desc">Click any card to compare alternatives, open booking links, copy host messages, update status, and save confirmation codes.</p>
+          <h2>Bookings</h2>
+          <p class="section-desc">Tap a card to compare options, open links, copy host messages, or log confirmations.</p>
         </div>
         <div class="section-actions">
-          <span class="save-indicator" id="save-indicator">Saved locally</span>
+          <span class="save-indicator" id="save-indicator">Saved</span>
         </div>
       </div>
 
@@ -84,29 +84,28 @@
     <section id="map-section" class="section">
       <div class="section-head">
         <div>
-          <h2>Interactive Overview Map</h2>
-          <p class="section-desc">Route from Zurich Airport through Interlaken/Matten, Brienz, Stans, and back to ZRH — filter by phase or click pins for links and details.</p>
+          <h2>Map</h2>
+          <p class="section-desc">Filter by base or tap any pin for official links and directions.</p>
         </div>
       </div>
 
       <div class="map-toolbar" role="tablist" aria-label="Map layer filters">
-        <button class="filter-btn active" data-filter="all">All Locations</button>
-        <button class="filter-btn" data-filter="bases">Bases &amp; Hubs</button>
-        <button class="filter-btn" data-filter="base1">Base 1 Days (6–10 Jun)</button>
-        <button class="filter-btn" data-filter="base2">Base 2 Days (10–15 Jun)</button>
-        <button class="filter-btn" data-filter="optional">Swap / Optional Stops</button>
-        <button class="filter-btn filter-btn-reset" id="map-fit-btn" type="button">Fit Route</button>
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="bases">Bases</button>
+        <button class="filter-btn" data-filter="base1">Base 1</button>
+        <button class="filter-btn" data-filter="base2">Base 2</button>
+        <button class="filter-btn" data-filter="optional">Swaps</button>
+        <button class="filter-btn filter-btn-reset" id="map-fit-btn" type="button">Fit</button>
       </div>
 
       <div class="map-card">
         <div id="overview-map" aria-label="Overview map of Switzerland trip locations"></div>
         <div class="map-legend">
-          <span><i class="dot dot-hub"></i> Airport / City Hub</span>
-          <span><i class="dot dot-base"></i> Active Bases</span>
-          <span><i class="dot dot-base1"></i> Base 1 Excursions</span>
-          <span><i class="dot dot-base2"></i> Base 2 Excursions</span>
-          <span><i class="dot dot-optional"></i> Swap / Backup / Optional</span>
-          <span class="legend-line"><i></i> Main rail route: ZRH → Interlaken → Brienz → Stans → ZRH</span>
+          <span><i class="dot dot-hub"></i> Hubs</span>
+          <span><i class="dot dot-base"></i> Bases</span>
+          <span><i class="dot dot-base1"></i> Base 1</span>
+          <span><i class="dot dot-base2"></i> Base 2</span>
+          <span><i class="dot dot-optional"></i> Optional</span>
         </div>
       </div>
     </section>
@@ -115,12 +114,12 @@
     <section id="itinerary" class="section">
       <div class="section-head">
         <div>
-          <h2>Day-by-Day Itinerary (6–15 June 2027)</h2>
-          <p class="section-desc">Expand any day for transit times, Half Fare pricing, weather swaps, official links, and map jumps.</p>
+          <h2>Itinerary</h2>
+          <p class="section-desc">Tap any day for transit, cost estimates, links, and map jumps.</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-secondary btn-sm" id="expand-all-days" type="button">Expand All</button>
-          <button class="btn btn-secondary btn-sm" id="collapse-all-days" type="button">Collapse All</button>
+          <button class="btn btn-secondary btn-sm" id="expand-all-days" type="button">Expand</button>
+          <button class="btn btn-secondary btn-sm" id="collapse-all-days" type="button">Collapse</button>
         </div>
       </div>
 
@@ -131,17 +130,17 @@
     <section id="swaps" class="section">
       <div class="section-head">
         <div>
-          <h2>Swap &amp; Decision Options</h2>
-          <p class="section-desc">Keep your plan flexible without re-planning on the fly — pick your preferred Thursday transition plan, toggle optional thrills, and review dropped ideas.</p>
+          <h2>Swaps &amp; Decisions</h2>
+          <p class="section-desc">Flexible backups, weather rules, thrill toggles, and dropped ideas.</p>
         </div>
       </div>
 
       <div class="tabs-bar" role="tablist" aria-label="Swap option categories">
-        <button class="tab-btn active" data-tab="thu10" role="tab" aria-selected="true">Thu 10 Jun (No Boat)</button>
-        <button class="tab-btn" data-tab="weather" role="tab" aria-selected="false">Weather-Swap Rules</button>
-        <button class="tab-btn" data-tab="rain" role="tab" aria-selected="false">Rain Backups</button>
-        <button class="tab-btn" data-tab="thrills" role="tab" aria-selected="false">Optional Thrills</button>
-        <button class="tab-btn" data-tab="dropped" role="tab" aria-selected="false">Dropped Items Log</button>
+        <button class="tab-btn active" data-tab="thu10" role="tab" aria-selected="true">Thu 10 Jun</button>
+        <button class="tab-btn" data-tab="weather" role="tab" aria-selected="false">Weather</button>
+        <button class="tab-btn" data-tab="rain" role="tab" aria-selected="false">Rain</button>
+        <button class="tab-btn" data-tab="thrills" role="tab" aria-selected="false">Thrills</button>
+        <button class="tab-btn" data-tab="dropped" role="tab" aria-selected="false">Dropped</button>
       </div>
 
       <div class="tab-panel-container" id="swaps-panel"></div>
@@ -151,33 +150,33 @@
     <section id="budget" class="section">
       <div class="section-head">
         <div>
-          <h2>Live Budget &amp; Checklists</h2>
-          <p class="section-desc">Switch flight tiers or lodging options to watch your total update instantly against the $5,500 cap (1 CHF ≈ $1.16).</p>
+          <h2>Budget</h2>
+          <p class="section-desc">Live estimate vs. $5,500 cap (1 CHF ≈ $1.16).</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-secondary btn-sm" id="export-state-btn" type="button">Export JSON Backup</button>
-          <button class="btn btn-ghost-danger btn-sm" id="reset-state-btn" type="button">Reset Saved Progress</button>
+          <button class="btn btn-secondary btn-sm" id="export-state-btn" type="button">Export</button>
+          <button class="btn btn-ghost-danger btn-sm" id="reset-state-btn" type="button">Reset</button>
         </div>
       </div>
 
       <div class="budget-layout">
         <div class="card budget-card">
           <div class="card-header-row">
-            <h3>Dynamic Budget Calculator</h3>
-            <span class="badge badge-success" id="budget-status-badge">$270 under $5,500 cap</span>
+            <h3>Calculator</h3>
+            <span class="badge badge-success" id="budget-status-badge">$270 under $5,500</span>
           </div>
 
           <div class="quick-selectors">
             <label class="field-group">
-              <span>EL AL Fare Tier (2 Adults)</span>
+              <span>EL AL Fare (2 Adults)</span>
               <select id="quick-flight-select"></select>
             </label>
             <label class="field-group">
-              <span>Base 1 Lodging (6–10 Jun, 4n)</span>
+              <span>Base 1 (6–10 Jun · 4n)</span>
               <select id="quick-base1-select"></select>
             </label>
             <label class="field-group">
-              <span>Base 2 Lodging (10–15 Jun, 5n)</span>
+              <span>Base 2 (10–15 Jun · 5n)</span>
               <select id="quick-base2-select"></select>
             </label>
           </div>
@@ -188,7 +187,7 @@
             </div>
             <div class="budget-bar-labels">
               <span id="budget-bar-spent">$5,230 estimated</span>
-              <span>$5,500 maximum cap</span>
+              <span>$5,500 cap</span>
             </div>
           </div>
 
@@ -196,19 +195,19 @@
             <table class="budget-table">
               <thead>
                 <tr>
-                  <th>Category</th>
-                  <th>Range / Notes</th>
-                  <th class="num">Est. (USD)</th>
+                  <th>Item</th>
+                  <th class="hide-sm">Notes</th>
+                  <th class="num">USD</th>
                 </tr>
               </thead>
               <tbody id="budget-tbody"></tbody>
               <tfoot>
                 <tr>
-                  <td colspan="2"><strong>Estimated Trip Total (2 Adults)</strong></td>
+                  <td colspan="2" class="total-label-cell"><strong>Estimated Total</strong></td>
                   <td class="num"><strong id="budget-total-cell">$5,230</strong></td>
                 </tr>
                 <tr class="remaining-row">
-                  <td colspan="2">Remaining Buffer vs. $5,500 Cap</td>
+                  <td colspan="2" class="total-label-cell">Remaining vs. $5,500</td>
                   <td class="num" id="budget-remaining-cell">+$270</td>
                 </tr>
               </tfoot>
@@ -219,7 +218,7 @@
         <div class="checklists-column">
           <div class="card checklist-card">
             <div class="card-header-row">
-              <h3>5-Point Shabbat &amp; Shavuot Checklist</h3>
+              <h3>Shabbat &amp; Shavuot Checks</h3>
               <span class="badge badge-neutral" id="shabbat-count">0/5</span>
             </div>
             <div id="checklist-shabbat" class="checklist-items"></div>
@@ -240,20 +239,20 @@
     <section id="packing" class="section">
       <div class="section-head">
         <div>
-          <h2>Packing &amp; Shopping List</h2>
-          <p class="section-desc">Expandable checklist for everything to pack from home and buy locally in Switzerland (including Shabbat/Shavuot items &amp; fish-free kosher pantry).</p>
+          <h2>Packing &amp; Shopping</h2>
+          <p class="section-desc">Everything to pack from home and buy in Switzerland.</p>
         </div>
         <div class="section-actions">
           <span class="badge badge-alpine" id="packing-total-count">0/32 packed</span>
-          <button class="btn btn-secondary btn-sm" id="expand-all-packing" type="button">Expand All</button>
-          <button class="btn btn-secondary btn-sm" id="collapse-all-packing" type="button">Collapse All</button>
+          <button class="btn btn-secondary btn-sm" id="expand-all-packing" type="button">Expand</button>
+          <button class="btn btn-secondary btn-sm" id="collapse-all-packing" type="button">Collapse</button>
         </div>
       </div>
 
       <div class="kosher-banner">
         <div class="kosher-banner-text">
-          <strong>Swiss Kosher Supermarket Lists (Coop &amp; Migros)</strong>
-          <span>Use the official community lists or the free <strong>&ldquo;Swiss Kosher&rdquo;</strong> mobile barcode app (SIG) when shopping locally.</span>
+          <strong>Swiss Kosher Lists</strong>
+          <span>Coop &amp; Migros community lists + free <strong>&ldquo;Swiss Kosher&rdquo;</strong> app (SIG).</span>
         </div>
         <div class="kosher-banner-links" id="kosher-links-bar"></div>
       </div>
@@ -264,17 +263,41 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Switzerland Trip Hub · 6–15 June 2027 · All prices use <strong>1 CHF ≈ $1.16</strong>. Verify live 2027 timetables, Oeschinensee rules, and exact booking cancellation terms before purchase.</p>
+      <p>Swiss 2027 · 1 CHF ≈ $1.16 · Saved privately on this device.</p>
       <p class="footer-links">
-        <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer">SBB Timetable</a> ·
+        <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer">SBB</a> ·
         <a href="https://www.elal.com" target="_blank" rel="noopener noreferrer">EL AL</a> ·
-        <a href="https://www.chabadluzern.com" target="_blank" rel="noopener noreferrer">Chabad Lucerne</a> ·
-        <a href="https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" target="_blank" rel="noopener noreferrer">Swiss Kosher Lists</a>
+        <a href="https://www.chabadluzern.com" target="_blank" rel="noopener noreferrer">Chabad</a> ·
+        <a href="https://swissjews.ch/en/jewishlife/religion/kosher/kosherlists/" target="_blank" rel="noopener noreferrer">Kosher List</a>
       </p>
     </div>
   </footer>
 
-  <!-- Detail Modal Drawer -->
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#bookings" data-nav="bookings" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+      <span>Bookings</span>
+    </a>
+    <a href="#map-section" data-nav="map-section">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      <span>Map</span>
+    </a>
+    <a href="#itinerary" data-nav="itinerary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Days</span>
+    </a>
+    <a href="#swaps" data-nav="swaps">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+      <span>Swaps</span>
+    </a>
+    <a href="#packing" data-nav="packing">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span>Pack</span>
+    </a>
+  </nav>
+
+  <!-- Detail Modal / Bottom Sheet -->
   <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">

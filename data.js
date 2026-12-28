@@ -135,6 +135,46 @@ window.TRIP_DATA = {
 
   base2Options: [
     {
+      id: "hofquartier",
+      name: "Appartements Hofquartier",
+      area: "Lucerne (Hofkirche · 6006)",
+      platform: "Booking.com (Genius)",
+      priceChf: 1126,
+      rating: "9.3/10 (494 reviews · Cleanliness 9.6)",
+      cancelDeadline: "Free cancel before 5 June 2027",
+      walkInfo: "17 min Chabad · 20 min Shul (safe bridge walk) · 13 min Luzern Bhf",
+      keyType: "Lockbox physical key (confirm lower floor/lights/fridge)",
+      kitchen: "Full kitchenette (stovetop, oven, fridge, kettle, coffee maker)",
+      bathroom: "1 private bathroom (26 m² Studio Apartment)",
+      bed: "1 full double bed",
+      pros: ["Instant Booking.com hold — no Airbnb new-account risk!", "Best in-city Shabbat/Shavuot walk + 13 min to station", "Proven 9.3/10 rating + late June 5 free cancellation"],
+      cons: ["+CHF 295 vs Stans (CHF 1,251 without free Genius login)", "No A/C (fan provided); compact bath without exhaust fan"],
+      url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Appartements+Hofquartier+Lucerne",
+      statusTag: "Top In-City Hold",
+      declined: false
+    },
+    {
+      id: "charming_horw",
+      name: "Charming Apt (Horw / Tribschen)",
+      area: "Horw border (Lucerne South)",
+      platform: "Airbnb",
+      priceChf: 991,
+      rating: "4.90/5 (42 reviews)",
+      cancelDeadline: "Free cancel before 27 May 2027",
+      walkInfo: "31 min Chabad · 36 min Shul · 5 min uphill to bus (10 min to Bhf)",
+      keyType: "Lockbox physical key (confirm both doors/lights)",
+      kitchen: "Full kitchen (4-burner electric stove, oven, fridge/freezer)",
+      bathroom: "1 private bathroom",
+      bed: "1 double bed (160 cm) + fold-out",
+      pros: ["10–15 min to Lake Lucerne & Tribschen Park", "Saves CHF 135 vs Hofquartier Genius", "Safe residential walk to city"],
+      cons: ["Earlier May 27 cancel deadline + Request to book", "No A/C/fan, light curtains, 5-min uphill walk to bus stop"],
+      url: "https://www.airbnb.com/rooms/1407726853012134224?check_in=2027-06-10&check_out=2027-06-15&guests=2&currency=CHF",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tribschen+Lucerne+Switzerland",
+      statusTag: "In-City Alt",
+      declined: false
+    },
+    {
       id: "stans_apt",
       name: "Stans Ground-Floor 2-Room Apt",
       area: "Stans (Nidwalden)",
@@ -355,7 +395,7 @@ window.TRIP_DATA = {
     { id: "stans", name: "Stans (Base 2)", coords: [46.9571, 8.3661], group: "base", badge: "2", day: "Thu 10 – Tue 15 Jun (5 nights)", desc: "Ground-floor 2-room apt (CHF 831) — zero stairs on Shabbat/Shavuot, 27 min direct to Titlis, 15 min to Luzern HB.", links: [{ label: "Stans Apt", url: "https://www.airbnb.com/rooms/33127436?check_in=2027-06-10&check_out=2027-06-15&guests=2&currency=CHF" }] },
     { id: "titlis", name: "Mt. Titlis (Engelberg)", coords: [46.7720, 8.4378], group: "base2", badge: "M", day: "Sun 13 Jun (flex)", desc: "Rotating cable car (08:30–17:00, last up 15:30), Cliff Walk, Glacier Cave & Ice Flyer. 27 min direct from Stans!", links: [{ label: "Mt. Titlis", url: "https://www.titlis.ch/en" }] },
     { id: "stoos", name: "Stoos Ridge (Klingenstock–Fronalpstock)", coords: [46.9688, 8.6373], group: "base2", badge: "S", day: "Mon 14 Jun (flex finale)", desc: "Klingenstock chairlift opens Sat 12 June 2027! Iconic panoramic ridge hike for your Peak-End finale.", links: [{ label: "Stoos", url: "https://www.stoos.ch/en" }] },
-    { id: "lucerne", name: "Lucerne (Shul / Chabad / Old Town)", coords: [47.0493, 8.3046], group: "hub", badge: "★", day: "City / In-City Backup", desc: "Synagogue Bruchstrasse 51 & Chabad Pilatusstrasse 20 (no eruv in Lucerne). Hotel Alpha Private Bath CHF 861 backup.", links: [{ label: "Chabad Lucerne", url: "https://www.chabadluzern.com" }, { label: "Hotel Alpha Direct", url: "https://reservations.hotel-spider.com/015583044f57cec6" }] },
+    { id: "lucerne", name: "Lucerne (Shul / Chabad / Hofquartier)", coords: [47.0493, 8.3046], group: "hub", badge: "★", day: "City / Base 2 Hold", desc: "Synagogue Bruchstrasse 51 & Chabad Pilatusstrasse 20 (no eruv in Lucerne). Hofquartier (CHF 1,126 Genius) & Hotel Alpha (CHF 861) backups.", links: [{ label: "Hofquartier", url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF" }, { label: "Chabad Lucerne", url: "https://www.chabadluzern.com" }] },
     { id: "sattel", name: "Sattel Duplex (Backup Base 2)", coords: [47.0807, 8.6348], group: "optional", badge: "B2", day: "Backup Base 2", desc: "5.0/5 (260 rev), CHF 586 — 27 min to Stoosbahn, 1h38 to ZRH.", links: [{ label: "Sattel Duplex", url: "https://www.airbnb.com/rooms/35212547?check_in=2027-06-10&check_out=2027-06-15&guests=2&currency=CHF" }] }
   ],
 
