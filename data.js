@@ -310,8 +310,8 @@ window.TRIP_DATA = {
       weatherNote: "Cloudy/museum mood → Plan A (Ballenberg). Sunny/trail mood → Plan B (Giessbach Falls → Brienz trail). See Swaps tab!",
       mapPinId: "ballenberg",
       highlights: [
-        "Check out ~08:00–09:00 → train to Brienz (18 min) → Brienz Tourist Office opens 08:00 for FREE luggage storage (lunch break 11:20–12:20 — pick up bags after 12:20; 24/7 station lockers backup). Starting early lets you stroll Brunngasse before Ballenberg opens at 10:00 (or leave right away for Plan B).",
-        "Plan A: 10-min bus to Ballenberg Swiss Open-Air Museum (opens 10:00; 3–4 hrs outdoors) + 25-min Brunngasse chalet stroll.",
+        "Plan A (direct to Ballenberg): Check out ~08:35–08:40 → ~09:04 train Interlaken Ost → Brienz (~09:21) → FREE luggage drop at Brienz Tourist Office (opens 08:00; lunch break 11:20–12:20 so pick up after 12:20; 24/7 station lockers backup) → ~09:36 PostBus 151 → arrive Ballenberg West ~09:50 right before 10:00 opening.",
+        "Optional early Brunngasse stroll: Check out ~08:05–08:10 → ~08:33 train to Brienz (~08:53) → drop bags free → relaxed 20–25 min stroll along historic carved-chalet Brunngasse & Lake Brienz → still catch the ~09:36 PostBus 151 for ~09:50 Ballenberg arrival (recheck exact 2027 SBB minutes in spring).",
         "Plan B (no boat): 15-min bus to Giessbach Falls, walk behind waterfalls, hike ~5 km Giessbach→Brienz lakeside trail (no 10:00 wait — arrive Lucerne ~13:30–14:00!).",
         "Arrive Lucerne (Appartements Hofquartier) ~15:00–15:30 (5.5+ hrs before ~21:00 Shavuot candle lighting). Set up Eruv Tavshilin!",
         "Optional 16:00–19:30 Old Town souvenir & photo walk (Thursday late shopping until 20:00–21:00) — expand the street & shop guide below."
