@@ -310,9 +310,9 @@ window.TRIP_DATA = {
       weatherNote: "Cloudy/museum mood → Plan A (Ballenberg). Sunny/trail mood → Plan B (Giessbach Falls → Brienz trail). See Swaps tab!",
       mapPinId: "ballenberg",
       highlights: [
-        "Check out ~08:30–09:00 → train to Brienz (18 min) → leave luggage FREE at Brienz Tourist Office (station lockers backup).",
-        "Plan A: 10-min bus to Ballenberg Swiss Open-Air Museum (3–4 hrs outdoors) + 25-min Brunngasse chalet stroll.",
-        "Plan B (no boat): 15-min bus to Giessbach Falls, walk behind waterfalls, hike ~5 km Giessbach→Brienz lakeside trail.",
+        "Check out ~08:00–09:00 → train to Brienz (18 min) → Brienz Tourist Office opens 08:00 for FREE luggage storage (lunch break 11:20–12:20 — pick up bags after 12:20; 24/7 station lockers backup). Starting early lets you stroll Brunngasse before Ballenberg opens at 10:00 (or leave right away for Plan B).",
+        "Plan A: 10-min bus to Ballenberg Swiss Open-Air Museum (opens 10:00; 3–4 hrs outdoors) + 25-min Brunngasse chalet stroll.",
+        "Plan B (no boat): 15-min bus to Giessbach Falls, walk behind waterfalls, hike ~5 km Giessbach→Brienz lakeside trail (no 10:00 wait — arrive Lucerne ~13:30–14:00!).",
         "Arrive Lucerne (Appartements Hofquartier) ~15:00–15:30 (5.5+ hrs before ~21:00 Shavuot candle lighting). Set up Eruv Tavshilin!",
         "Optional 16:00–19:30 Old Town souvenir & photo walk (Thursday late shopping until 20:00–21:00) — expand the street & shop guide below."
       ],
@@ -324,16 +324,31 @@ window.TRIP_DATA = {
       ],
       collapsible: {
         title: "🛍️ Lucerne Old Town Souvenir Walk (Streets & Shops)",
-        subtitle: "16:00–20:30 · starts 4 min from Hofquartier",
-        note: "The main stops below are pedestrian streets & squares in walking order, with standout shops noted inside them:",
+        subtitle: "16:00–20:30 · ~1.5 km geographic loop from Hofquartier",
+        note: "Listed in exact counter-clockwise walking order (H → 1–7 → H) — zero backtracking, and lines up with Thursday closing times:",
         items: [
-          { place: "Hertensteinstrasse", kind: "Street", detail: "Lively pedestrian street (~4 min from Hofquartier) lined with local specialty stores and Swiss staples." },
-          { place: "Weggisgasse", kind: "Street", detail: "Heart of Old Town shopping (watches, jewelry, gifts). Standout shop: Schweizer Heimatwerk for authentic Swiss crafts, textiles & wooden keepsakes." },
-          { place: "Hirschenplatz", kind: "Square", detail: "Standout shop: Victorinox Flagship (Hirschenplatz 12) — build your own Swiss Army Knife and get it custom-engraved on the spot." },
-          { place: "Weinmarkt & Kornmarkt", kind: "Squares", detail: "Lucerne's prettiest painted fresco squares with smaller independent boutiques and great golden-hour photos." },
-          { place: "Kapellgasse → Kapellplatz → Schwanenplatz", kind: "Street & Squares", detail: "Classic souvenir shops right by Chapel Bridge, then a ~7-min walk back along the lakefront to Hofquartier." }
+          { place: "Hertensteinstrasse", kind: "Street", detail: "~4 min SW from Hofquartier; lively pedestrian street lined with specialty stores and Swiss staples." },
+          { place: "Weggisgasse", kind: "Street", detail: "Heart of Old Town shopping (watches, jewelry, gifts). Standout shop: Schweizer Heimatwerk for authentic Swiss crafts & textiles." },
+          { place: "Hirschenplatz", kind: "Square", detail: "Standout shop: Victorinox Flagship (Hirschenplatz 12, closes 18:30 Thu) — build & custom-engrave a Swiss Army Knife on the spot." },
+          { place: "Weinmarkt", kind: "Square", detail: "Lucerne's prettiest painted fresco square with smaller independent boutiques." },
+          { place: "Kornmarkt", kind: "Square", detail: "Old Town Hall & Reuss riverfront; great golden-hour photos." },
+          { place: "Kapellgasse → Kapellplatz", kind: "Street & Square", detail: "Classic souvenir shops right by Chapel Bridge." },
+          { place: "Schwanenplatz", kind: "Square", detail: "Lakefront watch & gift shops, then a ~7-min walk back to Hofquartier (+ Coop Löwencenter open until 21:00 Thu)." }
         ],
-        tip: "Timing tip: Hit Victorinox & small boutiques first (~16:00–18:30). Larger Old Town shops & Coop Löwencenter (3–4 min from Hofquartier) stay open until 20:00–21:00 on Thursdays (Abendverkauf). Most shops close Sundays."
+        tip: "Timing tip: Geographic order and best-time order match! Hit Victorinox (closes 18:30) & small boutiques first, then loop back via Chapel Bridge & Schwanenplatz for golden-hour photos and late-night Thursday shops (20:00–21:00). Most shops close Sundays.",
+        miniMap: {
+          stops: [
+            { badge: "H", name: "Appartements Hofquartier (Start & End)", note: "Lucerne 6006 · Start SW toward Löwenplatz", coords: [47.0558, 8.3133], isBase: true },
+            { badge: "1", name: "1. Hertensteinstrasse", note: "Pedestrian shopping street (~4 min from Hofquartier)", coords: [47.0540, 8.3080] },
+            { badge: "2", name: "2. Weggisgasse", note: "Schweizer Heimatwerk & Old Town shops", coords: [47.0531, 8.3061] },
+            { badge: "3", name: "3. Hirschenplatz (Victorinox)", note: "Victorinox Flagship No. 12 — closes 18:30 Thu", coords: [47.0522, 8.3046] },
+            { badge: "4", name: "4. Weinmarkt", note: "Painted fresco square & small boutiques", coords: [47.0521, 8.3037] },
+            { badge: "5", name: "5. Kornmarkt", note: "Old Town Hall & Reuss riverfront", coords: [47.0518, 8.3054] },
+            { badge: "6", name: "6. Kapellgasse & Kapellplatz", note: "Souvenir shops & Chapel Bridge", coords: [47.0522, 8.3075] },
+            { badge: "7", name: "7. Schwanenplatz", note: "Lakefront shops → 7 min back to Hofquartier", coords: [47.0533, 8.3097] }
+          ],
+          googleMapsWalkUrl: "https://www.google.com/maps/dir/Appartements+Hofquartier,+Lucerne/Hertensteinstrasse,+Lucerne/Weggisgasse,+Lucerne/Victorinox+Store+Lucerne,+Hirschenplatz+12/Weinmarkt,+Lucerne/Kornmarkt,+Lucerne/Kapellgasse,+Lucerne/Schwanenplatz,+Lucerne/Appartements+Hofquartier,+Lucerne/?travelmode=walking"
+        }
       }
     },
     {

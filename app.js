@@ -39,6 +39,7 @@
   let mapInstance = null;
   let markerLayer = null;
   let markersById = {};
+  let miniMapsByDay = {};
   let activeMapFilter = "all";
   let activeSwapTab = "thu10";
   let activeModalBookingId = null;
@@ -640,6 +641,15 @@
 
   // Itinerary
   function renderItinerary() {
+    Object.values(miniMapsByDay).forEach((entry) => {
+      try {
+        if (entry && entry.map) entry.map.remove();
+      } catch {
+        // Ignore teardown errors
+      }
+    });
+    miniMapsByDay = {};
+
     const container = document.getElementById("itinerary-list");
     container.innerHTML = DATA.itinerary
       .map((day) => {
@@ -712,6 +722,15 @@
                       `).join("")}
                     </ol>
                     ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
+                    ${day.collapsible.miniMap ? `
+                      <div class="mini-map-actions">
+                        <button class="btn btn-sm btn-secondary" type="button" data-toggle-minimap="${day.dayNum}">🗺️ Show Walking Mini-Map</button>
+                        <a class="btn btn-sm btn-glacier" href="${escapeHtml(day.collapsible.miniMap.googleMapsWalkUrl)}" target="_blank" rel="noopener noreferrer">Open Loop in Google Maps ↗</a>
+                      </div>
+                      <div class="mini-map-wrap" id="mini-map-wrap-${day.dayNum}" hidden>
+                        <div class="mini-map-canvas" id="mini-map-${day.dayNum}" aria-label="Walking loop mini-map"></div>
+                      </div>
+                    ` : ""}
                   </div>
                 </details>
               ` : ""}
@@ -735,6 +754,64 @@
 
     container.querySelectorAll("[data-show-pin]").forEach((btn) => {
       btn.addEventListener("click", () => focusPinOnMap(btn.dataset.showPin));
+    });
+
+    container.querySelectorAll("[data-toggle-minimap]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dayNum = Number(btn.dataset.toggleMinimap);
+        const day = DATA.itinerary.find((d) => d.dayNum === dayNum);
+        const wrap = document.getElementById(`mini-map-wrap-${dayNum}`);
+        if (!day || !day.collapsible || !day.collapsible.miniMap || !wrap) return;
+
+        const willShow = wrap.hidden;
+        wrap.hidden = !willShow;
+        btn.textContent = willShow ? "Hide Walking Mini-Map" : "🗺️ Show Walking Mini-Map";
+        if (!willShow) return;
+
+        const canvasId = `mini-map-${dayNum}`;
+        const canvas = document.getElementById(canvasId);
+        if (!window.L) {
+          canvas.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.8rem;">Mini-map couldn't load offline — use the Google Maps button above.</div>`;
+          return;
+        }
+
+        if (!miniMapsByDay[dayNum]) {
+          const stops = day.collapsible.miniMap.stops;
+          const loopCoords = stops.map((s) => s.coords).concat([stops[0].coords]);
+          const m = L.map(canvasId, { scrollWheelZoom: false });
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap",
+            maxZoom: 19
+          }).addTo(m);
+          L.polyline(loopCoords, {
+            color: "#0f4c5c",
+            weight: 3,
+            opacity: 0.85,
+            dashArray: "6, 6"
+          }).addTo(m);
+
+          const group = L.featureGroup();
+          stops.forEach((s) => {
+            const marker = L.marker(s.coords, {
+              icon: makePinIcon(s.isBase ? "base" : "base2", s.badge)
+            }).bindPopup(`
+              <div>
+                <h4 class="popup-title">${escapeHtml(s.name)}</h4>
+                <p class="popup-desc" style="margin-bottom:0;">${escapeHtml(s.note)}</p>
+              </div>
+            `);
+            marker.addTo(group);
+          });
+          group.addTo(m);
+          miniMapsByDay[dayNum] = { map: m, bounds: group.getBounds() };
+        }
+
+        const entry = miniMapsByDay[dayNum];
+        setTimeout(() => {
+          entry.map.invalidateSize();
+          entry.map.fitBounds(entry.bounds.pad(0.15));
+        }, 50);
+      });
     });
   }
 
