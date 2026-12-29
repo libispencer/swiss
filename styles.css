@@ -3380,3 +3380,216 @@ a:hover {
   color: var(--primary);
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   Soft Pastel Mist Canvas & True Frosted Glass Layer (Sense-inspired)
+   ========================================================================== */
+:root {
+  --bg: #e9eef2;
+  --text-muted: #495b6b;
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-hover: rgba(255, 255, 255, 0.72);
+  --glass-sub: rgba(255, 255, 255, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 32px rgba(22, 49, 68, 0.08);
+  --glass-header: rgba(255, 255, 255, 0.52);
+  --dock-bg: rgba(255, 255, 255, 0.62);
+}
+
+[data-theme="dark"] {
+  --bg: #06090e;
+  --glass-bg: rgba(20, 25, 33, 0.58);
+  --glass-bg-hover: rgba(28, 35, 46, 0.72);
+  --glass-sub: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.46);
+  --glass-header: rgba(12, 16, 22, 0.56);
+  --dock-bg: rgba(16, 21, 29, 0.66);
+}
+
+body::before {
+  background:
+    radial-gradient(58% 48% at 8% 6%, rgba(244, 218, 203, 0.68), transparent 68%),
+    radial-gradient(56% 48% at 90% 8%, rgba(196, 232, 223, 0.72), transparent 68%),
+    radial-gradient(60% 52% at 82% 88%, rgba(214, 205, 240, 0.72), transparent 70%),
+    radial-gradient(54% 48% at 14% 92%, rgba(195, 223, 245, 0.64), transparent 70%);
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(58% 48% at 10% 8%, rgba(243, 148, 68, 0.16), transparent 68%),
+    radial-gradient(56% 48% at 88% 12%, rgba(32, 92, 126, 0.3), transparent 68%),
+    radial-gradient(60% 52% at 78% 90%, rgba(107, 78, 255, 0.14), transparent 70%),
+    radial-gradient(52% 46% at 16% 88%, rgba(16, 185, 129, 0.11), transparent 70%);
+}
+
+/* Primary frosted glass blocks */
+.site-header {
+  background: var(--glass-header);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.site-footer {
+  background: var(--glass-header);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-top: 1px solid var(--glass-border);
+}
+
+.hero-readiness,
+.hero-budget-card,
+.booking-card,
+.card,
+.map-card,
+#itinerary .itinerary-list,
+.swap-card,
+.packing-hero,
+.packing-group,
+.kosher-banner {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+.hero-readiness {
+  background:
+    radial-gradient(80% 110% at 0% 0%, rgba(244, 218, 203, 0.24), transparent 60%),
+    radial-gradient(80% 110% at 100% 100%, rgba(214, 205, 240, 0.24), transparent 62%),
+    var(--glass-bg);
+}
+
+[data-theme="dark"] .hero-readiness {
+  background:
+    radial-gradient(80% 110% at 0% 0%, rgba(243, 148, 68, 0.1), transparent 60%),
+    radial-gradient(80% 110% at 100% 100%, rgba(107, 78, 255, 0.1), transparent 62%),
+    var(--glass-bg);
+}
+
+.boarding-pass-card {
+  background:
+    radial-gradient(60% 100% at 100% 0%, rgba(195, 223, 245, 0.28), transparent 65%),
+    var(--glass-bg);
+}
+
+[data-theme="dark"] .boarding-pass-card {
+  background:
+    radial-gradient(60% 100% at 100% 0%, rgba(32, 92, 126, 0.22), transparent 65%),
+    var(--glass-bg);
+}
+
+.booking-card:hover,
+.hero-budget-card:hover {
+  background: var(--glass-bg-hover);
+}
+
+.map-legend {
+  background: var(--glass-sub);
+  border-top: 1px solid var(--glass-border);
+}
+
+.packing-group-body {
+  background: var(--glass-sub);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Soft translucent nested pills & sub-blocks */
+.stay-date-strip,
+.fare-card,
+.check-tile,
+.milestone-chip,
+.map-pin-chip,
+.day-collapsible,
+.ledger-summary-pill,
+.tracking-form,
+.option-item,
+.filter-btn,
+.tab-btn,
+.theme-toggle-btn {
+  background: var(--glass-sub);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.day-collapsible summary {
+  background: var(--glass-sub);
+}
+
+.milestone-chip:hover,
+.map-pin-chip:hover,
+.filter-btn:hover,
+.tab-btn:hover,
+.theme-toggle-btn:hover,
+.check-tile:hover,
+.fare-card:hover {
+  background: var(--glass-bg-hover);
+}
+
+.filter-btn.active,
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+.milestone-chip.done,
+.check-tile.checked,
+.fare-card.active,
+.swap-card.selected-swap,
+.ledger-summary-pill.remaining {
+  background: var(--emerald-soft);
+}
+
+.ledger-summary-pill.remaining.over {
+  background: var(--swiss-red-soft);
+}
+
+/* Glassy modal / mobile bottom sheet & dock */
+.modal {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg), var(--glass-specular);
+}
+
+[data-theme="dark"] .modal {
+  background: rgba(18, 23, 30, 0.82);
+}
+
+.mobile-bottom-nav {
+  background: var(--dock-bg);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+/* Keep leg line plane chip clean on glass */
+.leg-line i {
+  background: var(--glass-bg-hover);
+}
+
+@media print {
+  .hero-readiness,
+  .hero-budget-card,
+  .booking-card,
+  .card,
+  .map-card,
+  #itinerary .itinerary-list,
+  .swap-card,
+  .packing-hero,
+  .packing-group,
+  .kosher-banner {
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
