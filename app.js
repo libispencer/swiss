@@ -817,12 +817,7 @@
     if (strip) {
       strip.innerHTML = DATA.itinerary
         .map((day) => {
-          const dotCls =
-            day.cardType === "holiday" ? "dot-violet" : day.cardType === "travel" ? "dot-hub" : day.dayNum <= 4 ? "dot-base1" : "dot-base2";
-          return `<button type="button" class="day-strip-pill ${state.expandedDays[day.dayNum] ? "is-open" : ""}" data-jump-day="${day.dayNum}">
-            <i class="dot ${dotCls}"></i>
-            <span>${escapeHtml(day.dateLabel)}</span>
-          </button>`;
+          return `<button type="button" class="day-strip-pill ${state.expandedDays[day.dayNum] ? "is-open" : ""}" data-jump-day="${day.dayNum}">${escapeHtml(day.dateLabel)}</button>`;
         })
         .join("");
       strip.querySelectorAll("[data-jump-day]").forEach((pill) => {
@@ -847,86 +842,84 @@
             : day.cardType === "travel"
             ? "travel-card"
             : "";
-        const nodeNum = String(day.dayNum).padStart(2, "0");
+        const shortBase = day.base
+          .replace("Base 1 · ", "")
+          .replace("Base 2 · ", "")
+          .replace("Transition → Base 2", "Transition");
 
         return `
-          <div class="timeline-item ${cardCls}">
-            <span class="day-node" aria-hidden="true">${nodeNum}</span>
-            <article class="day-card ${cardCls} ${isOpen ? "open" : ""}" data-day="${day.dayNum}">
-              <button class="day-header" type="button" aria-expanded="${isOpen}">
-                <div class="day-left">
-                  <div class="day-date-pill">
-                    <small>${escapeHtml(day.weekday)}</small>
-                    ${escapeHtml(day.dateLabel)}
-                  </div>
-                  <div class="day-title-wrap">
-                    <h3>${escapeHtml(day.title)}</h3>
-                    <p>${escapeHtml(day.summary)}</p>
-                  </div>
+          <article class="day-card ${cardCls} ${isOpen ? "open" : ""}" data-day="${day.dayNum}">
+            <button class="day-header" type="button" aria-expanded="${isOpen}">
+              <div class="day-left">
+                <div class="day-date-pill">
+                  <small>${escapeHtml(day.weekday)}</small>
+                  ${escapeHtml(day.dateLabel)}
                 </div>
-                <div class="day-right">
-                  <span class="badge ${day.cardType === "holiday" ? "badge-purple" : "badge-alpine"}">${escapeHtml(day.base)}</span>
-                  <span class="chevron" aria-hidden="true">▾</span>
+                <div class="day-title-wrap">
+                  <h3>${escapeHtml(day.title)}</h3>
                 </div>
-              </button>
-              <div class="day-body">
-                <div class="day-metrics-row">
-                  <div class="day-metric-tile"><span>🚆 Transit</span><strong>${escapeHtml(day.transit)}</strong></div>
-                  <div class="day-metric-tile"><span>💰 Est. Cost</span><strong>${escapeHtml(day.costEst)}</strong></div>
-                  <div class="day-metric-tile"><span>🌤️ Tip / Weather</span><strong>${escapeHtml(day.weatherNote)}</strong></div>
-                </div>
-                <ol class="day-step-list">
-                  ${day.highlights
-                    .map(
-                      (h, idx) => `<li><span class="step-num">${String(idx + 1).padStart(2, "0")}</span><p>${escapeHtml(h)}</p></li>`
-                    )
-                    .join("")}
-                </ol>
-                <div class="day-links">
-                  ${day.badges.map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join("")}
-                  <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
-                  ${day.links
-                    .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
-                    .join("")}
-                </div>
-                ${day.collapsible ? `
-                  <details class="day-collapsible">
-                    <summary>
-                      <div class="day-collapsible-head">
-                        <strong>${escapeHtml(day.collapsible.title)}</strong>
-                        <span>${escapeHtml(day.collapsible.subtitle)}</span>
-                      </div>
-                      <span class="day-collapsible-chevron" aria-hidden="true">▾</span>
-                    </summary>
-                    <div class="day-collapsible-body">
-                      <p class="day-collapsible-note">${escapeHtml(day.collapsible.note)}</p>
-                      <ol class="day-collapsible-list">
-                        ${day.collapsible.items.map((item) => `
-                          <li>
-                            <div class="day-collapsible-item-head">
-                              <strong>${escapeHtml(item.place)}</strong>
-                              <span class="badge badge-neutral">${escapeHtml(item.kind)}</span>
-                            </div>
-                            <p>${escapeHtml(item.detail)}</p>
-                          </li>
-                        `).join("")}
-                      </ol>
-                      ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
-                      ${day.collapsible.miniMap ? `
-                        <div class="mini-map-actions">
-                          <button class="btn btn-sm btn-secondary" type="button" data-toggle-minimap="${day.dayNum}">🗺️ Show Walking Mini-Map</button>
-                          <a class="btn btn-sm btn-glacier" href="${escapeHtml(day.collapsible.miniMap.googleMapsWalkUrl)}" target="_blank" rel="noopener noreferrer">Open Loop in Google Maps ↗</a>
-                        </div>
-                        <div class="mini-map-wrap" id="mini-map-wrap-${day.dayNum}" hidden>
-                          <div class="mini-map-canvas" id="mini-map-${day.dayNum}" aria-label="Walking loop mini-map"></div>
-                        </div>
-                      ` : ""}
-                    </div>
-                  </details>
-                ` : ""}
               </div>
-            </article>
-          </div>
+              <div class="day-right">
+                <span class="day-base-label">${escapeHtml(shortBase)}</span>
+                <span class="chevron" aria-hidden="true">▾</span>
+              </div>
+            </button>
+            <div class="day-body">
+              <div class="day-metrics-row">
+                <div class="day-metric-tile"><span>Transit</span><strong>${escapeHtml(day.transit)}</strong></div>
+                <div class="day-metric-tile"><span>Est. Cost</span><strong>${escapeHtml(day.costEst)}</strong></div>
+                <div class="day-metric-tile"><span>Tip / Weather</span><strong>${escapeHtml(day.weatherNote)}</strong></div>
+              </div>
+              <ol class="day-step-list">
+                ${day.highlights
+                  .map(
+                    (h, idx) => `<li><span class="step-num">${String(idx + 1).padStart(2, "0")}</span><p>${escapeHtml(h)}</p></li>`
+                  )
+                  .join("")}
+              </ol>
+              <div class="day-links">
+                <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
+                ${day.links
+                  .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
+                  .join("")}
+              </div>
+              ${day.collapsible ? `
+                <details class="day-collapsible">
+                  <summary>
+                    <div class="day-collapsible-head">
+                      <strong>${escapeHtml(day.collapsible.title)}</strong>
+                      <span>${escapeHtml(day.collapsible.subtitle)}</span>
+                    </div>
+                    <span class="day-collapsible-chevron" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="day-collapsible-body">
+                    <p class="day-collapsible-note">${escapeHtml(day.collapsible.note)}</p>
+                    <ol class="day-collapsible-list">
+                      ${day.collapsible.items.map((item) => `
+                        <li>
+                          <div class="day-collapsible-item-head">
+                            <strong>${escapeHtml(item.place)}</strong>
+                            <span class="badge badge-neutral">${escapeHtml(item.kind)}</span>
+                          </div>
+                          <p>${escapeHtml(item.detail)}</p>
+                        </li>
+                      `).join("")}
+                    </ol>
+                    ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
+                    ${day.collapsible.miniMap ? `
+                      <div class="mini-map-actions">
+                        <button class="btn btn-sm btn-secondary" type="button" data-toggle-minimap="${day.dayNum}">Show Walking Mini-Map</button>
+                        <a class="btn btn-sm btn-glacier" href="${escapeHtml(day.collapsible.miniMap.googleMapsWalkUrl)}" target="_blank" rel="noopener noreferrer">Open Loop in Google Maps ↗</a>
+                      </div>
+                      <div class="mini-map-wrap" id="mini-map-wrap-${day.dayNum}" hidden>
+                        <div class="mini-map-canvas" id="mini-map-${day.dayNum}" aria-label="Walking loop mini-map"></div>
+                      </div>
+                    ` : ""}
+                  </div>
+                </details>
+              ` : ""}
+            </div>
+          </article>
         `;
       })
       .join("");
@@ -956,7 +949,7 @@
 
         const willShow = wrap.hidden;
         wrap.hidden = !willShow;
-        btn.textContent = willShow ? "Hide Walking Mini-Map" : "🗺️ Show Walking Mini-Map";
+        btn.textContent = willShow ? "Hide Walking Mini-Map" : "Show Walking Mini-Map";
         if (!willShow) return;
 
         const canvasId = `mini-map-${dayNum}`;

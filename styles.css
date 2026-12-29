@@ -3148,3 +3148,194 @@ a:hover {
     padding: 5px 10px;
   }
 }
+
+/* ==========================================================================
+   Minimalist Itinerary Overrides (Unified Card List, Hairline Dividers,
+   Zero Emojis, Quiet Typography)
+   ========================================================================== */
+#itinerary .day-strip {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#itinerary .day-strip-pill {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#itinerary .day-strip-pill.is-open,
+#itinerary .day-strip-pill:hover {
+  background: var(--surface-solid);
+  border-color: var(--border-strong);
+  color: var(--text);
+  box-shadow: none;
+}
+
+#itinerary .itinerary-list {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  gap: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+#itinerary .day-card {
+  background: transparent;
+  border: none;
+  border-left: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#itinerary .day-card:last-child {
+  border-bottom: none;
+}
+
+#itinerary .day-card.open {
+  box-shadow: none;
+}
+
+#itinerary .day-header {
+  padding: 15px 18px;
+  min-height: 54px;
+}
+
+#itinerary .day-date-pill {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  min-width: 80px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#itinerary .holiday-card .day-date-pill {
+  background: transparent;
+  color: var(--violet);
+}
+
+#itinerary .day-date-pill small {
+  font-size: 0.63rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 1px;
+}
+
+#itinerary .day-title-wrap h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.day-base-label {
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+#itinerary .day-body {
+  padding: 4px 18px 18px;
+  border-top: none;
+  background: transparent;
+}
+
+#itinerary .day-metrics-row {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  margin-bottom: 14px;
+}
+
+#itinerary .day-metric-tile {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 14px;
+}
+
+#itinerary .day-metric-tile:first-child {
+  padding-left: 0;
+}
+
+#itinerary .day-metric-tile:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+#itinerary .day-metric-tile strong {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+#itinerary .step-num {
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  width: 22px;
+  height: auto;
+  padding-top: 2px;
+  justify-content: flex-start;
+}
+
+#itinerary .day-step-list {
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+#itinerary .day-step-list li {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+}
+
+#itinerary .day-step-list li p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+#itinerary .day-links {
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  #itinerary .day-header {
+    padding: 13px 14px;
+  }
+  #itinerary .day-date-pill {
+    min-width: 68px;
+    font-size: 0.76rem;
+  }
+  .day-base-label {
+    display: none;
+  }
+  #itinerary .day-body {
+    padding: 2px 14px 16px;
+  }
+  #itinerary .day-metric-tile {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 7px 0;
+  }
+  #itinerary .day-metric-tile:first-child {
+    padding-top: 0;
+  }
+  #itinerary .day-metric-tile:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
