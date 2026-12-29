@@ -841,6 +841,7 @@
                 </div>
               </div>
               <div class="day-right">
+                ${day.cardType === "travel" ? '<span class="day-transit-tag">Transit</span>' : ""}
                 <span class="day-base-label">${escapeHtml(shortBase)}</span>
                 <span class="chevron" aria-hidden="true">▾</span>
               </div>

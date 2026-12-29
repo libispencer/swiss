@@ -3358,3 +3358,25 @@ a:hover {
 #budget .ledger-main small {
   margin: 2px 0 0;
 }
+
+/* Subtle Minimalist Transit-Day Highlight (Days 1, 5, 10) */
+#itinerary .day-card.travel-card {
+  box-shadow: inset 3px 0 0 var(--primary);
+  background: color-mix(in srgb, var(--primary-soft) 45%, transparent);
+}
+
+#itinerary .day-card.travel-card .day-date-pill {
+  color: var(--primary);
+}
+
+.day-transit-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  white-space: nowrap;
+}
