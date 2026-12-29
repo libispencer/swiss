@@ -3339,3 +3339,22 @@ a:hover {
     padding-bottom: 0;
   }
 }
+
+/* Minimalist Budget Ledger Overrides (Clean Hairline Rows, No Mini-Bars) */
+#budget .budget-ledger {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+#budget .ledger-row {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 11px 2px;
+}
+
+#budget .ledger-main small {
+  margin: 2px 0 0;
+}

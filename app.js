@@ -1126,13 +1126,11 @@
 
   function renderBudget() {
     const calc = calculateBudget();
-    const maxRow = Math.max(...calc.rows.map((r) => r.usd), 1);
     const ledger = document.getElementById("budget-ledger");
     if (ledger) {
       ledger.innerHTML = calc.rows
         .map((r) => {
           const color = bucketColorForRow(r.label);
-          const barW = Math.max(4, Math.round((r.usd / maxRow) * 100));
           return `
             <div class="ledger-row">
               <i class="ledger-dot" style="background:${color};"></i>
@@ -1142,9 +1140,6 @@
                   <span class="ledger-usd">${fmtUsd(r.usd)}</span>
                 </div>
                 <small>${escapeHtml(r.note)}</small>
-                <div class="ledger-mini-track" aria-hidden="true">
-                  <div class="ledger-mini-fill" style="width:${barW}%;background:${color};"></div>
-                </div>
               </div>
             </div>
           `;
