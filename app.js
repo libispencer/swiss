@@ -813,25 +813,6 @@
     });
     miniMapsByDay = {};
 
-    const strip = document.getElementById("itinerary-day-strip");
-    if (strip) {
-      strip.innerHTML = DATA.itinerary
-        .map((day) => {
-          return `<button type="button" class="day-strip-pill ${state.expandedDays[day.dayNum] ? "is-open" : ""}" data-jump-day="${day.dayNum}">${escapeHtml(day.dateLabel)}</button>`;
-        })
-        .join("");
-      strip.querySelectorAll("[data-jump-day]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          const dn = Number(pill.dataset.jumpDay);
-          state.expandedDays[dn] = true;
-          saveState();
-          renderItinerary();
-          const targetCard = document.querySelector(`.day-card[data-day="${dn}"]`);
-          if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-    }
-
     const container = document.getElementById("itinerary-list");
     container.innerHTML = DATA.itinerary
       .map((day) => {
