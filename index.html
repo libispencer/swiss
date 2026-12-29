@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f2f6f7" />
   <title>Swiss 2027 — 6–15 June</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Urbanist:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261228m" />
+  <link rel="stylesheet" href="styles.css?v=20261229a" />
 </head>
 <body>
   <header class="site-header">
@@ -32,35 +38,41 @@
         <a href="#pack" data-page-link="pack">Pack</a>
       </nav>
 
-      <a class="header-kpi" href="#budget" data-page-link="budget" id="header-budget-kpi">
-        <strong class="kpi-value" id="header-total-usd">$5,572</strong>
-        <span class="kpi-sub" id="header-budget-pill">$228 left</span>
-      </a>
+      <div class="header-right">
+        <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Switch light/dark theme">☾</button>
+        <a class="header-kpi" href="#budget" data-page-link="budget" id="header-budget-kpi">
+          <strong class="kpi-value" id="header-total-usd">$5,572</strong>
+          <span class="kpi-sub" id="header-budget-pill">$228 left</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="container" id="top">
     <!-- Bookings Page -->
     <section id="bookings" class="section page-view active" data-page="bookings">
-      <div class="hero-strip" aria-label="Trip summary">
-        <div class="hero-stat">
+      <div class="bento-hero" aria-label="Trip summary">
+        <div class="bento-tile bento-tile-dates">
           <span class="stat-label">Dates</span>
           <strong>6–15 June 2027</strong>
           <small>Shavuot Fri 11 · Shabbat Sat 12</small>
         </div>
-        <div class="hero-stat">
+        <div class="bento-tile bento-tile-lodging">
           <span class="stat-label">Lodging Pair</span>
           <strong id="hero-lodging-pair">Studio Regina + Hofquartier</strong>
           <small id="hero-lodging-cost">CHF 1,913 (~$2,219)</small>
         </div>
-        <div class="hero-stat">
+        <div class="bento-tile bento-tile-flights">
           <span class="stat-label">Flights (EL AL)</span>
           <strong id="hero-flight-summary">LY347 / LY348 · Classic</strong>
           <small>07:50 → 11:15 · 12:30 → 17:25</small>
         </div>
-        <div class="hero-stat">
+        <div class="bento-tile bento-tile-progress">
           <span class="stat-label">Booked</span>
           <strong id="hero-progress">2 / 6 Done</strong>
+          <div class="mini-progress-track" aria-hidden="true">
+            <div class="mini-progress-fill" id="hero-progress-bar" style="width: 33%"></div>
+          </div>
           <small>Flights · Bases · Insurance · Pass</small>
         </div>
       </div>
@@ -156,6 +168,16 @@
           <div class="card-header-row">
             <h3>Calculator</h3>
             <span class="badge badge-success" id="budget-status-badge">$228 under $5,800</span>
+          </div>
+
+          <div class="budget-hero-metric">
+            <div class="budget-big-num" id="budget-big-total">$5,572</div>
+            <span class="budget-big-sub">Estimated total for 2 adults</span>
+          </div>
+
+          <div class="breakdown-wrap" aria-label="Spending breakdown by category">
+            <div class="breakdown-bar" id="budget-breakdown-bar"></div>
+            <div class="breakdown-legend" id="budget-breakdown-legend"></div>
           </div>
 
           <div class="quick-selectors">
@@ -286,6 +308,7 @@
   <!-- Detail Modal / Bottom Sheet -->
   <div class="modal-backdrop" id="detail-modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sheet-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div>
           <span class="badge badge-neutral" id="modal-category-badge">Booking</span>
@@ -305,7 +328,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261228m"></script>
-  <script src="app.js?v=20261228m"></script>
+  <script src="data.js?v=20261229a"></script>
+  <script src="app.js?v=20261229a"></script>
 </body>
 </html>

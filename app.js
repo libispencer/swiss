@@ -3,6 +3,29 @@
 
   const DATA = window.TRIP_DATA;
   const STORAGE_KEY = "switzerland_trip_2027_state_v1";
+  const THEME_KEY = "switzerland_trip_2027_theme_v1";
+
+  function applyTheme(theme) {
+    const t = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.textContent = t === "dark" ? "☀" : "☾";
+      btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#070a0d" : "#f2f6f7");
+  }
+
+  function loadInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    return "light";
+  }
 
   const DEFAULT_STATE = {
     selectedFlightId: "classic",
@@ -215,6 +238,10 @@
     const statuses = Object.values(state.bookingMeta);
     const readyCount = statuses.filter((s) => s.status === "Booked" || s.status === "On Hold").length;
     document.getElementById("hero-progress").textContent = `${readyCount} / ${DATA.bookings.length} Done`;
+    const progressBar = document.getElementById("hero-progress-bar");
+    if (progressBar) {
+      progressBar.style.width = `${Math.round((readyCount / DATA.bookings.length) * 100)}%`;
+    }
   }
 
   function renderBookings() {
@@ -268,7 +295,7 @@
             </div>
             <div class="booking-card-foot">
               <span class="booking-price">${escapeHtml(priceText)}</span>
-              <span class="click-hint">Details &amp; Options →</span>
+              <span class="card-arrow-btn" aria-hidden="true">↗</span>
             </div>
           </button>
         `;
@@ -981,6 +1008,35 @@
     }
 
     document.getElementById("budget-bar-spent").textContent = `${fmtUsd(calc.total)} estimated (${Math.round((calc.total / DATA.meta.budgetCap) * 100)}%)`;
+
+    const bigNum = document.getElementById("budget-big-total");
+    if (bigNum) bigNum.textContent = fmtUsd(calc.total);
+
+    const breakdownBar = document.getElementById("budget-breakdown-bar");
+    const breakdownLegend = document.getElementById("budget-breakdown-legend");
+    if (breakdownBar && breakdownLegend && calc.total > 0) {
+      const lodgingUsd = calc.b1Usd + calc.b2Usd;
+      const flightsUsd = calc.flight.priceUsd + calc.flight.protectEstUsd;
+      const transitLiftsUsd = calc.rows
+        .filter((r) => /Half Fare|Trains|Lifts|Optional:/i.test(r.label))
+        .reduce((s, r) => s + r.usd, 0);
+      const otherUsd = Math.max(0, calc.total - lodgingUsd - flightsUsd - transitLiftsUsd);
+
+      const buckets = [
+        { label: "Lodging", usd: lodgingUsd, color: "var(--cat-lodging)" },
+        { label: "Flights", usd: flightsUsd, color: "var(--cat-flights)" },
+        { label: "Transit & Lifts", usd: transitLiftsUsd, color: "var(--cat-transit)" },
+        { label: "Food, Ins & Misc", usd: otherUsd, color: "var(--cat-other)" }
+      ];
+
+      breakdownBar.innerHTML = buckets
+        .map((b) => `<div class="breakdown-seg" style="width:${((b.usd / calc.total) * 100).toFixed(1)}%;background:${b.color};" title="${escapeHtml(b.label)}: ${fmtUsd(b.usd)}"></div>`)
+        .join("");
+
+      breakdownLegend.innerHTML = buckets
+        .map((b) => `<span><i style="background:${b.color};"></i>${escapeHtml(b.label)} <strong>${Math.round((b.usd / calc.total) * 100)}%</strong></span>`)
+        .join("");
+    }
   }
 
   // Checklists
@@ -1115,6 +1171,19 @@
   }
 
   function wireGlobalEvents() {
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch {
+          // Ignore storage errors
+        }
+      });
+    }
+
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("detail-modal-backdrop").addEventListener("click", (e) => {
       if (e.target.id === "detail-modal-backdrop") closeModal();
@@ -1227,6 +1296,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    applyTheme(loadInitialTheme());
     refreshAll();
     renderItinerary();
     renderSwapsTab();
