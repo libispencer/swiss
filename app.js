@@ -239,6 +239,11 @@
     return "var(--cat-other)";
   }
 
+  function getBookingStatus(bookingId) {
+    const found = DATA.bookings.find((b) => b.id === bookingId);
+    return (found && found.defaultStatus) || "Not Started";
+  }
+
   function renderHeaderAndHero() {
     const calc = calculateBudget();
     document.getElementById("header-total-usd").textContent = fmtUsd(calc.total);
@@ -251,9 +256,10 @@
       pill.classList.add("over-budget");
     }
 
-    const readyCount = Object.values(state.bookingMeta).filter(
-      (s) => s.status === "Booked" || s.status === "On Hold"
-    ).length;
+    const readyCount = DATA.bookings.filter((b) => {
+      const st = getBookingStatus(b.id);
+      return st === "Booked" || st === "On Hold";
+    }).length;
     const totalCount = DATA.bookings.length;
     const pct = totalCount ? readyCount / totalCount : 0;
 
@@ -277,7 +283,7 @@
       };
       milestonesEl.innerHTML = DATA.bookings
         .map((b) => {
-          const st = (state.bookingMeta[b.id] || {}).status || "Not Started";
+          const st = getBookingStatus(b.id);
           const done = st === "Booked" || st === "On Hold";
           return `<button type="button" class="milestone-chip ${done ? "done" : ""}" data-open-milestone="${escapeHtml(b.id)}">
             <span>${done ? "✓" : "○"}</span>${escapeHtml(shortLabels[b.id] || b.category)}
@@ -322,7 +328,8 @@
 
     grid.innerHTML = DATA.bookings
       .map((b) => {
-        const meta = state.bookingMeta[b.id] || { status: "Not Started", confirmation: "" };
+        const status = getBookingStatus(b.id);
+        const meta = { status, confirmation: "" };
 
         if (b.id === "flights") {
           const priceText = fmtUsd(calc.flight.priceUsd + calc.flight.protectEstUsd);
@@ -423,7 +430,7 @@
     const booking = DATA.bookings.find((b) => b.id === bookingId);
     if (!booking) return;
 
-    const meta = state.bookingMeta[bookingId] || { status: "Not Started", confirmation: "", notes: "" };
+    const status = getBookingStatus(bookingId);
     document.getElementById("modal-category-badge").textContent = booking.category;
     document.getElementById("modal-title").textContent = booking.title;
 
@@ -519,45 +526,16 @@
     const body = document.getElementById("modal-body");
     body.innerHTML = `
       <div class="modal-section">
-        <h4>Your Booking Tracker (Saved in Browser)</h4>
-        <div class="tracking-form">
-          <label class="field-group">
-            <span>Status</span>
-            <select id="modal-status-select">
-              ${["Not Started", "Messaged", "On Hold", "Booked"]
-                .map((s) => `<option value="${s}" ${meta.status === s ? "selected" : ""}>${s}</option>`)
-                .join("")}
-            </select>
-          </label>
-          <label class="field-group">
-            <span>Confirmation / Reference #</span>
-            <input id="modal-conf-input" type="text" placeholder="e.g. HMABC123 / PNR" value="${escapeHtml(meta.confirmation || "")}" />
-          </label>
-          <label class="field-group full-span">
-            <span>Notes</span>
-            <textarea id="modal-notes-input" rows="2" placeholder="${escapeHtml(booking.notesPrompt || "Add notes...")}">${escapeHtml(meta.notes || "")}</textarea>
-          </label>
+        <div class="card-header-row" style="margin-bottom:0;">
+          <span class="badge ${statusBadgeClass(status)}">${escapeHtml(status)}</span>
+          <span class="booking-deadline" style="font-size:0.8rem;">${escapeHtml(booking.deadline)}</span>
         </div>
+        <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${escapeHtml(booking.summaryMeta)}</p>
       </div>
       ${optionsHtml}
       ${messageHtml}
       ${linksHtml}
     `;
-
-    // Wire tracking inputs
-    const updateMeta = () => {
-      state.bookingMeta[bookingId] = {
-        status: document.getElementById("modal-status-select").value,
-        confirmation: document.getElementById("modal-conf-input").value.trim(),
-        notes: document.getElementById("modal-notes-input").value
-      };
-      saveState();
-      renderBookings();
-      renderHeaderAndHero();
-    };
-    document.getElementById("modal-status-select").addEventListener("change", updateMeta);
-    document.getElementById("modal-conf-input").addEventListener("input", updateMeta);
-    document.getElementById("modal-notes-input").addEventListener("input", updateMeta);
 
     // Wire copy message button
     const copyBtn = document.getElementById("copy-host-msg-btn");
@@ -1429,27 +1407,14 @@
       });
     });
 
-    document.getElementById("export-state-btn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "switzerland-trip-2027-backup.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Exported JSON backup.");
-    });
-
     document.getElementById("reset-state-btn").addEventListener("click", () => {
-      if (!confirm("Reset all saved booking statuses, notes, selections, and checkboxes?")) return;
+      if (!confirm("Reset all checklist items and budget toggles?")) return;
       state = clone(DEFAULT_STATE);
       saveState();
       refreshAll();
       renderItinerary();
       renderSwapsTab();
-      showToast("Reset to default trip plan.");
+      showToast("Reset checklists to default.");
     });
   }
 
