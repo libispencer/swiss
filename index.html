@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229a" />
+  <link rel="stylesheet" href="styles.css?v=20261229b" />
 </head>
 <body>
   <header class="site-header">
@@ -51,30 +51,37 @@
   <main class="container" id="top">
     <!-- Bookings Page -->
     <section id="bookings" class="section page-view active" data-page="bookings">
-      <div class="bento-hero" aria-label="Trip summary">
-        <div class="bento-tile bento-tile-dates">
-          <span class="stat-label">Dates</span>
-          <strong>6–15 June 2027</strong>
-          <small>Shavuot Fri 11 · Shabbat Sat 12</small>
-        </div>
-        <div class="bento-tile bento-tile-lodging">
-          <span class="stat-label">Lodging Pair</span>
-          <strong id="hero-lodging-pair">Studio Regina + Hofquartier</strong>
-          <small id="hero-lodging-cost">CHF 1,913 (~$2,219)</small>
-        </div>
-        <div class="bento-tile bento-tile-flights">
-          <span class="stat-label">Flights (EL AL)</span>
-          <strong id="hero-flight-summary">LY347 / LY348 · Classic</strong>
-          <small>07:50 → 11:15 · 12:30 → 17:25</small>
-        </div>
-        <div class="bento-tile bento-tile-progress">
-          <span class="stat-label">Booked</span>
-          <strong id="hero-progress">2 / 6 Done</strong>
-          <div class="mini-progress-track" aria-hidden="true">
-            <div class="mini-progress-fill" id="hero-progress-bar" style="width: 33%"></div>
+      <div class="hero-bento" aria-label="Trip readiness and budget overview">
+        <div class="hero-readiness">
+          <div class="hero-readiness-top">
+            <div class="ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="ring-svg">
+                <circle class="ring-track" cx="32" cy="32" r="26" />
+                <circle class="ring-fill" id="hero-ring-fill" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="108.9" />
+              </svg>
+              <span class="ring-center" id="hero-progress">2/6</span>
+            </div>
+            <div class="hero-readiness-copy">
+              <span class="stat-label">6–15 June 2027 · 9 Nights</span>
+              <h2>Trip Readiness</h2>
+              <small>2 adults · Shavuot Fri 11 · Shabbat Sat 12</small>
+            </div>
           </div>
-          <small>Flights · Bases · Insurance · Pass</small>
+          <div class="milestone-chips" id="hero-milestones" aria-label="Booking milestones"></div>
         </div>
+
+        <a class="hero-budget-card" href="#budget" data-page-link="budget">
+          <div class="hero-budget-top">
+            <span class="stat-label">Budget Snapshot</span>
+            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+          </div>
+          <div class="hero-budget-num" id="hero-budget-total">$5,572</div>
+          <div class="hero-budget-meta">
+            <span class="badge badge-success" id="hero-budget-left">+$228 buffer</span>
+            <small>of $5,800 cap</small>
+          </div>
+          <div class="breakdown-bar hero-mini-bar" id="hero-budget-mini-bar"></div>
+        </a>
       </div>
 
       <div class="section-head">
@@ -109,6 +116,7 @@
       </div>
 
       <div class="map-card">
+        <div class="map-hud-pill" id="map-pin-count">15 stops · Rail loop</div>
         <div id="overview-map" aria-label="Overview map of Switzerland trip locations"></div>
         <div class="map-legend">
           <span><i class="dot dot-hub"></i> Hubs</span>
@@ -118,6 +126,8 @@
           <span><i class="dot dot-optional"></i> Optional</span>
         </div>
       </div>
+
+      <div class="map-pin-chips" id="map-pin-chips" aria-label="Jump to location on map"></div>
     </section>
 
     <!-- Day-by-Day Itinerary Page -->
@@ -133,7 +143,9 @@
         </div>
       </div>
 
-      <div class="itinerary-list" id="itinerary-list"></div>
+      <div class="day-strip" id="itinerary-day-strip" aria-label="Quick jump to day"></div>
+
+      <div class="itinerary-list itinerary-timeline" id="itinerary-list"></div>
 
       <div id="swaps" class="swaps-sub">
         <div class="swaps-sub-head">
@@ -166,25 +178,28 @@
       <div class="budget-layout">
         <div class="card budget-card">
           <div class="card-header-row">
-            <h3>Calculator</h3>
+            <h3>Spending Overview</h3>
             <span class="badge badge-success" id="budget-status-badge">$228 under $5,800</span>
           </div>
 
-          <div class="budget-hero-metric">
-            <div class="budget-big-num" id="budget-big-total">$5,572</div>
-            <span class="budget-big-sub">Estimated total for 2 adults</span>
+          <div class="budget-analytics-top">
+            <div class="donut-wrap" aria-label="Budget donut chart">
+              <svg viewBox="0 0 120 120" class="donut-svg" id="budget-donut-svg"></svg>
+              <div class="donut-center">
+                <strong id="budget-donut-pct">96%</strong>
+                <small>of $5.8k</small>
+              </div>
+            </div>
+            <div class="budget-analytics-meta">
+              <div class="budget-big-num" id="budget-big-total">$5,572</div>
+              <span class="budget-big-sub">Estimated total for 2 adults</span>
+              <div class="breakdown-legend" id="budget-breakdown-legend"></div>
+            </div>
           </div>
 
-          <div class="breakdown-wrap" aria-label="Spending breakdown by category">
-            <div class="breakdown-bar" id="budget-breakdown-bar"></div>
-            <div class="breakdown-legend" id="budget-breakdown-legend"></div>
-          </div>
-
-          <div class="quick-selectors">
-            <label class="field-group">
-              <span>EL AL Fare (2 Adults)</span>
-              <select id="quick-flight-select"></select>
-            </label>
+          <div class="fare-selector-wrap">
+            <span class="stat-label" style="display:block;margin-bottom:6px;">EL AL Fare Tier (2 Adults)</span>
+            <div class="fare-cards" id="fare-card-selector"></div>
           </div>
 
           <div class="budget-bar-wrap" aria-label="Budget progress bar">
@@ -192,34 +207,22 @@
               <div class="budget-bar-fill" id="budget-bar-fill"></div>
             </div>
             <div class="budget-bar-labels">
-              <span id="budget-bar-spent">$5,230 estimated</span>
+              <span id="budget-bar-spent">$5,572 estimated</span>
               <span>$5,800 cap</span>
             </div>
           </div>
 
-          <div class="table-wrap">
-            <table class="budget-table">
-              <thead>
-                <tr>
-                  <th>Item</th>
-                  <th class="hide-sm">Notes</th>
-                  <th class="num">USD</th>
-                </tr>
-              </thead>
-              <tbody id="budget-tbody"></tbody>
-              <tfoot>
-                <tr>
-                  <td><strong>Estimated Total</strong></td>
-                  <td class="hide-sm"></td>
-                  <td class="num"><strong id="budget-total-cell">$5,230</strong></td>
-                </tr>
-                <tr class="remaining-row">
-                  <td>Remaining vs. $5,800</td>
-                  <td class="hide-sm"></td>
-                  <td class="num" id="budget-remaining-cell">+$270</td>
-                </tr>
-              </tfoot>
-            </table>
+          <div class="budget-ledger" id="budget-ledger"></div>
+
+          <div class="ledger-summary">
+            <div class="ledger-summary-pill">
+              <span>Estimated Total</span>
+              <strong id="budget-total-cell">$5,572</strong>
+            </div>
+            <div class="ledger-summary-pill remaining" id="budget-remaining-pill">
+              <span>Remaining vs. $5,800</span>
+              <strong id="budget-remaining-cell">+$228 buffer</strong>
+            </div>
           </div>
         </div>
 
@@ -229,6 +232,9 @@
               <h3>Shabbat &amp; Shavuot Checks</h3>
               <span class="badge badge-neutral" id="shabbat-count">0/5</span>
             </div>
+            <div class="mini-progress-track" style="margin-bottom:10px;" aria-hidden="true">
+              <div class="mini-progress-fill" id="shabbat-progress" style="width:0%"></div>
+            </div>
             <div id="checklist-shabbat" class="checklist-items"></div>
           </div>
 
@@ -236,6 +242,9 @@
             <div class="card-header-row">
               <h3>Action Timeline</h3>
               <span class="badge badge-neutral" id="timeline-count">1/6</span>
+            </div>
+            <div class="mini-progress-track" style="margin-bottom:10px;" aria-hidden="true">
+              <div class="mini-progress-fill" id="timeline-progress" style="width:17%"></div>
             </div>
             <div id="checklist-timeline" class="checklist-items"></div>
           </div>
@@ -257,13 +266,24 @@
         </div>
       </div>
 
-      <div class="kosher-banner">
-        <div class="kosher-banner-text">
-          <strong>Swiss Kosher Lists</strong>
-          <span>Coop &amp; Migros community lists + free <strong>&ldquo;Swiss Kosher&rdquo;</strong> app (SIG).</span>
+      <div class="packing-hero">
+        <div class="packing-hero-left">
+          <div class="ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="ring-svg">
+              <circle class="ring-track" cx="32" cy="32" r="26" />
+              <circle class="ring-fill" id="packing-ring-svg" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+            </svg>
+            <span class="ring-center" id="packing-ring-pct">0%</span>
+          </div>
+          <div>
+            <strong>Swiss Kosher Lists</strong>
+            <span>Coop &amp; Migros lists + free <strong>&ldquo;Swiss Kosher&rdquo;</strong> app (SIG).</span>
+          </div>
         </div>
         <div class="kosher-banner-links" id="kosher-links-bar"></div>
       </div>
+
+      <div class="tabs-bar tabs-bar-compact" id="packing-filter-bar" role="tablist" aria-label="Filter packing categories"></div>
 
       <div class="packing-list" id="packing-groups"></div>
     </section>
@@ -328,7 +348,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229a"></script>
-  <script src="app.js?v=20261229a"></script>
+  <script src="data.js?v=20261229b"></script>
+  <script src="app.js?v=20261229b"></script>
 </body>
 </html>

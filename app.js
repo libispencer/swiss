@@ -65,6 +65,7 @@
   let miniMapsByDay = {};
   let activeMapFilter = "all";
   let activeSwapTab = "thu10";
+  let activePackingFilter = "all";
   let activeModalBookingId = null;
 
   function loadState() {
@@ -216,6 +217,28 @@
     return { rows, total, remaining, flight, b1, b2, b1Usd, b2Usd };
   }
 
+  function getBudgetBuckets(calc) {
+    const lodgingUsd = calc.b1Usd + calc.b2Usd;
+    const flightsUsd = calc.flight.priceUsd + calc.flight.protectEstUsd;
+    const transitLiftsUsd = calc.rows
+      .filter((r) => /Half Fare|Trains|Lifts|Optional:/i.test(r.label))
+      .reduce((s, r) => s + r.usd, 0);
+    const otherUsd = Math.max(0, calc.total - lodgingUsd - flightsUsd - transitLiftsUsd);
+    return [
+      { key: "lodging", label: "Lodging", usd: lodgingUsd, color: "var(--cat-lodging)" },
+      { key: "flights", label: "Flights", usd: flightsUsd, color: "var(--cat-flights)" },
+      { key: "transit", label: "Transit & Lifts", usd: transitLiftsUsd, color: "var(--cat-transit)" },
+      { key: "other", label: "Food, Ins & Misc", usd: otherUsd, color: "var(--cat-other)" }
+    ];
+  }
+
+  function bucketColorForRow(label) {
+    if (/Base 1|Base 2/i.test(label)) return "var(--cat-lodging)";
+    if (/EL AL/i.test(label)) return "var(--cat-flights)";
+    if (/Half Fare|Trains|Lifts|Optional:/i.test(label)) return "var(--cat-transit)";
+    return "var(--cat-other)";
+  }
+
   function renderHeaderAndHero() {
     const calc = calculateBudget();
     document.getElementById("header-total-usd").textContent = fmtUsd(calc.total);
@@ -228,19 +251,62 @@
       pill.classList.add("over-budget");
     }
 
-    document.getElementById("hero-lodging-pair").textContent =
-      `${calc.b1.name.split(" ")[0] === "Apartment" ? "Apt Heidi" : calc.b1.name.replace("Backpackers ", "")} + ${calc.b2.name.replace(" Ground-Floor 2-Room Apt", " Apt").replace(" Modern 2.5-Room Duplex", " Duplex").replace("Appartements ", "")}`;
-    document.getElementById("hero-lodging-cost").textContent =
-      `CHF ${(calc.b1.priceChf + calc.b2.priceChf).toLocaleString("en-US")} (~${fmtUsd(calc.b1Usd + calc.b2Usd)}) total`;
+    const readyCount = Object.values(state.bookingMeta).filter(
+      (s) => s.status === "Booked" || s.status === "On Hold"
+    ).length;
+    const totalCount = DATA.bookings.length;
+    const pct = totalCount ? readyCount / totalCount : 0;
 
-    document.getElementById("hero-flight-summary").textContent = `LY347 / LY348 · ${calc.flight.name.replace("Economy ", "")}`;
+    const progEl = document.getElementById("hero-progress");
+    if (progEl) progEl.textContent = `${readyCount}/${totalCount}`;
+    const ringEl = document.getElementById("hero-ring-fill");
+    if (ringEl) {
+      const circ = 2 * Math.PI * 26; // 163.36
+      ringEl.setAttribute("stroke-dashoffset", String((circ * (1 - pct)).toFixed(2)));
+    }
 
-    const statuses = Object.values(state.bookingMeta);
-    const readyCount = statuses.filter((s) => s.status === "Booked" || s.status === "On Hold").length;
-    document.getElementById("hero-progress").textContent = `${readyCount} / ${DATA.bookings.length} Done`;
-    const progressBar = document.getElementById("hero-progress-bar");
-    if (progressBar) {
-      progressBar.style.width = `${Math.round((readyCount / DATA.bookings.length) * 100)}%`;
+    const milestonesEl = document.getElementById("hero-milestones");
+    if (milestonesEl) {
+      const shortLabels = {
+        flights: "Flights",
+        insurance: "Insurance",
+        base1: "Base 1",
+        base2: "Base 2",
+        half_fare: "Half Fare",
+        spring_checks: "Spring"
+      };
+      milestonesEl.innerHTML = DATA.bookings
+        .map((b) => {
+          const st = (state.bookingMeta[b.id] || {}).status || "Not Started";
+          const done = st === "Booked" || st === "On Hold";
+          return `<button type="button" class="milestone-chip ${done ? "done" : ""}" data-open-milestone="${escapeHtml(b.id)}">
+            <span>${done ? "✓" : "○"}</span>${escapeHtml(shortLabels[b.id] || b.category)}
+          </button>`;
+        })
+        .join("");
+      milestonesEl.querySelectorAll("[data-open-milestone]").forEach((btn) => {
+        btn.addEventListener("click", () => openBookingModal(btn.dataset.openMilestone));
+      });
+    }
+
+    const heroTotal = document.getElementById("hero-budget-total");
+    if (heroTotal) heroTotal.textContent = fmtUsd(calc.total);
+    const heroLeft = document.getElementById("hero-budget-left");
+    if (heroLeft) {
+      if (calc.remaining >= 0) {
+        heroLeft.textContent = `+${fmtUsd(calc.remaining)} buffer`;
+        heroLeft.className = calc.remaining < 180 ? "badge badge-warn" : "badge badge-success";
+      } else {
+        heroLeft.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
+        heroLeft.className = "badge badge-danger";
+      }
+    }
+    const heroMiniBar = document.getElementById("hero-budget-mini-bar");
+    if (heroMiniBar && calc.total > 0) {
+      const buckets = getBudgetBuckets(calc);
+      heroMiniBar.innerHTML = buckets
+        .map((b) => `<div class="breakdown-seg" style="width:${((b.usd / calc.total) * 100).toFixed(1)}%;background:${b.color};"></div>`)
+        .join("");
     }
   }
 
@@ -248,49 +314,94 @@
     const grid = document.getElementById("bookings-grid");
     const calc = calculateBudget();
 
+    const icons = {
+      insurance: `<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
+      half_fare: `<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M8 15h4"/></svg>`,
+      spring_checks: `<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>`
+    };
+
     grid.innerHTML = DATA.bookings
       .map((b) => {
         const meta = state.bookingMeta[b.id] || { status: "Not Started", confirmation: "" };
-        let dynamicTitle = b.title;
-        let dynamicSub = b.subtitle;
-        let priceText = "";
 
         if (b.id === "flights") {
-          dynamicSub = `LY347 / LY348 · ${calc.flight.name}`;
-          priceText = fmtUsd(calc.flight.priceUsd + calc.flight.protectEstUsd);
-        } else if (b.id === "insurance") {
-          priceText = "Est. $150–$250";
-        } else if (b.id === "base1") {
-          dynamicTitle = calc.b1.name;
-          dynamicSub = `${calc.b1.area} · ${calc.b1.platform} · 6–10 Jun`;
-          priceText = `CHF ${calc.b1.priceChf} (~${fmtUsd(calc.b1Usd)})`;
-        } else if (b.id === "base2") {
-          dynamicTitle = calc.b2.name;
-          dynamicSub = `${calc.b2.area} · ${calc.b2.platform} · 10–15 Jun`;
-          priceText = `CHF ${calc.b2.priceChf} (~${fmtUsd(calc.b2Usd)})`;
-        } else if (b.id === "half_fare") {
-          priceText = "CHF 300 (~$348)";
-        } else if (b.id === "spring_checks") {
-          priceText = "Pay on day";
+          const priceText = fmtUsd(calc.flight.priceUsd + calc.flight.protectEstUsd);
+          return `
+            <button class="booking-card boarding-pass-card" type="button" data-booking-id="flights">
+              <div class="booking-card-top">
+                <span class="booking-category">Flights · EL AL Nonstop</span>
+                <span class="badge ${statusBadgeClass(meta.status)}">${escapeHtml(meta.status)}</span>
+              </div>
+              <div class="flight-legs">
+                <div class="flight-leg-row">
+                  <div class="leg-endpoint"><strong>TLV</strong><small>07:50</small></div>
+                  <div class="leg-mid"><span>LY347 · Sun 6 Jun</span><div class="leg-line"><i>✈</i></div></div>
+                  <div class="leg-endpoint right"><strong>ZRH</strong><small>11:15</small></div>
+                </div>
+                <div class="flight-leg-row">
+                  <div class="leg-endpoint"><strong>ZRH</strong><small>12:30</small></div>
+                  <div class="leg-mid"><span>LY348 · Tue 15 Jun</span><div class="leg-line"><i>✈</i></div></div>
+                  <div class="leg-endpoint right"><strong>TLV</strong><small>17:25</small></div>
+                </div>
+              </div>
+              <div class="ticket-divider" aria-hidden="true"></div>
+              <div class="booking-card-foot">
+                <div class="ticket-foot-meta">
+                  <span class="badge badge-info">${escapeHtml(calc.flight.name)}</span>
+                  <span class="booking-deadline">${escapeHtml(b.deadline)}</span>
+                </div>
+                <div class="foot-right-group">
+                  <span class="booking-price">${escapeHtml(priceText)}</span>
+                  <span class="card-arrow-btn" aria-hidden="true">↗</span>
+                </div>
+              </div>
+            </button>
+          `;
         }
 
-        const deadlineText =
-          b.id === "base1"
-            ? calc.b1.cancelDeadline
-            : b.id === "base2"
-            ? calc.b2.cancelDeadline
-            : b.deadline;
+        if (b.id === "base1" || b.id === "base2") {
+          const opt = b.id === "base1" ? calc.b1 : calc.b2;
+          const usd = b.id === "base1" ? calc.b1Usd : calc.b2Usd;
+          const nights = b.id === "base1" ? "4N" : "5N";
+          const dates = b.id === "base1" ? "Sun 6 – Thu 10 Jun" : "Thu 10 – Tue 15 Jun";
+          return `
+            <button class="booking-card stay-key-card" type="button" data-booking-id="${escapeHtml(b.id)}">
+              <div class="booking-card-top">
+                <div class="stay-head-badges">
+                  <span class="night-pill">${nights}</span>
+                  <span class="booking-category">${escapeHtml(b.category)}</span>
+                </div>
+                <span class="badge ${statusBadgeClass(meta.status)}">${meta.status === "Booked" ? "✓ " : ""}${escapeHtml(meta.status)}</span>
+              </div>
+              <h3>${escapeHtml(opt.name)}</h3>
+              <p class="booking-subtitle">${escapeHtml(opt.area)} · ${escapeHtml(opt.platform)}</p>
+              <div class="stay-date-strip">
+                <span>${dates}</span>
+                <span class="booking-deadline">${escapeHtml(opt.cancelDeadline)}</span>
+              </div>
+              <div class="booking-card-foot">
+                <span class="booking-price">CHF ${opt.priceChf.toLocaleString("en-US")} <small class="price-sub">~${fmtUsd(usd)}</small></span>
+                <span class="card-arrow-btn" aria-hidden="true">↗</span>
+              </div>
+            </button>
+          `;
+        }
 
+        const priceText =
+          b.id === "insurance" ? "Est. $150–$250" : b.id === "half_fare" ? "CHF 300 (~$348)" : "Pay on day";
         return `
-          <button class="booking-card" type="button" data-booking-id="${escapeHtml(b.id)}">
+          <button class="booking-card utility-card" type="button" data-booking-id="${escapeHtml(b.id)}">
             <div class="booking-card-top">
-              <span class="booking-category">${escapeHtml(b.category)}</span>
+              <div class="utility-icon-wrap">
+                <span class="utility-icon" aria-hidden="true">${icons[b.id] || ""}</span>
+                <span class="booking-category">${escapeHtml(b.category)}</span>
+              </div>
               <span class="badge ${statusBadgeClass(meta.status)}">${escapeHtml(meta.status)}</span>
             </div>
-            <h3>${escapeHtml(dynamicTitle)}</h3>
-            <p class="booking-subtitle">${escapeHtml(dynamicSub)}</p>
+            <h3>${escapeHtml(b.title)}</h3>
+            <p class="booking-subtitle">${escapeHtml(b.subtitle)}</p>
             <div class="booking-meta">
-              <span class="booking-deadline">${escapeHtml(deadlineText)}</span>
+              <span class="booking-deadline">${escapeHtml(b.deadline)}</span>
               ${meta.confirmation ? `<span>Conf: <strong>${escapeHtml(meta.confirmation)}</strong></span>` : `<span>${escapeHtml(b.summaryMeta)}</span>`}
             </div>
             <div class="booking-card-foot">
@@ -634,6 +745,31 @@
     });
 
     fitVisibleMarkers();
+
+    const countPill = document.getElementById("map-pin-count");
+    if (countPill) {
+      countPill.textContent = `${filtered.length} ${filtered.length === 1 ? "pin" : "pins"} · Rail loop`;
+    }
+
+    const chipsEl = document.getElementById("map-pin-chips");
+    if (chipsEl) {
+      chipsEl.innerHTML = filtered
+        .map(
+          (loc) => `<button type="button" class="map-pin-chip" data-jump-pin="${escapeHtml(loc.id)}">
+            <span class="pin-chip-dot dot-${escapeHtml(loc.group)}"></span>${escapeHtml(loc.name.split(" (")[0])}
+          </button>`
+        )
+        .join("");
+      chipsEl.querySelectorAll("[data-jump-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const m = markersById[btn.dataset.jumpPin];
+          if (m && mapInstance) {
+            mapInstance.setView(m.getLatLng(), 12, { animate: true });
+            m.openPopup();
+          }
+        });
+      });
+    }
   }
 
   function fitVisibleMarkers() {
@@ -677,6 +813,30 @@
     });
     miniMapsByDay = {};
 
+    const strip = document.getElementById("itinerary-day-strip");
+    if (strip) {
+      strip.innerHTML = DATA.itinerary
+        .map((day) => {
+          const dotCls =
+            day.cardType === "holiday" ? "dot-violet" : day.cardType === "travel" ? "dot-hub" : day.dayNum <= 4 ? "dot-base1" : "dot-base2";
+          return `<button type="button" class="day-strip-pill ${state.expandedDays[day.dayNum] ? "is-open" : ""}" data-jump-day="${day.dayNum}">
+            <i class="dot ${dotCls}"></i>
+            <span>${escapeHtml(day.dateLabel)}</span>
+          </button>`;
+        })
+        .join("");
+      strip.querySelectorAll("[data-jump-day]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const dn = Number(pill.dataset.jumpDay);
+          state.expandedDays[dn] = true;
+          saveState();
+          renderItinerary();
+          const targetCard = document.querySelector(`.day-card[data-day="${dn}"]`);
+          if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
     const container = document.getElementById("itinerary-list");
     container.innerHTML = DATA.itinerary
       .map((day) => {
@@ -687,82 +847,86 @@
             : day.cardType === "travel"
             ? "travel-card"
             : "";
+        const nodeNum = String(day.dayNum).padStart(2, "0");
 
         return `
-          <article class="day-card ${cardCls} ${isOpen ? "open" : ""}" data-day="${day.dayNum}">
-            <button class="day-header" type="button" aria-expanded="${isOpen}">
-              <div class="day-left">
-                <div class="day-date-pill">
-                  <small>${escapeHtml(day.weekday)}</small>
-                  ${escapeHtml(day.dateLabel)}
-                </div>
-                <div class="day-title-wrap">
-                  <h3>${escapeHtml(day.title)}</h3>
-                  <p>${escapeHtml(day.summary)}</p>
-                </div>
-              </div>
-              <div class="day-right">
-                <span class="badge ${day.cardType === "holiday" ? "badge-purple" : "badge-alpine"}">${escapeHtml(day.base)}</span>
-                <span class="chevron" aria-hidden="true">▾</span>
-              </div>
-            </button>
-            <div class="day-body">
-              <div class="day-details-grid">
-                <div>
-                  <ul class="day-highlights">
-                    ${day.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-                  </ul>
-                  <div class="day-links">
-                    <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
-                    ${day.links
-                      .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
-                      .join("")}
+          <div class="timeline-item ${cardCls}">
+            <span class="day-node" aria-hidden="true">${nodeNum}</span>
+            <article class="day-card ${cardCls} ${isOpen ? "open" : ""}" data-day="${day.dayNum}">
+              <button class="day-header" type="button" aria-expanded="${isOpen}">
+                <div class="day-left">
+                  <div class="day-date-pill">
+                    <small>${escapeHtml(day.weekday)}</small>
+                    ${escapeHtml(day.dateLabel)}
+                  </div>
+                  <div class="day-title-wrap">
+                    <h3>${escapeHtml(day.title)}</h3>
+                    <p>${escapeHtml(day.summary)}</p>
                   </div>
                 </div>
-                <div class="day-info-box">
-                  <div><strong>Tags:</strong> ${day.badges.map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join(" ")}</div>
-                  <div><strong>🚆 Transit:</strong> ${escapeHtml(day.transit)}</div>
-                  <div><strong>💰 Est. Cost:</strong> ${escapeHtml(day.costEst)}</div>
-                  <div><strong>🌤️ Tip / Weather:</strong> ${escapeHtml(day.weatherNote)}</div>
+                <div class="day-right">
+                  <span class="badge ${day.cardType === "holiday" ? "badge-purple" : "badge-alpine"}">${escapeHtml(day.base)}</span>
+                  <span class="chevron" aria-hidden="true">▾</span>
                 </div>
-              </div>
-              ${day.collapsible ? `
-                <details class="day-collapsible">
-                  <summary>
-                    <div class="day-collapsible-head">
-                      <strong>${escapeHtml(day.collapsible.title)}</strong>
-                      <span>${escapeHtml(day.collapsible.subtitle)}</span>
+              </button>
+              <div class="day-body">
+                <div class="day-metrics-row">
+                  <div class="day-metric-tile"><span>🚆 Transit</span><strong>${escapeHtml(day.transit)}</strong></div>
+                  <div class="day-metric-tile"><span>💰 Est. Cost</span><strong>${escapeHtml(day.costEst)}</strong></div>
+                  <div class="day-metric-tile"><span>🌤️ Tip / Weather</span><strong>${escapeHtml(day.weatherNote)}</strong></div>
+                </div>
+                <ol class="day-step-list">
+                  ${day.highlights
+                    .map(
+                      (h, idx) => `<li><span class="step-num">${String(idx + 1).padStart(2, "0")}</span><p>${escapeHtml(h)}</p></li>`
+                    )
+                    .join("")}
+                </ol>
+                <div class="day-links">
+                  ${day.badges.map((b) => `<span class="badge badge-neutral">${escapeHtml(b)}</span>`).join("")}
+                  <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
+                  ${day.links
+                    .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
+                    .join("")}
+                </div>
+                ${day.collapsible ? `
+                  <details class="day-collapsible">
+                    <summary>
+                      <div class="day-collapsible-head">
+                        <strong>${escapeHtml(day.collapsible.title)}</strong>
+                        <span>${escapeHtml(day.collapsible.subtitle)}</span>
+                      </div>
+                      <span class="day-collapsible-chevron" aria-hidden="true">▾</span>
+                    </summary>
+                    <div class="day-collapsible-body">
+                      <p class="day-collapsible-note">${escapeHtml(day.collapsible.note)}</p>
+                      <ol class="day-collapsible-list">
+                        ${day.collapsible.items.map((item) => `
+                          <li>
+                            <div class="day-collapsible-item-head">
+                              <strong>${escapeHtml(item.place)}</strong>
+                              <span class="badge badge-neutral">${escapeHtml(item.kind)}</span>
+                            </div>
+                            <p>${escapeHtml(item.detail)}</p>
+                          </li>
+                        `).join("")}
+                      </ol>
+                      ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
+                      ${day.collapsible.miniMap ? `
+                        <div class="mini-map-actions">
+                          <button class="btn btn-sm btn-secondary" type="button" data-toggle-minimap="${day.dayNum}">🗺️ Show Walking Mini-Map</button>
+                          <a class="btn btn-sm btn-glacier" href="${escapeHtml(day.collapsible.miniMap.googleMapsWalkUrl)}" target="_blank" rel="noopener noreferrer">Open Loop in Google Maps ↗</a>
+                        </div>
+                        <div class="mini-map-wrap" id="mini-map-wrap-${day.dayNum}" hidden>
+                          <div class="mini-map-canvas" id="mini-map-${day.dayNum}" aria-label="Walking loop mini-map"></div>
+                        </div>
+                      ` : ""}
                     </div>
-                    <span class="day-collapsible-chevron" aria-hidden="true">▾</span>
-                  </summary>
-                  <div class="day-collapsible-body">
-                    <p class="day-collapsible-note">${escapeHtml(day.collapsible.note)}</p>
-                    <ol class="day-collapsible-list">
-                      ${day.collapsible.items.map((item) => `
-                        <li>
-                          <div class="day-collapsible-item-head">
-                            <strong>${escapeHtml(item.place)}</strong>
-                            <span class="badge badge-neutral">${escapeHtml(item.kind)}</span>
-                          </div>
-                          <p>${escapeHtml(item.detail)}</p>
-                        </li>
-                      `).join("")}
-                    </ol>
-                    ${day.collapsible.tip ? `<p class="day-collapsible-tip">${escapeHtml(day.collapsible.tip)}</p>` : ""}
-                    ${day.collapsible.miniMap ? `
-                      <div class="mini-map-actions">
-                        <button class="btn btn-sm btn-secondary" type="button" data-toggle-minimap="${day.dayNum}">🗺️ Show Walking Mini-Map</button>
-                        <a class="btn btn-sm btn-glacier" href="${escapeHtml(day.collapsible.miniMap.googleMapsWalkUrl)}" target="_blank" rel="noopener noreferrer">Open Loop in Google Maps ↗</a>
-                      </div>
-                      <div class="mini-map-wrap" id="mini-map-wrap-${day.dayNum}" hidden>
-                        <div class="mini-map-canvas" id="mini-map-${day.dayNum}" aria-label="Walking loop mini-map"></div>
-                      </div>
-                    ` : ""}
-                  </div>
-                </details>
-              ` : ""}
-            </div>
-          </article>
+                  </details>
+                ` : ""}
+              </div>
+            </article>
+          </div>
         `;
       })
       .join("");
@@ -960,86 +1124,119 @@
     }
   }
 
-  // Budget & Quick Selectors
+  // Budget & Fare Cards
   function renderQuickSelectors() {
-    const fSel = document.getElementById("quick-flight-select");
-    if (!fSel) return;
-    fSel.innerHTML = DATA.flightTiers
-      .map((f) => `<option value="${escapeHtml(f.id)}" ${state.selectedFlightId === f.id ? "selected" : ""}>${escapeHtml(f.label)}</option>`)
+    const wrap = document.getElementById("fare-card-selector");
+    if (!wrap) return;
+    wrap.innerHTML = DATA.flightTiers
+      .map((f) => {
+        const active = state.selectedFlightId === f.id;
+        const tot = f.priceUsd + f.protectEstUsd;
+        const shortName = f.name.replace("Economy ", "");
+        const tag = f.id === "classic" ? "Best value" : f.id === "flex" ? "Most flex" : "No bag";
+        return `<button type="button" class="fare-card ${active ? "active" : ""}" data-pick-fare="${escapeHtml(f.id)}">
+          <span class="fare-card-name">${escapeHtml(shortName)}</span>
+          <strong class="fare-card-price">${f.protectEstUsd ? "~" : ""}${fmtUsd(tot)}</strong>
+          <small>${tag}</small>
+        </button>`;
+      })
       .join("");
+    wrap.querySelectorAll("[data-pick-fare]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.selectedFlightId = btn.dataset.pickFare;
+        saveState();
+        refreshAll();
+      });
+    });
   }
 
   function renderBudget() {
     const calc = calculateBudget();
-    const tbody = document.getElementById("budget-tbody");
-    tbody.innerHTML = calc.rows
-      .map(
-        (r) => `
-        <tr>
-          <td><strong>${escapeHtml(r.label)}</strong></td>
-          <td style="color:var(--text-muted);font-size:0.82rem;">${escapeHtml(r.note)}</td>
-          <td class="num">${fmtUsd(r.usd)}</td>
-        </tr>
-      `
-      )
-      .join("");
+    const maxRow = Math.max(...calc.rows.map((r) => r.usd), 1);
+    const ledger = document.getElementById("budget-ledger");
+    if (ledger) {
+      ledger.innerHTML = calc.rows
+        .map((r) => {
+          const color = bucketColorForRow(r.label);
+          const barW = Math.max(4, Math.round((r.usd / maxRow) * 100));
+          return `
+            <div class="ledger-row">
+              <i class="ledger-dot" style="background:${color};"></i>
+              <div class="ledger-main">
+                <div class="ledger-title-line">
+                  <strong>${escapeHtml(r.label)}</strong>
+                  <span class="ledger-usd">${fmtUsd(r.usd)}</span>
+                </div>
+                <small>${escapeHtml(r.note)}</small>
+                <div class="ledger-mini-track" aria-hidden="true">
+                  <div class="ledger-mini-fill" style="width:${barW}%;background:${color};"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
 
     document.getElementById("budget-total-cell").textContent = fmtUsd(calc.total);
     const remCell = document.getElementById("budget-remaining-cell");
-    const remRow = remCell.closest("tr");
+    const remPill = document.getElementById("budget-remaining-pill");
     const badge = document.getElementById("budget-status-badge");
     const fill = document.getElementById("budget-bar-fill");
+    const pctNum = Math.round((calc.total / DATA.meta.budgetCap) * 100);
     const pct = Math.min(100, (calc.total / DATA.meta.budgetCap) * 100);
     fill.style.width = `${pct.toFixed(1)}%`;
     fill.classList.remove("near-cap", "over-cap");
 
     if (calc.remaining >= 0) {
       remCell.textContent = `+${fmtUsd(calc.remaining)} buffer`;
-      remRow.classList.remove("over");
+      if (remPill) remPill.classList.remove("over");
       badge.textContent = `${fmtUsd(calc.remaining)} under ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = calc.remaining < 180 ? "badge badge-warn" : "badge badge-success";
       if (calc.remaining < 180) fill.classList.add("near-cap");
     } else {
       remCell.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
-      remRow.classList.add("over");
+      if (remPill) remPill.classList.add("over");
       badge.textContent = `${fmtUsd(Math.abs(calc.remaining))} over ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = "badge badge-danger";
       fill.classList.add("over-cap");
     }
 
-    document.getElementById("budget-bar-spent").textContent = `${fmtUsd(calc.total)} estimated (${Math.round((calc.total / DATA.meta.budgetCap) * 100)}%)`;
-
+    document.getElementById("budget-bar-spent").textContent = `${fmtUsd(calc.total)} estimated (${pctNum}%)`;
     const bigNum = document.getElementById("budget-big-total");
     if (bigNum) bigNum.textContent = fmtUsd(calc.total);
 
-    const breakdownBar = document.getElementById("budget-breakdown-bar");
-    const breakdownLegend = document.getElementById("budget-breakdown-legend");
-    if (breakdownBar && breakdownLegend && calc.total > 0) {
-      const lodgingUsd = calc.b1Usd + calc.b2Usd;
-      const flightsUsd = calc.flight.priceUsd + calc.flight.protectEstUsd;
-      const transitLiftsUsd = calc.rows
-        .filter((r) => /Half Fare|Trains|Lifts|Optional:/i.test(r.label))
-        .reduce((s, r) => s + r.usd, 0);
-      const otherUsd = Math.max(0, calc.total - lodgingUsd - flightsUsd - transitLiftsUsd);
+    const donutPct = document.getElementById("budget-donut-pct");
+    if (donutPct) donutPct.textContent = `${pctNum}%`;
 
-      const buckets = [
-        { label: "Lodging", usd: lodgingUsd, color: "var(--cat-lodging)" },
-        { label: "Flights", usd: flightsUsd, color: "var(--cat-flights)" },
-        { label: "Transit & Lifts", usd: transitLiftsUsd, color: "var(--cat-transit)" },
-        { label: "Food, Ins & Misc", usd: otherUsd, color: "var(--cat-other)" }
-      ];
-
-      breakdownBar.innerHTML = buckets
-        .map((b) => `<div class="breakdown-seg" style="width:${((b.usd / calc.total) * 100).toFixed(1)}%;background:${b.color};" title="${escapeHtml(b.label)}: ${fmtUsd(b.usd)}"></div>`)
+    const buckets = getBudgetBuckets(calc);
+    const donutSvg = document.getElementById("budget-donut-svg");
+    if (donutSvg && calc.total > 0) {
+      const r = 46;
+      const circ = 2 * Math.PI * r; // 289.03
+      const gap = 4;
+      let offset = 0;
+      const arcs = buckets
+        .map((b) => {
+          const frac = b.usd / calc.total;
+          const len = Math.max(0, frac * circ - gap);
+          const dashOffset = -offset;
+          offset += frac * circ;
+          return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${b.color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" />`;
+        })
         .join("");
+      donutSvg.innerHTML = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--surface-alt)" stroke-width="11" />${arcs}`;
+    }
 
+    const breakdownLegend = document.getElementById("budget-breakdown-legend");
+    if (breakdownLegend && calc.total > 0) {
       breakdownLegend.innerHTML = buckets
         .map((b) => `<span><i style="background:${b.color};"></i>${escapeHtml(b.label)} <strong>${Math.round((b.usd / calc.total) * 100)}%</strong></span>`)
         .join("");
     }
   }
 
-  // Checklists
+  // Checklists (Custom Animated Check-Tiles)
   function renderChecklist(key, containerId, countId) {
     const items = DATA.checklists[key];
     const container = document.getElementById(containerId);
@@ -1050,15 +1247,18 @@
         const checked = !!state.checks[item.id];
         if (checked) done++;
         return `
-          <label class="check-row ${checked ? "checked" : ""}">
+          <label class="check-tile ${checked ? "checked" : ""}">
             <input type="checkbox" data-check-id="${escapeHtml(item.id)}" ${checked ? "checked" : ""} />
-            <span>${escapeHtml(item.label)}</span>
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-text">${escapeHtml(item.label)}</span>
           </label>
         `;
       })
       .join("");
 
     document.getElementById(countId).textContent = `${done}/${items.length}`;
+    const bar = document.getElementById(`${key}-progress`);
+    if (bar) bar.style.width = `${Math.round((done / items.length) * 100)}%`;
 
     container.querySelectorAll("[data-check-id]").forEach((cb) => {
       cb.addEventListener("change", () => {
@@ -1084,21 +1284,48 @@
     const container = document.getElementById("packing-groups");
     if (!container || !DATA.packingGroups) return;
 
+    const filterBar = document.getElementById("packing-filter-bar");
+    if (filterBar) {
+      const shortNames = {
+        shabbat_gear: "Shabbat",
+        pantry_pack: "Pantry",
+        buy_local: "Buy Local",
+        alpine_gear: "Alpine",
+        docs_tech: "Docs"
+      };
+      filterBar.innerHTML =
+        `<button type="button" class="tab-btn ${activePackingFilter === "all" ? "active" : ""}" data-pack-filter="all">All</button>` +
+        DATA.packingGroups
+          .map(
+            (g) => `<button type="button" class="tab-btn ${activePackingFilter === g.id ? "active" : ""}" data-pack-filter="${escapeHtml(g.id)}">${escapeHtml(shortNames[g.id] || g.title)}</button>`
+          )
+          .join("");
+      filterBar.querySelectorAll("[data-pack-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePackingFilter = btn.dataset.packFilter;
+          renderPackingList();
+        });
+      });
+    }
+
     let totalItems = 0;
     let totalDone = 0;
+    DATA.packingGroups.forEach((group) => {
+      group.items.forEach((item) => {
+        totalItems++;
+        if (state.checks[item.id]) totalDone++;
+      });
+    });
 
-    container.innerHTML = DATA.packingGroups
+    const visibleGroups =
+      activePackingFilter === "all"
+        ? DATA.packingGroups
+        : DATA.packingGroups.filter((g) => g.id === activePackingFilter);
+
+    container.innerHTML = visibleGroups
       .map((group) => {
-        const isOpen = !!state.expandedPacking[group.id];
-        let doneInGroup = 0;
-        group.items.forEach((item) => {
-          totalItems++;
-          if (state.checks[item.id]) {
-            doneInGroup++;
-            totalDone++;
-          }
-        });
-
+        const isOpen = activePackingFilter !== "all" || !!state.expandedPacking[group.id];
+        const doneInGroup = group.items.filter((i) => !!state.checks[i.id]).length;
         const badgeCls = doneInGroup === group.items.length ? "badge-success" : "badge-neutral";
         return `
           <article class="packing-group ${isOpen ? "open" : ""}" data-packing-id="${escapeHtml(group.id)}">
@@ -1118,9 +1345,10 @@
                   .map((item) => {
                     const checked = !!state.checks[item.id];
                     return `
-                      <label class="check-row ${checked ? "checked" : ""}">
+                      <label class="check-tile ${checked ? "checked" : ""}">
                         <input type="checkbox" data-packing-check-id="${escapeHtml(item.id)}" ${checked ? "checked" : ""} />
-                        <span>${escapeHtml(item.label)}</span>
+                        <span class="check-circle" aria-hidden="true">✓</span>
+                        <span class="check-text">${escapeHtml(item.label)}</span>
                       </label>
                     `;
                   })
@@ -1136,6 +1364,14 @@
     if (totalBadge) {
       totalBadge.textContent = `${totalDone}/${totalItems} packed`;
       totalBadge.className = totalDone === totalItems && totalItems > 0 ? "badge badge-success" : "badge badge-alpine";
+    }
+    const pct = totalItems ? Math.round((totalDone / totalItems) * 100) : 0;
+    const pPct = document.getElementById("packing-ring-pct");
+    if (pPct) pPct.textContent = `${pct}%`;
+    const pRing = document.getElementById("packing-ring-svg");
+    if (pRing) {
+      const circ = 2 * Math.PI * 26;
+      pRing.setAttribute("stroke-dashoffset", String((circ * (1 - pct / 100)).toFixed(2)));
     }
 
     container.querySelectorAll(".packing-group-header").forEach((btn) => {
@@ -1221,12 +1457,6 @@
         activeSwapTab = btn.dataset.tab;
         renderSwapsTab();
       });
-    });
-
-    document.getElementById("quick-flight-select").addEventListener("change", (e) => {
-      state.selectedFlightId = e.target.value;
-      saveState();
-      refreshAll();
     });
 
     document.getElementById("export-state-btn").addEventListener("click", () => {

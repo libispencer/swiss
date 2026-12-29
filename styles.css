@@ -2155,3 +2155,996 @@ a:hover {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   V2 Bespoke Component Redesign (Boarding Pass, SVG Rings/Donut, Timeline,
+   Map HUD + Chips, Fare Cards, Visual Ledger, Custom Check-Tiles)
+   ========================================================================== */
+
+/* Shared stat-label helper */
+.stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Asymmetric 2-Card Bento Hero */
+.hero-bento {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.hero-readiness {
+  background:
+    radial-gradient(90% 120% at 0% 0%, var(--bg-accent-1), transparent 62%),
+    radial-gradient(80% 120% at 100% 100%, var(--bg-accent-2), transparent 64%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hero-readiness-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-readiness-copy h2 {
+  margin: 2px 0 3px;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.hero-readiness-copy small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Circular SVG Progress Ring */
+.ring-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-svg {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-center {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clickable Milestone Chips */
+.milestone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.milestone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.milestone-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.milestone-chip.done {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: transparent;
+}
+
+/* Right Hero Budget Snapshot Card */
+.hero-budget-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+  min-width: 0;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-budget-card:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.hero-budget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-budget-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.2vw, 2.65rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-budget-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero-budget-meta small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-mini-bar {
+  margin-top: auto;
+  height: 8px;
+}
+
+/* Boarding-Pass Flight Card */
+.boarding-pass-card {
+  grid-column: span 2;
+  background:
+    radial-gradient(60% 100% at 100% 0%, var(--glacier-soft), transparent 65%),
+    var(--surface);
+}
+
+.flight-legs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0;
+}
+
+.flight-leg-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.leg-endpoint strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.05;
+}
+
+.leg-endpoint small {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.leg-endpoint.right {
+  text-align: right;
+}
+
+.leg-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.leg-mid span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.leg-line {
+  width: 100%;
+  height: 1px;
+  border-top: 1.5px dashed var(--border-strong);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.leg-line i {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: var(--glacier);
+  background: var(--surface-solid);
+  padding: 0 6px;
+  border-radius: 999px;
+  transform: translateY(-1px);
+}
+
+.ticket-divider {
+  width: 100%;
+  border-top: 1.5px dashed var(--border-strong);
+  margin: 6px 0 2px;
+}
+
+.ticket-foot-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.foot-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Lodging Key-Cards */
+.stay-head-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.night-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.stay-date-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.price-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Utility Booking Cards with Icon Badges */
+.utility-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.utility-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.utility-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Map HUD Pill & Location Quick-Jump Chips */
+.map-card {
+  position: relative;
+}
+
+.map-hud-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 450;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  pointer-events: none;
+}
+
+.map-pin-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-top: 12px;
+  padding: 2px 0 4px;
+}
+
+.map-pin-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.map-pin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.map-pin-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.pin-chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-violet { background: var(--violet); }
+.dot-hub { background: #1e293b; }
+.dot-base { background: #dc2626; }
+.dot-base1 { background: #0284c7; }
+.dot-base2 { background: #059669; }
+.dot-optional { background: #d97706; }
+
+/* Itinerary Horizontal Day Quick-Jump Strip */
+.day-strip {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 14px;
+  padding-bottom: 2px;
+}
+
+.day-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.day-strip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.day-strip-pill.is-open,
+.day-strip-pill:hover {
+  background: var(--surface-solid);
+  border-color: var(--border-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Visual Vertical Timeline Rail */
+.itinerary-timeline {
+  position: relative;
+  gap: 11px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: -14px;
+  width: 2px;
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.day-node {
+  width: 32px;
+  height: 32px;
+  margin-top: 13px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-item.holiday-card .day-node {
+  border-color: var(--violet);
+  color: var(--violet);
+  background: var(--violet-soft);
+}
+
+.timeline-item.travel-card .day-node {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* FlavorFit Metric Pill Tiles Inside Expanded Day */
+.day-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.day-metric-tile {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.day-metric-tile span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.day-metric-tile strong {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+/* Numbered Step Rows Inside Expanded Day */
+.day-step-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-step-list li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.day-step-list li p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+/* Synthex Budget Analytics Header & SVG Donut */
+.budget-analytics-top {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-svg {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.donut-center {
+  position: absolute;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.donut-center strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-center small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.budget-analytics-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Clickable Fare Cards (replaces <select>) */
+.fare-selector-wrap {
+  margin-bottom: 14px;
+}
+
+.fare-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fare-card {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.15s ease;
+}
+
+.fare-card:hover {
+  border-color: var(--border-strong);
+}
+
+.fare-card.active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+}
+
+.fare-card-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.fare-card.active .fare-card-name {
+  color: var(--emerald);
+}
+
+.fare-card-price {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fare-card small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Visual Spend Ledger (replaces raw HTML table) */
+.budget-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.ledger-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.ledger-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ledger-title-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ledger-title-line strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ledger-usd {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger-main small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin: 1px 0 6px;
+}
+
+.ledger-mini-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.ledger-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.ledger-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ledger-summary-pill {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ledger-summary-pill span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ledger-summary-pill strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.ledger-summary-pill.remaining {
+  background: var(--emerald-soft);
+  border-color: transparent;
+}
+
+.ledger-summary-pill.remaining strong {
+  color: var(--emerald);
+}
+
+.ledger-summary-pill.remaining.over {
+  background: var(--swiss-red-soft);
+}
+
+.ledger-summary-pill.remaining.over strong {
+  color: var(--swiss-red);
+}
+
+/* Custom Animated Check-Tiles (replaces raw checkboxes) */
+.check-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  cursor: pointer;
+  min-height: 44px;
+  margin-bottom: 6px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.check-tile:hover {
+  border-color: var(--border-strong);
+}
+
+.check-tile input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.check-circle {
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
+  border: 1.8px solid var(--border-strong);
+  background: var(--surface);
+  color: transparent;
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s ease;
+}
+
+.check-tile.checked {
+  background: var(--emerald-soft);
+  border-color: transparent;
+}
+
+.check-tile.checked .check-circle {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.check-text {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.check-tile.checked .check-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Packing Progress Hero Card */
+.packing-hero {
+  background:
+    radial-gradient(90% 130% at 0% 50%, var(--bg-accent-1), transparent 65%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+}
+
+.packing-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.packing-hero-left strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.packing-hero-left span {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+/* Responsive Overrides for V2 Components */
+@media (max-width: 1024px) {
+  .hero-bento {
+    grid-template-columns: 1fr;
+  }
+  .boarding-pass-card {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-bento {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hero-readiness,
+  .hero-budget-card {
+    padding: 16px;
+    border-radius: var(--radius-lg);
+  }
+  .boarding-pass-card {
+    grid-column: span 1;
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+  .timeline-item::before,
+  .day-node {
+    display: none;
+  }
+  .day-metrics-row {
+    grid-template-columns: 1fr;
+  }
+  .budget-analytics-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .budget-analytics-meta {
+    align-items: center;
+  }
+  .breakdown-legend {
+    justify-content: center;
+  }
+  .fare-cards {
+    grid-template-columns: 1fr;
+  }
+  .ledger-summary {
+    grid-template-columns: 1fr;
+  }
+  .packing-items-grid {
+    gap: 6px;
+  }
+  .map-hud-pill {
+    top: 10px;
+    right: 10px;
+    font-size: 0.69rem;
+    padding: 5px 10px;
+  }
+}
