@@ -3089,9 +3089,6 @@ a:hover {
 
 /* Responsive Overrides for V2 Components */
 @media (max-width: 1024px) {
-  .hero-bento {
-    grid-template-columns: 1fr;
-  }
   .boarding-pass-card {
     grid-column: span 1;
   }
@@ -3574,6 +3571,111 @@ body::before {
 /* Keep leg line plane chip clean on glass */
 .leg-line i {
   background: var(--glass-bg-hover);
+}
+
+/* Keep Trip Readiness + Budget Snapshot side-by-side on all screens > 768px */
+@media (min-width: 769px) {
+  .hero-bento {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
+
+/* Seamless, Clear Distinction for Open Itinerary Day(s) */
+#itinerary .day-card:not(.open) .day-title-wrap h3 {
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+#itinerary .day-card.open {
+  position: relative;
+  z-index: 1;
+  margin-top: -1px;
+  background: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 8px 22px rgba(22, 49, 68, 0.07);
+}
+
+[data-theme="dark"] #itinerary .day-card.open {
+  background: rgba(34, 43, 56, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+#itinerary .day-card:first-child.open {
+  border-top: none;
+  margin-top: 0;
+}
+
+#itinerary .day-card.open.travel-card {
+  box-shadow:
+    inset 3px 0 0 var(--primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 8px 22px rgba(22, 49, 68, 0.07);
+}
+
+[data-theme="dark"] #itinerary .day-card.open.travel-card {
+  box-shadow:
+    inset 3px 0 0 var(--primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+#itinerary .day-card.open .day-title-wrap h3 {
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* Live Mountain Webcams Card */
+.webcam-card {
+  margin-top: 16px;
+}
+
+.webcam-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sub);
+}
+
+.webcam-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.webcam-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.webcam-placeholder strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.webcam-placeholder span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
 }
 
 @media print {

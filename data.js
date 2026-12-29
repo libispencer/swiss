@@ -202,6 +202,41 @@ window.TRIP_DATA = {
     [47.4582, 8.5555]  // ZRH
   ],
 
+  webcams: [
+    {
+      id: "first",
+      label: "Grindelwald-First",
+      elevation: "1,955 m · Schreckfeld",
+      note: "Base 1 · Wed 9 Jun (weather-flex)",
+      embedUrl: "https://jungfrau.roundshot.com/first-schreckfeld/",
+      openUrl: "https://jungfrau.roundshot.com/first-schreckfeld/"
+    },
+    {
+      id: "oeschinensee",
+      label: "Oeschinensee",
+      elevation: "1,678 m · Gondola & Coaster",
+      note: "Base 1 · Tue 8 Jun (weather-flex)",
+      embedUrl: "https://oeschinensee.roundshot.com/rodelbahn-sommer/",
+      openUrl: "https://oeschinensee.roundshot.com/rodelbahn-sommer/"
+    },
+    {
+      id: "titlis",
+      label: "Mt. Titlis",
+      elevation: "3,020 m · Summit Glacier",
+      note: "Base 2 · Mon 14 Jun (weather-flex)",
+      embedUrl: "https://titlis.roundshot.com/titlis/",
+      openUrl: "https://titlis.roundshot.com/titlis/"
+    },
+    {
+      id: "stoos",
+      label: "Stoos / Fronalpstock",
+      elevation: "1,922 m · Ridge Panorama",
+      note: "Base 2 · Sun 13 Jun (weather-flex)",
+      embedUrl: "https://webtv.feratel.com/webtv/?design=v5&cam=4115&t=9&c1=0",
+      openUrl: "https://www.stoos.ch/en/pages/webcams"
+    }
+  ],
+
   itinerary: [
     {
       dayNum: 1,

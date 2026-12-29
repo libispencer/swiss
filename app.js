@@ -66,6 +66,8 @@
   let activeMapFilter = "all";
   let activeSwapTab = "thu10";
   let activePackingFilter = "all";
+  let activeWebcamId = "first";
+  let webcamLoaded = false;
   let activeModalBookingId = null;
 
   function loadState() {
@@ -1343,6 +1345,58 @@
     });
   }
 
+  function renderWebcams() {
+    const tabsEl = document.getElementById("webcam-tabs");
+    const stageEl = document.getElementById("webcam-stage");
+    const metaEl = document.getElementById("webcam-meta");
+    const extEl = document.getElementById("webcam-external-link");
+    if (!tabsEl || !stageEl || !DATA.webcams || !DATA.webcams.length) return;
+
+    const cam = DATA.webcams.find((w) => w.id === activeWebcamId) || DATA.webcams[0];
+    if (metaEl) metaEl.textContent = `${cam.elevation} · ${cam.note}`;
+    if (extEl) extEl.href = cam.openUrl;
+
+    tabsEl.innerHTML = DATA.webcams
+      .map(
+        (w) => `<button type="button" class="tab-btn ${w.id === cam.id ? "active" : ""}" role="tab" aria-selected="${w.id === cam.id}" data-webcam-id="${escapeHtml(w.id)}">${escapeHtml(w.label)}</button>`
+      )
+      .join("");
+
+    tabsEl.querySelectorAll("[data-webcam-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeWebcamId = btn.dataset.webcamId;
+        webcamLoaded = true;
+        renderWebcams();
+      });
+    });
+
+    if (!webcamLoaded) {
+      stageEl.innerHTML = `
+        <div class="webcam-placeholder">
+          <strong>${escapeHtml(cam.label)}</strong>
+          <span>${escapeHtml(cam.elevation)} · Lazy-loaded to keep mobile fast.</span>
+          <button type="button" class="btn btn-sm btn-primary" id="load-webcam-btn">Load Live Cam</button>
+        </div>
+      `;
+      const loadBtn = document.getElementById("load-webcam-btn");
+      if (loadBtn) {
+        loadBtn.addEventListener("click", () => {
+          webcamLoaded = true;
+          renderWebcams();
+        });
+      }
+      return;
+    }
+
+    stageEl.innerHTML = `<iframe
+      src="${escapeHtml(cam.embedUrl)}"
+      title="${escapeHtml(cam.label)} live webcam"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>`;
+  }
+
   function refreshAll() {
     renderHeaderAndHero();
     renderBookings();
@@ -1352,6 +1406,7 @@
     renderChecklist("timeline", "checklist-timeline", "timeline-count");
     renderKosherLinks();
     renderPackingList();
+    renderWebcams();
   }
 
   function wireGlobalEvents() {

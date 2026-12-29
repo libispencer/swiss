@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229h" />
+  <link rel="stylesheet" href="styles.css?v=20261229i" />
 </head>
 <body>
   <header class="site-header">
@@ -125,6 +125,18 @@
       </div>
 
       <div class="map-pin-chips" id="map-pin-chips" aria-label="Jump to location on map"></div>
+
+      <div class="card webcam-card">
+        <div class="card-header-row" style="margin-bottom:10px;">
+          <div>
+            <h3>Live Mountain Webcams</h3>
+            <p class="section-desc" id="webcam-meta" style="font-size:0.78rem;margin-top:2px;">Tap a peak to load the live feed.</p>
+          </div>
+          <a class="btn btn-sm btn-glacier" id="webcam-external-link" href="https://jungfrau.roundshot.com/first-schreckfeld/" target="_blank" rel="noopener noreferrer">Open Full Cam ↗</a>
+        </div>
+        <div class="tabs-bar tabs-bar-compact" id="webcam-tabs" role="tablist" aria-label="Choose mountain webcam"></div>
+        <div class="webcam-stage" id="webcam-stage"></div>
+      </div>
     </section>
 
     <!-- Day-by-Day Itinerary Page -->
@@ -342,7 +354,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229h"></script>
-  <script src="app.js?v=20261229h"></script>
+  <script src="data.js?v=20261229i"></script>
+  <script src="app.js?v=20261229i"></script>
 </body>
 </html>
