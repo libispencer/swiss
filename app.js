@@ -930,31 +930,6 @@
           showToast(input.checked ? "Added optional activity to budget." : "Removed optional activity from budget.");
         });
       });
-    } else if (activeSwapTab === "dropped") {
-      panel.innerHTML = `
-        <div class="card table-wrap">
-          <table class="dropped-table">
-            <thead>
-              <tr>
-                <th>Item / Option</th>
-                <th>Why Dropped or Declined</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${DATA.droppedItems
-                .map(
-                  (d) => `
-                  <tr>
-                    <td><strong>${escapeHtml(d.item)}</strong></td>
-                    <td>${escapeHtml(d.reason)}</td>
-                  </tr>
-                `
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
     }
   }
 

@@ -547,17 +547,6 @@ window.TRIP_DATA = {
     }
   ],
 
-  droppedItems: [
-    { item: "Lindt Home of Chocolate", reason: "Dropped to simplify arrival day — go straight ZRH → Interlaken with no Zurich HB locker stop." },
-    { item: "Gelmerbahn Funicular", reason: "Dropped — steep open-air roller-coaster-style ride isn't preferred; replaced with Ballenberg / Giessbach trail." },
-    { item: "Stanserhorn CabriO", reason: "Traded for Stoos Ridge (Klingenstock–Fronalpstock), unlocked by shifting to 6–15 June." },
-    { item: "Lake Lucerne & Lake Brienz Boats", reason: "Skipped to keep schedule and transit simpler and lower cost." },
-    { item: "Rental Car (Zurich Airport)", reason: "Costs $300–$1,100 MORE than trains for 2 adults (fuel, parking, lost 50% lift discounts), idle on Shabbat/Chag, banned on Grosse Scheidegg." },
-    { item: "Schilthorn", reason: "Avoids paying twice for a high glacier viewpoint alongside Mt. Titlis." },
-    { item: "BEATUS Solbad / E-bikes / Mountain Carts / Rowboat", reason: "Trimmed to stay well under the $5,800 budget cap and keep days relaxed." },
-    { item: "Sachseln Renovated Chalet Apt", reason: "Declined by host on 28 Dec 2026 due to new Airbnb account without prior recommendations." }
-  ],
-
   budgetBase: [
     { id: "half_fare", label: "Swiss Half Fare Cards (×2)", note: "CHF 300 total (CHF 150/person, 1 month)", usd: 348 },
     { id: "transit", label: "Trains & Buses (Half Fare)", note: "Est. $380–$480 (midpoint)", usd: 430 },
