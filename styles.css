@@ -4178,3 +4178,344 @@ body::before {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   Calendar Overview (2027 Booking Roadmap + June 1-15 Visual Calendar)
+   ========================================================================== */
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--nav-track);
+  border: 1px solid var(--glass-border);
+}
+
+.view-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.view-toggle-btn.active {
+  background: var(--surface-solid);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+.calendar-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.calendar-overview[hidden],
+#itinerary-list[hidden],
+#itinerary-list-controls[hidden] {
+  display: none !important;
+}
+
+.cal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Booking Roadmap 4-Column Row */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roadmap-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.roadmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.roadmap-head strong {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.roadmap-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roadmap-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sub);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.roadmap-item-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--border-strong);
+}
+
+.roadmap-item-btn span {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+
+/* June 2027 7-Column Calendar Card */
+.cal-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cal-cell {
+  min-height: 76px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--glass-sub);
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  font-family: inherit;
+  text-align: left;
+  min-width: 0;
+}
+
+button.cal-cell {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+button.cal-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.cal-num {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell-title {
+  font-size: 0.71rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.cal-cell-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.cal-muted {
+  opacity: 0.35;
+  background: transparent;
+}
+
+.cal-empty {
+  opacity: 0.55;
+  background: transparent;
+}
+
+.cal-deadline {
+  background: var(--amber-soft);
+  border-color: rgba(180, 83, 9, 0.24);
+}
+.cal-deadline .cal-cell-dot { background: var(--amber); }
+
+.cal-prep {
+  background: var(--glacier-soft);
+  border-color: rgba(27, 101, 148, 0.2);
+}
+.cal-prep .cal-cell-dot { background: var(--glacier); }
+
+.cal-transit {
+  background: var(--primary-soft);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.cal-transit .cal-cell-dot { background: var(--primary); }
+
+.cal-base1 {
+  background: rgba(2, 132, 199, 0.11);
+  border-color: rgba(2, 132, 199, 0.22);
+}
+.cal-base1 .cal-cell-dot { background: #0284c7; }
+
+.cal-base2 {
+  background: var(--emerald-soft);
+  border-color: rgba(5, 150, 105, 0.22);
+}
+.cal-base2 .cal-cell-dot { background: var(--emerald); }
+
+.cal-holiday {
+  background: var(--violet-soft);
+  border-color: rgba(107, 78, 255, 0.24);
+}
+.cal-holiday .cal-cell-dot { background: var(--violet); }
+
+.cal-cell.is-selected {
+  border: 2px solid var(--primary);
+  box-shadow: 0 6px 16px rgba(22, 49, 68, 0.14);
+}
+
+/* Selected Day Preview Card */
+.cal-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.cal-preview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cal-preview-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cal-preview-copy small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+  .cal-card {
+    padding: 12px;
+    border-radius: var(--radius-lg);
+  }
+  .cal-grid {
+    gap: 4px;
+  }
+  .cal-cell {
+    min-height: 46px;
+    padding: 5px 2px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .cal-cell-title {
+    display: none;
+  }
+  .cal-cell-dot {
+    display: block;
+  }
+  .cal-muted .cal-num {
+    font-size: 0.7rem;
+  }
+  .cal-preview-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

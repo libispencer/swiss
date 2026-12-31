@@ -68,6 +68,8 @@
   let activePackingFilter = "all";
   let activeWebcamId = "first";
   let webcamLoaded = false;
+  let activeItineraryView = "list";
+  let selectedCalDate = 6;
   let activeModalBookingId = null;
 
   function loadState() {
@@ -1447,6 +1449,155 @@
     renderWebcams();
   }
 
+  function setItineraryView(view) {
+    activeItineraryView = view === "calendar" ? "calendar" : "list";
+    const calEl = document.getElementById("itinerary-calendar");
+    const listEl = document.getElementById("itinerary-list");
+    const ctrlEl = document.getElementById("itinerary-list-controls");
+    if (calEl) calEl.hidden = activeItineraryView !== "calendar";
+    if (listEl) listEl.hidden = activeItineraryView === "calendar";
+    if (ctrlEl) ctrlEl.hidden = activeItineraryView === "calendar";
+    document.querySelectorAll("[data-itin-view]").forEach((btn) => {
+      const isActive = btn.dataset.itinView === activeItineraryView;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+    if (activeItineraryView === "calendar") renderCalendarOverview();
+  }
+
+  function renderCalendarOverview() {
+    const host = document.getElementById("itinerary-calendar");
+    if (!host || !DATA.bookingRoadmap || !DATA.juneCalendar) return;
+
+    const toneClass = (t) =>
+      t === "done" ? "badge-success" : t === "action" ? "badge-warn" : t === "info" ? "badge-info" : "badge-neutral";
+
+    const roadmapHtml = `
+      <div class="cal-section">
+        <div class="chapter-head">
+          <h3>Booking Roadmap</h3>
+          <span>Dec 2026 – Jun 2027 · Tap any item for details</span>
+        </div>
+        <div class="roadmap-grid">
+          ${DATA.bookingRoadmap
+            .map(
+              (col) => `
+              <div class="roadmap-card">
+                <div class="roadmap-head">
+                  <strong>${escapeHtml(col.period)}</strong>
+                  <span class="badge ${toneClass(col.tone)}">${escapeHtml(col.tag)}</span>
+                </div>
+                <div class="roadmap-items">
+                  ${col.items
+                    .map(
+                      (it) => `<button type="button" class="roadmap-item-btn" data-cal-booking="${escapeHtml(it.bookingId)}">${escapeHtml(it.label)}<span>↗</span></button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    const selectedEntry = DATA.juneCalendar.find((c) => !c.muted && c.num === selectedCalDate) || DATA.juneCalendar.find((c) => c.num === 6);
+    let previewHtml = "";
+    if (selectedEntry && selectedEntry.dayNum) {
+      const day = DATA.itinerary.find((d) => d.dayNum === selectedEntry.dayNum);
+      if (day) {
+        previewHtml = `
+          <div class="cal-preview-card">
+            <div class="cal-preview-copy">
+              <span class="stat-label">${escapeHtml(day.weekday)} · ${escapeHtml(day.dateLabel)} · ${escapeHtml(day.base)}</span>
+              <strong>${escapeHtml(day.title)}</strong>
+              <small>${escapeHtml(day.transit)}</small>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-cal-open-day="${day.dayNum}">Open Full Day</button>
+          </div>
+        `;
+      }
+    } else if (selectedEntry && selectedEntry.bookingId) {
+      previewHtml = `
+        <div class="cal-preview-card">
+          <div class="cal-preview-copy">
+            <span class="stat-label">${selectedEntry.num} June 2027 · Pre-Trip Milestone</span>
+            <strong>${escapeHtml(selectedEntry.title)}</strong>
+            <small>${escapeHtml(selectedEntry.note || "")}</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-cal-booking="${escapeHtml(selectedEntry.bookingId)}">Open Details</button>
+        </div>
+      `;
+    }
+
+    const calHtml = `
+      <div class="cal-section">
+        <div class="chapter-head">
+          <h3>June 2027 Calendar</h3>
+          <span>1–15 Jun · Tap a date to preview</span>
+        </div>
+        <div class="cal-card">
+          <div class="cal-legend">
+            <span><i class="dot" style="background:var(--amber);"></i> Cutoff / Prep</span>
+            <span><i class="dot" style="background:var(--primary);"></i> Transit</span>
+            <span><i class="dot dot-base1"></i> Interlaken</span>
+            <span><i class="dot dot-violet"></i> Shavuot / Shabbat</span>
+            <span><i class="dot dot-base2"></i> Lucerne</span>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-grid">
+            ${DATA.juneCalendar
+              .map((cell) => {
+                if (cell.muted) {
+                  return `<div class="cal-cell cal-muted"><span class="cal-num">${cell.num} ${escapeHtml(cell.label)}</span></div>`;
+                }
+                if (cell.kind === "empty") {
+                  return `<div class="cal-cell cal-empty"><span class="cal-num">${cell.num}</span></div>`;
+                }
+                const isSel = selectedEntry && selectedEntry.num === cell.num;
+                const cls = `cal-cell cal-${cell.kind} ${isSel ? "is-selected" : ""}`;
+                return `<button type="button" class="${cls}" data-cal-date="${cell.num}">
+                  <span class="cal-num">${cell.num}</span>
+                  <span class="cal-cell-title">${escapeHtml(cell.title)}</span>
+                  <span class="cal-cell-dot" aria-hidden="true"></span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+          ${previewHtml}
+        </div>
+      </div>
+    `;
+
+    host.innerHTML = roadmapHtml + calHtml;
+
+    host.querySelectorAll("[data-cal-booking]").forEach((btn) => {
+      btn.addEventListener("click", () => openBookingModal(btn.dataset.calBooking));
+    });
+    host.querySelectorAll("[data-cal-date]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCalDate = Number(btn.dataset.calDate);
+        renderCalendarOverview();
+      });
+    });
+    host.querySelectorAll("[data-cal-open-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dn = Number(btn.dataset.calOpenDay);
+        state.expandedDays[dn] = true;
+        saveState();
+        renderItinerary();
+        setItineraryView("list");
+        setTimeout(() => {
+          const card = document.querySelector(`.day-card[data-day="${dn}"]`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
+      });
+    });
+  }
+
   function wireGlobalEvents() {
     const themeBtn = document.getElementById("theme-toggle-btn");
     if (themeBtn) {
@@ -1468,6 +1619,18 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && activeModalBookingId) closeModal();
     });
+
+    document.querySelectorAll("[data-itin-view]").forEach((btn) => {
+      btn.addEventListener("click", () => setItineraryView(btn.dataset.itinView));
+    });
+
+    const openCalBtn = document.getElementById("open-calendar-from-bookings");
+    if (openCalBtn) {
+      openCalBtn.addEventListener("click", () => {
+        navigateToPage("itinerary");
+        setItineraryView("calendar");
+      });
+    }
 
     document.getElementById("expand-all-days").addEventListener("click", () => {
       DATA.itinerary.forEach((d) => { state.expandedDays[d.dayNum] = true; });

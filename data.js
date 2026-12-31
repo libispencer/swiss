@@ -202,6 +202,74 @@ window.TRIP_DATA = {
     [47.4582, 8.5555]  // ZRH
   ],
 
+  bookingRoadmap: [
+    {
+      id: "done",
+      period: "Dec 2026",
+      tag: "Done",
+      tone: "done",
+      items: [
+        { label: "Studio Regina (6–10 Jun)", bookingId: "base1" },
+        { label: "Hofquartier (10–15 Jun)", bookingId: "base2" }
+      ]
+    },
+    {
+      id: "jan",
+      period: "Jan 2027",
+      tag: "Next Up",
+      tone: "action",
+      items: [
+        { label: "Book EL AL LY347 / LY348", bookingId: "flights" },
+        { label: "Buy insurance within 7 days", bookingId: "insurance" }
+      ]
+    },
+    {
+      id: "spring",
+      period: "Mar–May 2027",
+      tag: "Spring",
+      tone: "neutral",
+      items: [
+        { label: "Oeschinensee gondola rules", bookingId: "spring_checks" },
+        { label: "Grosse Scheidegg bus 2027", bookingId: "spring_checks" }
+      ]
+    },
+    {
+      id: "early_jun",
+      period: "1–5 Jun 2027",
+      tag: "Pre-Trip",
+      tone: "info",
+      items: [
+        { label: "1 Jun: Studio Regina cutoff", bookingId: "base1" },
+        { label: "Buy Half Fare Cards (×2)", bookingId: "half_fare" },
+        { label: "5 Jun: Hofquartier cutoff", bookingId: "base2" }
+      ]
+    }
+  ],
+
+  juneCalendar: [
+    { num: 30, label: "May", muted: true },
+    { num: 31, label: "May", muted: true },
+    { num: 1, title: "Cutoff · Base 1", kind: "deadline", bookingId: "base1", note: "Free cancellation deadline for Studio Regina (Interlaken)" },
+    { num: 2, title: "Half Fare Cards", kind: "prep", bookingId: "half_fare", note: "Buy 2× Swiss Half Fare Cards on SBB a few days pre-trip" },
+    { num: 3, kind: "empty" },
+    { num: 4, kind: "empty" },
+    { num: 5, title: "Cutoff · Base 2", kind: "deadline", bookingId: "base2", note: "Free cancellation deadline for Appartements Hofquartier (Lucerne)" },
+    { num: 6, title: "Arrive → Interlaken", kind: "transit", dayNum: 1 },
+    { num: 7, title: "Aare + Gorges", kind: "base1", dayNum: 2 },
+    { num: 8, title: "Oeschinensee", kind: "base1", dayNum: 3 },
+    { num: 9, title: "First & Bachalpsee", kind: "base1", dayNum: 4 },
+    { num: 10, title: "Brienz → Lucerne", kind: "transit", dayNum: 5 },
+    { num: 11, title: "Shavuot", kind: "holiday", dayNum: 6 },
+    { num: 12, title: "Shabbat", kind: "holiday", dayNum: 7 },
+    { num: 13, title: "Stoos Ridge", kind: "base2", dayNum: 8 },
+    { num: 14, title: "Titlis + Glasi", kind: "base2", dayNum: 9 },
+    { num: 15, title: "Fly Home LY348", kind: "transit", dayNum: 10 },
+    { num: 16, kind: "empty" },
+    { num: 17, kind: "empty" },
+    { num: 18, kind: "empty" },
+    { num: 19, kind: "empty" }
+  ],
+
   webcams: [
     {
       id: "first",
