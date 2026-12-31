@@ -5570,3 +5570,50 @@ button.cal-cell:hover {
     display: none;
   }
 }
+
+/* Ensure HTML hidden attribute beats flex/inline-flex button display */
+[hidden] {
+  display: none !important;
+}
+
+/* Fix header KPI pill contrast in both light & dark themes */
+.header-kpi {
+  color: var(--text);
+}
+
+.header-kpi .kpi-value {
+  color: var(--text);
+}
+
+.kpi-sub,
+[data-theme="dark"] .kpi-sub {
+  color: var(--emerald);
+  background: transparent;
+  padding: 0;
+}
+
+.kpi-sub.over-budget,
+[data-theme="dark"] .kpi-sub.over-budget {
+  color: var(--danger);
+}
+
+/* Straight hairline dividers on Lerno list rows (rounded only on hover) */
+.lerno-row,
+.lerno-explore-row {
+  border-radius: 0;
+}
+
+.lerno-row:hover,
+.lerno-explore-row:hover {
+  border-radius: 10px;
+}
+
+/* Subtle dark-mode warning tint for KPI icon */
+[data-theme="dark"] .lerno-kpi-icon.is-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .lerno-kpi-delta.is-warn {
+  color: #fbbf24;
+}
