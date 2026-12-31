@@ -3228,3 +3228,449 @@ button.cal-cell:hover {
   .page-view { display: block !important; }
   .day-body, .packing-group-body { display: block !important; }
 }
+
+/* ==========================================================================
+   AllTrails Photo-Hero Detail Modal & Route Timeline Layout
+   ========================================================================== */
+.modal.is-hero-modal {
+  max-width: 720px;
+}
+
+.modal.is-hero-modal .modal-header,
+.modal.is-hero-modal .modal-sheet-handle {
+  display: none;
+}
+
+.modal-hero {
+  position: relative;
+  height: 230px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #274c39 0%, #23495a 100%);
+}
+
+.modal-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 28, 22, 0.25) 0%, rgba(16, 28, 22, 0.05) 45%, rgba(16, 28, 22, 0.65) 100%);
+}
+
+.modal-hero-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.modal-hero-close:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.modal-hero-pills {
+  position: absolute;
+  left: 18px;
+  right: 60px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.at-hero-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.at-hero-chip.is-solid {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+}
+
+.at-hero-chip.is-booked {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.modal.is-hero-modal .modal-body {
+  padding: 22px 26px 26px;
+  gap: 20px;
+}
+
+.at-detail-head.is-split {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.at-detail-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.at-detail-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.at-detail-sub {
+  margin: 5px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.at-detail-price {
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-detail-price strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.at-detail-price span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 4-column AllTrails hairline stat strip */
+.at-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.at-detail-stats span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  margin-bottom: 2px;
+}
+
+.at-detail-stats strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Open Stay Spec Grid */
+.at-detail-section h4,
+.at-check-columns h4 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.at-spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+}
+
+.at-spec-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.at-spec-row > div > span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.at-spec-row > div > strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+/* Condition Icon Rows (open, zero nested boxes) */
+.at-conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.at-condition-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.at-cond-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.at-cond-icon.is-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.at-cond-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.at-cond-label {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.at-condition-item p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.42;
+}
+
+/* Open Highlights / Good to Know Columns */
+.at-check-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.at-check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.at-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.at-check-list li span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.at-check-list.is-pros li span {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.at-check-list.is-cons li span {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+/* Vertical Alpine Route Timeline (Modal & Expanded Itinerary Days) */
+.at-route-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.at-route-timeline li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.at-route-timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  bottom: -14px;
+  width: 2px;
+  background: #d7e2da;
+}
+
+.at-route-node {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.at-route-timeline p {
+  margin: 2px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.at-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* Open AllTrails Expanded Day Body (no heavy gray box) */
+.day-body {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 20px 2px 6px;
+  margin-top: 16px;
+}
+
+.day-card.open .day-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.day-body .day-collapsible {
+  margin-top: 4px;
+  background: var(--tonal);
+  border-radius: var(--radius-lg);
+}
+
+.itinerary-workspace.is-split .at-conditions-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 768px) {
+  .modal-hero {
+    height: 190px;
+  }
+
+  .modal.is-hero-modal .modal-body {
+    padding: 18px 18px 24px;
+  }
+
+  .at-detail-price {
+    text-align: left;
+  }
+
+  .at-detail-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .at-spec-list,
+  .at-check-columns,
+  .at-conditions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .at-conv-input-box input,
+  .at-conv-result-box strong {
+    font-size: 1.08rem;
+  }
+}

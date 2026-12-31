@@ -502,14 +502,280 @@
     });
   }
 
+  function resetModalHero() {
+    const modal = document.querySelector("#detail-modal-backdrop .modal");
+    const hero = document.getElementById("modal-hero");
+    if (modal) modal.classList.remove("is-hero-modal");
+    if (hero) {
+      hero.hidden = true;
+      hero.innerHTML = "";
+    }
+  }
+
+  function buildConditionsHtml(day) {
+    return `
+      <div class="at-conditions-grid">
+        <div class="at-condition-item">
+          <span class="at-cond-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l2-4M16 21l-2-4M8 14h.01M16 14h.01"/></svg>
+          </span>
+          <div>
+            <span class="at-cond-label">Transit Route</span>
+            <p>${escapeHtml(day.transit)}</p>
+          </div>
+        </div>
+        <div class="at-condition-item">
+          <span class="at-cond-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <div>
+            <span class="at-cond-label">Cost Breakdown</span>
+            <p>${escapeHtml(day.costEst)}</p>
+          </div>
+        </div>
+        <div class="at-condition-item">
+          <span class="at-cond-icon is-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <div>
+            <span class="at-cond-label">Weather &amp; Tip</span>
+            <p>${escapeHtml(day.weatherNote)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function buildRouteTimelineHtml(highlights) {
+    return `
+      <ol class="at-route-timeline">
+        ${highlights
+          .map(
+            (h, idx) => `<li><span class="at-route-node">${idx + 1}</span><p>${escapeHtml(h)}</p></li>`
+          )
+          .join("")}
+      </ol>
+    `;
+  }
+
+  function openDayModal(dayNum) {
+    const day = DATA.itinerary.find((d) => d.dayNum === dayNum);
+    if (!day) return;
+    activeModalBookingId = null;
+
+    const modal = document.querySelector("#detail-modal-backdrop .modal");
+    const hero = document.getElementById("modal-hero");
+    const body = document.getElementById("modal-body");
+    const isFlex = [2, 3, 4, 8, 9].includes(day.dayNum);
+    const holidayLabel = day.dayNum === 6 ? "Shavuot" : day.dayNum === 7 ? "Shabbat" : "";
+
+    resetModalHero();
+    if (modal) modal.classList.add("is-hero-modal");
+    if (hero) {
+      hero.hidden = false;
+      hero.innerHTML = `
+        ${day.photo ? `<img src="${escapeHtml(day.photo)}" alt="${escapeHtml(day.title)}" onerror="this.style.display='none'" />` : ""}
+        <div class="modal-hero-scrim" aria-hidden="true"></div>
+        <button class="modal-hero-close" type="button" data-close-modal aria-label="Close modal">×</button>
+        <div class="modal-hero-pills">
+          <span class="at-hero-chip is-solid">${escapeHtml(day.weekday)} · ${escapeHtml(day.dateLabel)}</span>
+          ${day.pace ? `<span class="at-hero-chip">${escapeHtml(day.pace)}</span>` : ""}
+          ${isFlex ? `<span class="at-hero-chip">Weather-Flex</span>` : ""}
+          ${holidayLabel ? `<span class="at-hero-chip">${holidayLabel}</span>` : ""}
+        </div>
+      `;
+      hero.querySelector("[data-close-modal]").addEventListener("click", closeModal);
+    }
+
+    document.getElementById("modal-title").textContent = day.title;
+
+    body.innerHTML = `
+      <div class="at-detail-head">
+        <div>
+          <span class="at-detail-eyebrow">${escapeHtml(day.base)}</span>
+          <h2 class="at-detail-title">${escapeHtml(day.title)}</h2>
+          <p class="at-detail-sub">${escapeHtml(day.summary)}</p>
+        </div>
+      </div>
+
+      <div class="at-detail-stats">
+        <div><span>Pace</span><strong>${escapeHtml(day.pace || "Flexible")}</strong></div>
+        <div><span>Transit</span><strong>${escapeHtml(day.transitShort || "Rail")}</strong></div>
+        <div><span>Est. Cost</span><strong>${escapeHtml(day.costShort || "Varies")}</strong></div>
+        <div><span>Peak</span><strong>${escapeHtml(day.elevation || "—")}</strong></div>
+      </div>
+
+      ${buildConditionsHtml(day)}
+
+      <div class="at-detail-section">
+        <h4>Route &amp; Plan</h4>
+        ${buildRouteTimelineHtml(day.highlights)}
+      </div>
+
+      <div class="at-detail-actions">
+        <button class="btn btn-primary" type="button" id="modal-open-itin-btn">Open in Full Itinerary</button>
+        <button class="btn btn-secondary" type="button" id="modal-show-map-btn">Show on Map</button>
+        ${(day.links || [])
+          .map((l) => `<a class="btn btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
+          .join("")}
+      </div>
+    `;
+
+    const itinBtn = document.getElementById("modal-open-itin-btn");
+    if (itinBtn) {
+      itinBtn.addEventListener("click", () => {
+        closeModal();
+        activeItinFilter = "all";
+        document.querySelectorAll("[data-itin-filter]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.itinFilter === "all");
+        });
+        state.expandedDays[day.dayNum] = true;
+        saveState();
+        renderItinerary();
+        navigateToPage("itinerary");
+        setItineraryView("list");
+        setTimeout(() => {
+          const card = document.querySelector(`.day-card[data-day="${day.dayNum}"]`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      });
+    }
+
+    const mapBtn = document.getElementById("modal-show-map-btn");
+    if (mapBtn) {
+      mapBtn.addEventListener("click", () => {
+        closeModal();
+        focusPinOnMap(day.mapPinId);
+      });
+    }
+
+    document.getElementById("detail-modal-backdrop").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
   function openBookingModal(bookingId) {
     activeModalBookingId = bookingId;
     const booking = DATA.bookings.find((b) => b.id === bookingId);
     if (!booking) return;
 
+    resetModalHero();
     const status = getBookingStatus(bookingId);
     document.getElementById("modal-category-badge").textContent = booking.category;
     document.getElementById("modal-title").textContent = booking.title;
+
+    // AllTrails Photo-Hero Lodge Detail Sheet
+    if (bookingId === "base1" || bookingId === "base2") {
+      const opt = bookingId === "base1" ? getSelectedBase1() : getSelectedBase2();
+      const usd = chfToUsd(opt.priceChf);
+      const nightsLabel = bookingId === "base1" ? "4 Nights" : "5 Nights";
+      const nightsShort = bookingId === "base1" ? "4N" : "5N";
+      const datesLabel = bookingId === "base1" ? "Sun 6 – Thu 10 Jun 2027" : "Thu 10 – Tue 15 Jun 2027";
+      const cancelShort = String(opt.cancelDeadline || "").replace("Free cancel ", "");
+      const pinId = bookingId === "base1" ? "interlaken" : "lucerne";
+
+      const modal = document.querySelector("#detail-modal-backdrop .modal");
+      const hero = document.getElementById("modal-hero");
+      const body = document.getElementById("modal-body");
+
+      if (modal) modal.classList.add("is-hero-modal");
+      if (hero) {
+        hero.hidden = false;
+        hero.innerHTML = `
+          ${opt.photo ? `<img src="${escapeHtml(opt.photo)}" alt="${escapeHtml(opt.name)}" onerror="this.style.display='none'" />` : ""}
+          <div class="modal-hero-scrim" aria-hidden="true"></div>
+          <button class="modal-hero-close" type="button" data-close-modal aria-label="Close modal">×</button>
+          <div class="modal-hero-pills">
+            <span class="at-hero-chip is-booked">✓ ${escapeHtml(status)} · ${nightsLabel}</span>
+            <span class="at-hero-chip">★ ${escapeHtml(opt.rating.split(" (")[0])}</span>
+          </div>
+        `;
+        hero.querySelector("[data-close-modal]").addEventListener("click", closeModal);
+      }
+
+      body.innerHTML = `
+        <div class="at-detail-head is-split">
+          <div>
+            <span class="at-detail-eyebrow">${escapeHtml(booking.category)} · ${datesLabel}</span>
+            <h2 class="at-detail-title">${escapeHtml(opt.name)}</h2>
+            <p class="at-detail-sub">${escapeHtml(opt.area)} · ${escapeHtml(opt.rating)}</p>
+          </div>
+          <div class="at-detail-price">
+            <strong>CHF ${opt.priceChf.toLocaleString("en-US")}</strong>
+            <span>~${fmtUsd(usd)} total</span>
+          </div>
+        </div>
+
+        <div class="at-detail-stats">
+          <div><span>Stay</span><strong>${nightsShort}</strong></div>
+          <div><span>Total</span><strong>CHF ${opt.priceChf.toLocaleString("en-US")}</strong></div>
+          <div><span>Platform</span><strong>${escapeHtml(opt.platform.split(" (")[0])}</strong></div>
+          <div><span>Free Cancel</span><strong>${escapeHtml(cancelShort || opt.cancelDeadline)}</strong></div>
+        </div>
+
+        <div class="at-detail-section">
+          <h4>Stay Details</h4>
+          <div class="at-spec-list">
+            <div class="at-spec-row">
+              <span class="at-cond-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5M2 14h20M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+              </span>
+              <div><span>Bed &amp; Bath</span><strong>${escapeHtml(opt.bed)} · ${escapeHtml(opt.bathroom)}</strong></div>
+            </div>
+            <div class="at-spec-row">
+              <span class="at-cond-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 9h16M8 6h.01M12 6h.01M8 15h8"/></svg>
+              </span>
+              <div><span>Kitchenette</span><strong>${escapeHtml(opt.kitchen)}</strong></div>
+            </div>
+            <div class="at-spec-row">
+              <span class="at-cond-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4M18 5l2 2M15 8l2 2"/></svg>
+              </span>
+              <div><span>Key &amp; Access</span><strong>${escapeHtml(opt.keyType)}</strong></div>
+            </div>
+            <div class="at-spec-row">
+              <span class="at-cond-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              </span>
+              <div><span>Walk &amp; Transit</span><strong>${escapeHtml(opt.walkInfo)}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="at-check-columns">
+          <div>
+            <h4>Highlights</h4>
+            <ul class="at-check-list is-pros">
+              ${(opt.pros || []).map((p) => `<li><span aria-hidden="true">✓</span>${escapeHtml(p)}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <h4>Good to Know</h4>
+            <ul class="at-check-list is-cons">
+              ${(opt.cons || []).map((c) => `<li><span aria-hidden="true">!</span>${escapeHtml(c)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="at-detail-actions">
+          <a class="btn btn-primary" href="${escapeHtml(opt.url)}" target="_blank" rel="noopener noreferrer">Open Listing ↗</a>
+          <button class="btn btn-secondary" type="button" id="modal-stay-map-btn">Show on Trip Map</button>
+          ${opt.mapsUrl ? `<a class="btn btn-glacier" href="${escapeHtml(opt.mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
+        </div>
+      `;
+
+      const stayMapBtn = document.getElementById("modal-stay-map-btn");
+      if (stayMapBtn) {
+        stayMapBtn.addEventListener("click", () => {
+          closeModal();
+          focusPinOnMap(pinId);
+        });
+      }
+
+      document.getElementById("detail-modal-backdrop").hidden = false;
+      document.body.style.overflow = "hidden";
+      return;
+    }
 
     let optionsHtml = "";
 
@@ -533,33 +799,6 @@
               <div class="option-actions">
                 <a class="btn btn-sm btn-glacier" href="${escapeHtml(tier.url)}" target="_blank" rel="noopener noreferrer">Open EL AL ↗</a>
               </div>
-            </div>
-          </div>
-        </div>
-      `;
-    } else if (bookingId === "base1" || bookingId === "base2") {
-      const opt = bookingId === "base1" ? getSelectedBase1() : getSelectedBase2();
-      const datesLabel = bookingId === "base1" ? "Sun 6 – Thu 10 Jun · 4 nights" : "Thu 10 – Tue 15 Jun · 5 nights";
-      optionsHtml = `
-        <div class="modal-section">
-          <h4>Selected Stay (${datesLabel})</h4>
-          <div class="option-item active-option">
-            <div class="option-head">
-              <div>
-                <h5 class="option-title">${escapeHtml(opt.name)}</h5>
-                <small style="color:var(--text-muted)">${escapeHtml(opt.area)} · ${escapeHtml(opt.platform)} · ${escapeHtml(opt.rating)}</small>
-              </div>
-              <span class="option-price">CHF ${opt.priceChf.toLocaleString("en-US")} (~${fmtUsd(chfToUsd(opt.priceChf))})</span>
-            </div>
-            <p class="option-specs">
-              <strong>Bed/Bath:</strong> ${escapeHtml(opt.bed)} · ${escapeHtml(opt.bathroom)}<br/>
-              <strong>Kitchen:</strong> ${escapeHtml(opt.kitchen)}<br/>
-              <strong>Key &amp; Walk:</strong> ${escapeHtml(opt.keyType)} · ${escapeHtml(opt.walkInfo)}<br/>
-              <strong>Cancel:</strong> <span class="booking-deadline">${escapeHtml(opt.cancelDeadline)}</span>
-            </p>
-            <div class="option-actions">
-              <a class="btn btn-sm btn-glacier" href="${escapeHtml(opt.url)}" target="_blank" rel="noopener noreferrer">Open Listing ↗</a>
-              ${opt.mapsUrl ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(opt.mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>` : ""}
             </div>
           </div>
         </div>
@@ -643,6 +882,7 @@
     document.getElementById("detail-modal-backdrop").hidden = true;
     document.body.style.overflow = "";
     activeModalBookingId = null;
+    resetModalHero();
   }
 
   function copyText(text) {
@@ -904,27 +1144,16 @@
             </div>
           </button>
           <div class="day-body">
-            <div class="day-editorial-grid">
-              <div class="day-plan-col">
-                <ol class="day-step-list">
-                  ${day.highlights
-                    .map(
-                      (h, idx) => `<li><span class="step-num">${String(idx + 1).padStart(2, "0")}</span><p>${escapeHtml(h)}</p></li>`
-                    )
-                    .join("")}
-                </ol>
-                <div class="day-links">
-                  <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
-                  ${day.links
-                    .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
-                    .join("")}
-                </div>
-              </div>
-              <div class="day-logistics-card">
-                <div class="logistics-row"><span>Transit</span><strong>${escapeHtml(day.transit)}</strong></div>
-                <div class="logistics-row"><span>Est. Cost</span><strong>${escapeHtml(day.costEst)}</strong></div>
-                <div class="logistics-row"><span>Tip / Weather</span><strong>${escapeHtml(day.weatherNote)}</strong></div>
-              </div>
+            ${buildConditionsHtml(day)}
+            <div class="at-detail-section">
+              <h4>Route &amp; Plan</h4>
+              ${buildRouteTimelineHtml(day.highlights)}
+            </div>
+            <div class="at-detail-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-show-pin="${escapeHtml(day.mapPinId)}">Show on Map</button>
+              ${day.links
+                .map((l) => `<a class="btn btn-sm btn-glacier" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`)
+                .join("")}
             </div>
             ${day.collapsible ? `
               <details class="day-collapsible">
@@ -1696,20 +1925,7 @@
     });
     grid.querySelectorAll("[data-open-day]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const dn = Number(btn.dataset.openDay);
-        activeItinFilter = "all";
-        document.querySelectorAll("[data-itin-filter]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.itinFilter === "all");
-        });
-        state.expandedDays[dn] = true;
-        saveState();
-        renderItinerary();
-        navigateToPage("itinerary");
-        setItineraryView("list");
-        setTimeout(() => {
-          const card = document.querySelector(`.day-card[data-day="${dn}"]`);
-          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 60);
+        openDayModal(Number(btn.dataset.openDay));
       });
     });
   }
@@ -1879,7 +2095,8 @@
       if (e.target.id === "detail-modal-backdrop") closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeModalBookingId) closeModal();
+      const backdrop = document.getElementById("detail-modal-backdrop");
+      if (e.key === "Escape" && backdrop && !backdrop.hidden) closeModal();
     });
 
     document.querySelectorAll("[data-itin-view]").forEach((btn) => {
