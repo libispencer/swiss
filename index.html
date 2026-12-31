@@ -17,12 +17,12 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229m" />
+  <link rel="stylesheet" href="styles.css?v=20261229n" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#bookings" data-page-link="bookings" aria-label="Swiss 2027 home">
+      <a class="brand" href="#home" data-page-link="home" aria-label="Swiss 2027 home">
         <span class="swiss-cross" aria-hidden="true">+</span>
         <div class="brand-text">
           <h1>Swiss 2027</h1>
@@ -31,7 +31,8 @@
       </a>
 
       <nav class="top-nav" aria-label="Main navigation">
-        <a href="#bookings" data-page-link="bookings" class="active">Bookings</a>
+        <a href="#home" data-page-link="home" class="active">Home</a>
+        <a href="#bookings" data-page-link="bookings">Bookings</a>
         <a href="#map" data-page-link="map">Map</a>
         <a href="#itinerary" data-page-link="itinerary">Itinerary</a>
         <a href="#budget" data-page-link="budget">Budget</a>
@@ -49,8 +50,51 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Bookings Page -->
-    <section id="bookings" class="section page-view active" data-page="bookings">
+    <!-- Home Landing Page -->
+    <section id="home" class="section page-view active" data-page="home">
+      <div class="landing-hero">
+        <div class="landing-hero-main">
+          <span class="stat-label">Switzerland · 6–15 June 2027</span>
+          <div class="countdown-row">
+            <strong class="countdown-num" id="countdown-num">—</strong>
+            <div class="countdown-meta">
+              <span id="countdown-unit">days to takeoff</span>
+              <small id="countdown-sub">Sun 6 Jun · LY347 07:50 TLV → ZRH</small>
+            </div>
+          </div>
+          <p class="landing-overview-copy">
+            2 adults · 9 nights · 100% Swiss trains (Half Fare) · Interlaken (4N) &amp; Lucerne (5N) · Shavuot &amp; Shabbat in Lucerne.
+          </p>
+          <div class="landing-actions">
+            <button type="button" class="btn btn-sm btn-primary" id="home-today-btn" hidden>Jump to Today</button>
+            <button type="button" class="btn btn-sm btn-primary" id="home-open-calendar">Open Calendar</button>
+            <a class="btn btn-sm btn-secondary" href="#itinerary" data-page-link="itinerary">Full Itinerary</a>
+            <a class="btn btn-sm btn-glacier" href="#bookings" data-page-link="bookings">Bookings</a>
+          </div>
+        </div>
+
+        <div class="landing-route-card" aria-label="Route overview">
+          <div class="route-stop">
+            <i class="route-dot dot-hub"></i>
+            <div><strong>TLV → ZRH · Sun 6 Jun</strong><small>EL AL LY347 · 07:50 → 11:15</small></div>
+          </div>
+          <div class="route-stop">
+            <i class="route-dot dot-base1"></i>
+            <div><strong>Interlaken · 4 Nights</strong><small>Studio Regina · 6–10 Jun</small></div>
+            <span class="badge badge-success">Booked</span>
+          </div>
+          <div class="route-stop">
+            <i class="route-dot dot-base2"></i>
+            <div><strong>Lucerne · 5 Nights</strong><small>Hofquartier · 10–15 Jun · Shavuot &amp; Shabbat</small></div>
+            <span class="badge badge-success">Booked</span>
+          </div>
+          <div class="route-stop">
+            <i class="route-dot dot-hub"></i>
+            <div><strong>ZRH → TLV · Tue 15 Jun</strong><small>EL AL LY348 · 12:30 → 17:25</small></div>
+          </div>
+        </div>
+      </div>
+
       <div class="hero-bento" aria-label="Trip readiness and budget overview">
         <div class="hero-readiness">
           <div class="hero-readiness-top">
@@ -62,10 +106,11 @@
               <span class="ring-center" id="hero-progress">2/6</span>
             </div>
             <div class="hero-readiness-copy">
-              <span class="stat-label">6–15 June 2027 · 9 Nights</span>
-              <h2>Trip Readiness</h2>
-              <small>2 adults · Shavuot Fri 11 · Shabbat Sat 12</small>
+              <span class="stat-label">Readiness</span>
+              <h2>Bookings Progress</h2>
+              <small>Tap any item below to view details</small>
             </div>
+            <a class="card-arrow-btn hero-readiness-arrow" href="#bookings" data-page-link="bookings" aria-label="Open Bookings">↗</a>
           </div>
           <div class="milestone-chips" id="hero-milestones" aria-label="Booking milestones"></div>
         </div>
@@ -84,12 +129,48 @@
         </a>
       </div>
 
+      <div class="home-portals-row" aria-label="Explore trip sections">
+        <a class="portal-card" href="#itinerary" data-page-link="itinerary">
+          <div class="portal-top">
+            <span class="stat-label">10 Days · 2 Chapters</span>
+            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+          </div>
+          <h3>Itinerary &amp; Calendar</h3>
+          <p>Interlaken (Gorges, Oeschinensee, First) and Lucerne (Shavuot, Stoos, Titlis + Glasi).</p>
+          <span class="badge badge-alpine">List &amp; Calendar views</span>
+        </a>
+
+        <a class="portal-card" href="#map" data-page-link="map">
+          <div class="portal-top">
+            <span class="stat-label">15 Stops · 4 Live Cams</span>
+            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+          </div>
+          <h3>Map &amp; Webcams</h3>
+          <p>Interactive rail loop with quick-jump pins plus live alpine cams for First, Oeschinensee, Titlis &amp; Stoos.</p>
+          <span class="badge badge-info">Live weather check</span>
+        </a>
+
+        <a class="portal-card" href="#pack" data-page-link="pack">
+          <div class="portal-top">
+            <span class="stat-label">Checklists &amp; Kosher</span>
+            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+          </div>
+          <h3>Packing &amp; Shopping</h3>
+          <p>Fish-free pantry, Shabbat &amp; Shavuot gear, alpine layers, and official Swiss Kosher Lists (SIG).</p>
+          <span class="badge badge-neutral" id="home-pack-summary">0/32 packed · 0/5 Shabbat</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bookings Page -->
+    <section id="bookings" class="section page-view" data-page="bookings">
       <div class="section-head">
         <div>
           <h2>Bookings</h2>
           <p class="section-desc">Tap a card for full details, deadlines, and direct links.</p>
         </div>
         <div class="section-actions">
+          <span class="badge badge-success" id="bookings-progress-badge">2/6 Booked</span>
           <button class="btn btn-secondary btn-sm" id="open-calendar-from-bookings" type="button">Calendar View</button>
         </div>
       </div>
@@ -309,7 +390,11 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <a href="#bookings" data-page-link="bookings" class="active">
+    <a href="#home" data-page-link="home" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#bookings" data-page-link="bookings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
       <span>Bookings</span>
     </a>
@@ -320,10 +405,6 @@
     <a href="#itinerary" data-page-link="itinerary">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Itinerary</span>
-    </a>
-    <a href="#budget" data-page-link="budget">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.8-1.4-1.3-2.5-1.3-1.5 0-2.5.8-2.5 1.9 0 1.2 1 1.6 2.5 1.9 1.6.3 2.6.8 2.6 2 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.7-1.4M12 6.8v10.4"/></svg>
-      <span>Budget</span>
     </a>
     <a href="#pack" data-page-link="pack">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -354,7 +435,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229m"></script>
-  <script src="app.js?v=20261229m"></script>
+  <script src="data.js?v=20261229n"></script>
+  <script src="app.js?v=20261229n"></script>
 </body>
 </html>

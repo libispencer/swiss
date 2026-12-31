@@ -4519,3 +4519,246 @@ button.cal-cell:hover {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Home Landing Page (Countdown + Route Overview + Bento Section Portals)
+   ========================================================================== */
+.landing-hero {
+  background:
+    radial-gradient(75% 110% at 0% 0%, rgba(244, 218, 203, 0.34), transparent 60%),
+    radial-gradient(70% 110% at 100% 100%, rgba(196, 232, 223, 0.34), transparent 62%),
+    var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .landing-hero {
+  background:
+    radial-gradient(75% 110% at 0% 0%, rgba(243, 148, 68, 0.14), transparent 60%),
+    radial-gradient(70% 110% at 100% 100%, rgba(32, 92, 126, 0.24), transparent 62%),
+    var(--glass-bg);
+}
+
+.landing-hero-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.countdown-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 6px 0 10px;
+  flex-wrap: wrap;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.4vw, 3.9rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.countdown-meta span {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.countdown-meta small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.landing-overview-copy {
+  margin: 0 0 15px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.landing-actions [hidden] {
+  display: none !important;
+}
+
+/* Compact Route Arc Card inside Landing Hero */
+.landing-route-card {
+  position: relative;
+  background: var(--glass-sub);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.route-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+}
+
+.route-stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 18px;
+  bottom: -15px;
+  width: 1.5px;
+  background: var(--border-strong);
+}
+
+.route-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--surface-solid);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  position: relative;
+  z-index: 1;
+}
+
+.route-stop div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.route-stop strong {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.route-stop small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.hero-readiness-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.hero-readiness-arrow:hover {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+
+/* 3-Column Bento Portal Row */
+.home-portals-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.portal-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: inherit;
+  min-width: 0;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease;
+}
+
+.portal-card:hover {
+  text-decoration: none;
+  background: var(--glass-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--glass-specular);
+  border-color: var(--border-strong);
+}
+
+.portal-card:hover .card-arrow-btn {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+  transform: translate(1px, -1px);
+}
+
+.portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.portal-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.portal-card p {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  line-height: 1.46;
+  color: var(--text-muted);
+}
+
+.portal-card .badge {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 16px;
+    border-radius: var(--radius-lg);
+  }
+  .home-portals-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #home .hero-budget-card {
+    display: flex;
+  }
+}

@@ -50,7 +50,7 @@
     _migratedNightsBooked: true
   };
 
-  const VALID_PAGES = ["bookings", "map", "itinerary", "budget", "pack"];
+  const VALID_PAGES = ["home", "bookings", "map", "itinerary", "budget", "pack"];
   const LEGACY_HASH_MAP = {
     "map-section": "map",
     days: "itinerary",
@@ -248,6 +248,59 @@
     return (found && found.defaultStatus) || "Not Started";
   }
 
+  function renderCountdown() {
+    const numEl = document.getElementById("countdown-num");
+    const unitEl = document.getElementById("countdown-unit");
+    const subEl = document.getElementById("countdown-sub");
+    const todayBtn = document.getElementById("home-today-btn");
+    if (!numEl || !unitEl || !subEl) return;
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = new Date(2027, 5, 6); // Sun 6 Jun 2027
+    const end = new Date(2027, 5, 15);  // Tue 15 Jun 2027
+
+    if (today < start) {
+      const days = Math.round((start - today) / 86400000);
+      const weeks = Math.round(days / 7);
+      numEl.textContent = String(days);
+      unitEl.textContent = days === 1 ? "day to takeoff" : "days to takeoff";
+      subEl.textContent = `~${weeks} weeks · Sun 6 Jun · LY347 07:50 TLV → ZRH`;
+      if (todayBtn) todayBtn.hidden = true;
+    } else if (today <= end) {
+      const dayNum = Math.round((today - start) / 86400000) + 1;
+      const day = DATA.itinerary.find((d) => d.dayNum === dayNum);
+      numEl.textContent = `Day ${dayNum}`;
+      unitEl.textContent = "of 10 · Live in Switzerland";
+      subEl.textContent = day ? day.title : "6–15 June 2027";
+      if (todayBtn) {
+        todayBtn.hidden = false;
+        todayBtn.dataset.todayDay = String(dayNum);
+      }
+    } else {
+      numEl.textContent = "Done";
+      unitEl.textContent = "6–15 June 2027";
+      subEl.textContent = "10 days · 9 nights across Interlaken & Lucerne";
+      if (todayBtn) todayBtn.hidden = true;
+    }
+  }
+
+  function updateHomePackSummary() {
+    const el = document.getElementById("home-pack-summary");
+    if (!el || !DATA.packingGroups || !DATA.checklists) return;
+    let packTotal = 0;
+    let packDone = 0;
+    DATA.packingGroups.forEach((g) => {
+      g.items.forEach((i) => {
+        packTotal++;
+        if (state.checks[i.id]) packDone++;
+      });
+    });
+    const shabbatItems = DATA.checklists.shabbat || [];
+    const shabbatDone = shabbatItems.filter((i) => !!state.checks[i.id]).length;
+    el.textContent = `${packDone}/${packTotal} packed · ${shabbatDone}/${shabbatItems.length} Shabbat`;
+  }
+
   function renderHeaderAndHero() {
     const calc = calculateBudget();
     document.getElementById("header-total-usd").textContent = fmtUsd(calc.total);
@@ -269,6 +322,8 @@
 
     const progEl = document.getElementById("hero-progress");
     if (progEl) progEl.textContent = `${readyCount}/${totalCount}`;
+    const bookingsBadge = document.getElementById("bookings-progress-badge");
+    if (bookingsBadge) bookingsBadge.textContent = `${readyCount}/${totalCount} Booked`;
     const ringEl = document.getElementById("hero-ring-fill");
     if (ringEl) {
       const circ = 2 * Math.PI * 26; // 163.36
@@ -1251,6 +1306,7 @@
         state.checks[cb.dataset.checkId] = cb.checked;
         saveState();
         renderChecklist(key, containerId, countId);
+        updateHomePackSummary();
       });
     });
   }
@@ -1377,6 +1433,7 @@
         state.checks[cb.dataset.packingCheckId] = cb.checked;
         saveState();
         renderPackingList();
+        updateHomePackSummary();
       });
     });
   }
@@ -1438,6 +1495,7 @@
   }
 
   function refreshAll() {
+    renderCountdown();
     renderHeaderAndHero();
     renderBookings();
     renderQuickSelectors();
@@ -1446,6 +1504,7 @@
     renderChecklist("timeline", "checklist-timeline", "timeline-count");
     renderKosherLinks();
     renderPackingList();
+    updateHomePackSummary();
     renderWebcams();
   }
 
@@ -1624,6 +1683,30 @@
       btn.addEventListener("click", () => setItineraryView(btn.dataset.itinView));
     });
 
+    const homeCalBtn = document.getElementById("home-open-calendar");
+    if (homeCalBtn) {
+      homeCalBtn.addEventListener("click", () => {
+        navigateToPage("itinerary");
+        setItineraryView("calendar");
+      });
+    }
+
+    const homeTodayBtn = document.getElementById("home-today-btn");
+    if (homeTodayBtn) {
+      homeTodayBtn.addEventListener("click", () => {
+        const dn = Number(homeTodayBtn.dataset.todayDay || 1);
+        state.expandedDays[dn] = true;
+        saveState();
+        renderItinerary();
+        navigateToPage("itinerary");
+        setItineraryView("list");
+        setTimeout(() => {
+          const card = document.querySelector(`.day-card[data-day="${dn}"]`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      });
+    }
+
     const openCalBtn = document.getElementById("open-calendar-from-bookings");
     if (openCalBtn) {
       openCalBtn.addEventListener("click", () => {
@@ -1677,11 +1760,11 @@
   function getPageFromHash() {
     const raw = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
     const mapped = LEGACY_HASH_MAP[raw] || raw;
-    return VALID_PAGES.includes(mapped) ? mapped : "bookings";
+    return VALID_PAGES.includes(mapped) ? mapped : "home";
   }
 
   function navigateToPage(pageId, { updateHash = true } = {}) {
-    const target = VALID_PAGES.includes(pageId) ? pageId : "bookings";
+    const target = VALID_PAGES.includes(pageId) ? pageId : "home";
     document.querySelectorAll(".page-view[data-page]").forEach((section) => {
       section.classList.toggle("active", section.dataset.page === target);
     });
