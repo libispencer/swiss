@@ -45,7 +45,7 @@
       spring_checks: { status: "Not Started", confirmation: "", notes: "" }
     },
     checks: { t2: true },
-    expandedDays: { 1: true, 5: true, 9: true },
+    expandedDays: { 1: true },
     expandedPacking: { shabbat_gear: true, pantry_pack: true },
     _migratedNightsBooked: true
   };
@@ -398,8 +398,9 @@
 
         const priceText =
           b.id === "insurance" ? "Est. $150–$250" : b.id === "half_fare" ? "CHF 300 (~$348)" : "Pay on day";
+        const isSpring = b.id === "spring_checks";
         return `
-          <button class="booking-card utility-card" type="button" data-booking-id="${escapeHtml(b.id)}">
+          <button class="booking-card utility-card ${isSpring ? "spring-bar-card" : ""}" type="button" data-booking-id="${escapeHtml(b.id)}">
             <div class="booking-card-top">
               <div class="utility-icon-wrap">
                 <span class="utility-icon" aria-hidden="true">${icons[b.id] || ""}</span>
@@ -1128,7 +1129,8 @@
         .join("");
     }
 
-    document.getElementById("budget-total-cell").textContent = fmtUsd(calc.total);
+    const totalCell = document.getElementById("budget-total-cell");
+    if (totalCell) totalCell.textContent = fmtUsd(calc.total);
     const remCell = document.getElementById("budget-remaining-cell");
     const remPill = document.getElementById("budget-remaining-pill");
     const badge = document.getElementById("budget-status-badge");
@@ -1139,13 +1141,13 @@
     fill.classList.remove("near-cap", "over-cap");
 
     if (calc.remaining >= 0) {
-      remCell.textContent = `+${fmtUsd(calc.remaining)} buffer`;
+      if (remCell) remCell.textContent = `+${fmtUsd(calc.remaining)} buffer`;
       if (remPill) remPill.classList.remove("over");
       badge.textContent = `${fmtUsd(calc.remaining)} under ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = calc.remaining < 180 ? "badge badge-warn" : "badge badge-success";
       if (calc.remaining < 180) fill.classList.add("near-cap");
     } else {
-      remCell.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
+      if (remCell) remCell.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
       if (remPill) remPill.classList.add("over");
       badge.textContent = `${fmtUsd(Math.abs(calc.remaining))} over ${fmtUsd(DATA.meta.budgetCap)} cap`;
       badge.className = "badge badge-danger";
@@ -1371,10 +1373,13 @@
     });
 
     if (!webcamLoaded) {
+      stageEl.classList.add("is-idle");
       stageEl.innerHTML = `
         <div class="webcam-placeholder">
-          <strong>${escapeHtml(cam.label)}</strong>
-          <span>${escapeHtml(cam.elevation)} · Lazy-loaded to keep mobile fast.</span>
+          <div class="webcam-placeholder-copy">
+            <strong>${escapeHtml(cam.label)}</strong>
+            <span>${escapeHtml(cam.elevation)} · Tap to load live feed.</span>
+          </div>
           <button type="button" class="btn btn-sm btn-primary" id="load-webcam-btn">Load Live Cam</button>
         </div>
       `;
@@ -1388,6 +1393,7 @@
       return;
     }
 
+    stageEl.classList.remove("is-idle");
     stageEl.innerHTML = `<iframe
       src="${escapeHtml(cam.embedUrl)}"
       title="${escapeHtml(cam.label)} live webcam"

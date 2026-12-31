@@ -3695,3 +3695,169 @@ body::before {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   UX Polish Pass (Balanced Grids, Compact Idle Webcam, Clean Mobile Wrapping,
+   Zero Footer Overlap, Balanced Budget Columns)
+   ========================================================================== */
+
+/* Full-width sleek horizontal bar for Spring Pre-Checks (removes orphan Row 3 gap) */
+.spring-bar-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "top top foot"
+    "title meta foot";
+  align-items: center;
+  gap: 6px 20px;
+  padding: 16px 20px;
+}
+
+.spring-bar-card .booking-card-top {
+  grid-area: top;
+}
+
+.spring-bar-card h3 {
+  grid-area: title;
+  white-space: nowrap;
+}
+
+.spring-bar-card .booking-subtitle {
+  display: none;
+}
+
+.spring-bar-card .booking-meta {
+  grid-area: meta;
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.spring-bar-card .booking-card-foot {
+  grid-area: foot;
+  margin-top: 0;
+  padding-top: 0;
+  gap: 12px;
+  width: auto;
+}
+
+/* Compact idle webcam placeholder (avoids 550px empty white block before tap) */
+.webcam-stage.is-idle {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.webcam-stage.is-idle .webcam-placeholder {
+  min-height: 0;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: left;
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+.webcam-placeholder-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.webcam-placeholder-copy span {
+  margin-bottom: 0;
+}
+
+/* Fix Packing Hero bold-wrapping bug & balance layout */
+.packing-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.packing-hero-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.packing-hero-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Subtle horizontal scroll fade hint on Map pin-jump strip */
+.map-pin-chips {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  padding-right: 28px;
+}
+
+/* Tighter Budget ledger spacing to balance left & right desktop columns */
+#budget .ledger-row {
+  padding: 8px 2px;
+}
+
+#budget .budget-ledger {
+  margin-bottom: 0;
+}
+
+/* Responsive UX polish */
+@media (max-width: 1024px) {
+  .spring-bar-card {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "title"
+      "meta"
+      "foot";
+  }
+  .spring-bar-card h3 {
+    white-space: normal;
+  }
+  .spring-bar-card .booking-card-foot {
+    width: 100%;
+    padding-top: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent floating bottom dock from covering footer links */
+  body {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  }
+
+  /* Avoid repeating budget summary on mobile (already in sticky top-right pill) */
+  .hero-budget-card {
+    display: none;
+  }
+
+  /* Keep all Map filter pills & Pack category pills visible without right-edge clipping */
+  .map-toolbar,
+  #packing-filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .map-toolbar .filter-btn {
+    padding: 6px 11px;
+    font-size: 0.77rem;
+    min-height: 34px;
+  }
+
+  /* Stack idle webcam strip neatly on phones */
+  .webcam-stage.is-idle .webcam-placeholder {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  /* Tidy Packing hero layout on phones */
+  .packing-hero {
+    align-items: flex-start;
+  }
+}
