@@ -6,42 +6,21 @@ window.TRIP_DATA = {
     days: 10,
     travelers: "2 adults",
     returnDeadline: "Return 15 June 2027",
-    fxRate: 1.16, // 1 CHF = $1.16 USD
+    fxRate: 1.15, // 1 CHF = $1.15 USD (mid-market Dec 2026)
     budgetCap: 5800
   },
 
   flightTiers: [
-    {
-      id: "lite",
-      label: "Economy Lite — $900 (2 adults)",
-      name: "Economy Lite",
-      priceUsd: 900,
-      protectEstUsd: 0,
-      summary: "Personal bag + 1 cabin bag. No checked suitcase included, non-refundable.",
-      pros: ["Lowest upfront fare ($450/person)", "Same exact LY347/LY348 flight times"],
-      cons: ["No big checked bag (needed for kosher pantry/pots)", "No free changes or refund"],
-      url: "https://www.elal.com"
-    },
     {
       id: "classic",
       label: "Economy Classic + Protect — $1,160 + ~$200 Protect",
       name: "Economy Classic + Protect",
       priceUsd: 1160,
       protectEstUsd: 200,
-      summary: "1× 23 kg checked bag per person + cabin & personal bag. Recommended with EL AL Protect (~$160–$240 for two).",
-      pros: ["Saves $216 vs original May 30–Jun 8 dates", "More checked baggage than needed (only 1 big bag total)", "EL AL Protect covers cancel-for-any-reason voucher up to 48 hrs pre-departure"],
-      cons: ["Check Protect price at checkout — if > $150/person, Flex is better", "Verify exact voucher rules before buying"],
-      url: "https://www.elal.com"
-    },
-    {
-      id: "flex",
-      label: "Economy Flex (Protect incl.) — $1,460 (2 adults)",
-      name: "Economy Flex",
-      priceUsd: 1460,
-      protectEstUsd: 0,
-      summary: "Includes EL AL Protect, 2× cabin bags + 1× 23 kg checked bag per person, seat selection, and free rebooking.",
-      pros: ["Better value than Classic + Protect if Protect exceeds $150/person", "Seat selection and easier rebooking included"],
-      cons: ["+$300 more upfront than Classic base fare"],
+      summary: "Live EL AL fare verified Dec 2026 ($1,160 for 2 adults; 1× 23 kg checked bag + carry-on + seat selection each) + ~$200 est. EL AL Protect at checkout.",
+      referenceNote: "Reference (non-selectable): Economy Flex w/ Protect included is $1,460 (pick Flex if Protect exceeds $150/p at checkout); Economy Lite (no checked bag) is $900; SWISS nonstop Comfort Plus is $1,218.",
+      pros: ["Live bookable LY347 (07:50→11:15) / LY348 (12:30→17:25)", "Cheaper & better daytime hours than SWISS nonstop", "1× 23 kg checked bag + seat selection included each"],
+      cons: ["Check exact EL AL Protect price at checkout (if > $150/p, Flex is better)", "48-hr price lock is $20/p if needed"],
       url: "https://www.elal.com"
     }
   ],
@@ -98,8 +77,8 @@ window.TRIP_DATA = {
       category: "Flights",
       title: "EL AL Nonstop TLV ↔ ZRH",
       subtitle: "LY347 (07:50→11:15) · LY348 (12:30→17:25)",
-      deadline: "Target: Book Jan 2027 while fare holds",
-      summaryMeta: "2 adults · Sun 6 Jun → Tue 15 Jun",
+      deadline: "Live now — target booking Jan 2027",
+      summaryMeta: "2 adults · Classic $1,160 (+ ~$200 Protect) · Flex $1,460",
       defaultStatus: "Not Started",
       links: [
         { label: "Book on EL AL", url: "https://www.elal.com" },
@@ -146,7 +125,7 @@ window.TRIP_DATA = {
       title: "Swiss Half Fare Cards (×2)",
       subtitle: "CHF 150/person · Valid 1 month (50% off trains/lifts)",
       deadline: "Buy a few days before departure (early June 2027)",
-      summaryMeta: "CHF 300 (~$348) · Set up SBB Mobile co-passenger",
+      summaryMeta: "CHF 300 (~$345) · Set up SBB Mobile co-passenger",
       defaultStatus: "Not Started",
       links: [
         { label: "Buy Swiss Half Fare Card", url: "https://www.sbb.ch/en/tickets-offers/tickets/guests-abroad/swiss-half-fare-card.html" },
@@ -339,7 +318,7 @@ window.TRIP_DATA = {
       summary: "Gentler Day 2 warm-up with dramatic water gorges & Grosse Scheidegg PostBus.",
       badges: ["Weather-Flex (Mon–Wed)", "Rain-Friendly"],
       transit: "Interlaken Ost → Meiringen (31 min) · PostBus · Lauterbrunnen → Interlaken Ost (22 min)",
-      costEst: "Aare ~CHF 12 · Rosenlaui ~CHF 10 · Trümmelbach ~CHF 15 (+ Half Fare bus/trains)",
+      costEst: "Aare CHF 13 · Rosenlaui CHF 12 · Trümmelbach CHF 18 (+ Half Fare bus/trains)",
       weatherNote: "Save clear blue skies for First & Oeschinensee; move Gorges to whichever day is cloudier.",
       mapPinId: "aare",
       highlights: [
@@ -363,7 +342,7 @@ window.TRIP_DATA = {
       summary: "Gondola up (08:30–18:00), emerald lake walk & optional hand-braked mountain coaster.",
       badges: ["Weather-Flex (Mon–Wed)", "Check 2027 Slot Rules"],
       transit: "Interlaken Ost → Spiez → Kandersteg: ~55–70 min (1 transfer)",
-      costEst: "Gondola ~CHF 17–20/p round trip (Half Fare) · Optional coaster extra",
+      costEst: "Gondola CHF 16.50/p round trip (Half Fare; verify Q1 '27 summer rates) · Optional coaster extra",
       weatherNote: "Coaster closes when wet. Check upper loop snow conditions early June.",
       mapPinId: "oeschinensee",
       highlights: [
@@ -386,7 +365,7 @@ window.TRIP_DATA = {
       summary: "Early gondola (08:00–18:00), panoramic Bachalpsee alpine lake hike & optional First Flyer.",
       badges: ["Weather-Flex (Mon–Wed)", "Alpine Highlight"],
       transit: "Interlaken Ost → Grindelwald (33–35 min direct BOB train) + gondola",
-      costEst: "First gondola ~CHF 34–38/p (Half Fare) · First Flyer optional extra",
+      costEst: "First gondola CHF 38–40/p (Half Fare) · First Flyer optional extra",
       weatherNote: "Check morning webcams for Eiger/Schreckhorn visibility; Bachalpsee may still have small snow patches.",
       mapPinId: "first",
       highlights: [
@@ -510,7 +489,7 @@ window.TRIP_DATA = {
       summary: "Iconic panoramic ridge hike (Klingenstock opens Sat 12 Jun) — swap with Mon if weather looks clearer!",
       badges: ["Weather-Flex (Sun–Mon)", "Opens Sat 12 Jun"],
       transit: "Luzern Bhf → Schwyz → Bus 501 → Stoosbahn (~1h15–1h25)",
-      costEst: "Stoos Peak Experience ~CHF 30–35/p (Half Fare)",
+      costEst: "Stoos Peak Experience CHF 46/p online / CHF 48 desk (Half Fare)",
       weatherNote: "Check live Stoos webcam & trail status Saturday night after Havdalah (~22:15) — ridge trails need dry, clear conditions; swap Sun/Mon freely if Monday looks better.",
       mapPinId: "stoos",
       highlights: [
@@ -533,7 +512,7 @@ window.TRIP_DATA = {
       summary: "Early Titlis cable car (08:30), then hop off the return train right at Hergiswil (~14:30–16:30) for live glassblowing!",
       badges: ["Weather-Flex (Sun–Mon)", "Direct Train", "Glasi Open Mon"],
       transit: "Luzern Bhf → Engelberg (~45 min direct IR42) → hop off at Hergiswil (~34 min) → 10 min to Luzern",
-      costEst: "Titlis ~CHF 51–55/p (Half Fare) · Glasi CHF 7 museum / CHF 5 labyrinth / CHF 20 ball",
+      costEst: "Titlis CHF 51/p online (Half Fare; +CHF 12 Ice Flyer) · Glasi CHF 7 museum / CHF 5 labyrinth / CHF 20 ball",
       weatherNote: "Check Titlis webcams early for clear glacier views before clouds build. Note: Glasi is closed Sundays (Mon–Fri 09:00–17:00, glassblower lunch break 13:00–13:30) — if you swap Titlis to Sunday for weather, Glasi can still fit Monday afternoon after an early Stoos start.",
       mapPinId: "titlis",
       highlights: [
@@ -651,9 +630,9 @@ window.TRIP_DATA = {
   ],
 
   budgetBase: [
-    { id: "half_fare", label: "Swiss Half Fare Cards (×2)", note: "CHF 300 total (CHF 150/person, 1 month)", usd: 348 },
+    { id: "half_fare", label: "Swiss Half Fare Cards (×2)", note: "CHF 300 total (CHF 150/person, 1 month · SBB official)", usd: 345 },
     { id: "transit", label: "Trains & Buses (Half Fare)", note: "Est. $380–$480 (midpoint)", usd: 430 },
-    { id: "lifts", label: "Lifts & Attractions", note: "Ballenberg, Titlis, Stoos, First, Oeschinensee, Gorges ($450–$540)", usd: 495 },
+    { id: "lifts", label: "Lifts & Attractions", note: "Ballenberg, Titlis (CHF 51), Stoos (CHF 46), First (CHF 39), Oeschinensee, Gorges, Glasi (~$545–$595)", usd: 565 },
     { id: "food", label: "Food (Kosher Pantry + Fresh)", note: "Fish-free dry pantry + local eggs/produce ($400–$550)", usd: 475 },
     { id: "insurance", label: "Travel / Cancellation Insurance", note: "Israeli policy w/ Tzav 8/9 & Trip Guaranty ($150–$250)", usd: 200 },
     { id: "misc", label: "Lockers / Misc", note: "Backup lockers & small items ($30–$60)", usd: 45 }

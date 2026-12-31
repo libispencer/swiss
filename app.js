@@ -3,32 +3,8 @@
 
   const DATA = window.TRIP_DATA;
   const STORAGE_KEY = "switzerland_trip_2027_state_v1";
-  const THEME_KEY = "switzerland_trip_2027_theme_v1";
-
-  function applyTheme(theme) {
-    const t = theme === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = t;
-    const btn = document.getElementById("theme-toggle-btn");
-    if (btn) {
-      btn.textContent = t === "dark" ? "☀" : "☾";
-      btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    }
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#070a0d" : "#f2f6f7");
-  }
-
-  function loadInitialTheme() {
-    try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "dark" || saved === "light") return saved;
-    } catch {
-      // Ignore storage errors
-    }
-    return "light";
-  }
 
   const DEFAULT_STATE = {
-    selectedFlightId: "classic",
     selectedBase1Id: "studio_regina",
     selectedBase2Id: "hofquartier",
     selectedThuPlan: "plan_a",
@@ -136,7 +112,7 @@
   }
 
   function getSelectedFlight() {
-    return DATA.flightTiers.find((f) => f.id === state.selectedFlightId) || DATA.flightTiers[1];
+    return DATA.flightTiers[0];
   }
 
   function getSelectedBase1() {
@@ -472,7 +448,7 @@
         }
 
         const priceText =
-          b.id === "insurance" ? "Est. $150–$250" : b.id === "half_fare" ? "CHF 300 (~$348)" : "Pay on day";
+          b.id === "insurance" ? "Est. $150–$250" : b.id === "half_fare" ? "CHF 300 (~$345)" : "Pay on day";
         const isSpring = b.id === "spring_checks";
         return `
           <button class="booking-card utility-card ${isSpring ? "spring-bar-card" : ""}" type="button" data-booking-id="${escapeHtml(b.id)}">
@@ -515,34 +491,26 @@
     let optionsHtml = "";
 
     if (bookingId === "flights") {
+      const tier = getSelectedFlight();
       optionsHtml = `
         <div class="modal-section">
-          <h4>Compare EL AL Fare Tiers (2 Adults, LY347 / LY348)</h4>
+          <h4>Selected Flight Plan (2 Adults, LY347 / LY348)</h4>
           <div class="option-list">
-            ${DATA.flightTiers
-              .map((tier) => {
-                const isActive = state.selectedFlightId === tier.id;
-                return `
-                  <div class="option-item ${isActive ? "active-option" : ""}">
-                    <div class="option-head">
-                      <h5 class="option-title">${escapeHtml(tier.name)} ${isActive ? '<span class="badge badge-success">Active</span>' : ""}</h5>
-                      <span class="option-price">${fmtUsd(tier.priceUsd)}${tier.protectEstUsd ? ` + ~${fmtUsd(tier.protectEstUsd)} Protect` : ""}</span>
-                    </div>
-                    <p class="option-specs">${escapeHtml(tier.summary)}</p>
-                    <div class="pros-cons">
-                      <div class="pros-box"><strong>Pros:</strong> ${tier.pros.map(escapeHtml).join(" · ")}</div>
-                      <div class="cons-box"><strong>Watch:</strong> ${tier.cons.map(escapeHtml).join(" · ")}</div>
-                    </div>
-                    <div class="option-actions">
-                      <button class="btn btn-sm ${isActive ? "btn-secondary" : "btn-primary"}" data-select-flight="${escapeHtml(tier.id)}" type="button">
-                        ${isActive ? "Selected" : "Set as Active Option"}
-                      </button>
-                      <a class="btn btn-sm btn-glacier" href="${escapeHtml(tier.url)}" target="_blank" rel="noopener noreferrer">Open EL AL ↗</a>
-                    </div>
-                  </div>
-                `;
-              })
-              .join("")}
+            <div class="option-item active-option">
+              <div class="option-head">
+                <h5 class="option-title">${escapeHtml(tier.name)} <span class="badge badge-success">Locked</span></h5>
+                <span class="option-price">${fmtUsd(tier.priceUsd)}${tier.protectEstUsd ? ` + ~${fmtUsd(tier.protectEstUsd)} Protect` : ""}</span>
+              </div>
+              <p class="option-specs">${escapeHtml(tier.summary)}</p>
+              ${tier.referenceNote ? `<p class="option-specs" style="margin-top:6px;color:var(--text-muted);font-size:0.8rem;">${escapeHtml(tier.referenceNote)}</p>` : ""}
+              <div class="pros-cons">
+                <div class="pros-box"><strong>Pros:</strong> ${tier.pros.map(escapeHtml).join(" · ")}</div>
+                <div class="cons-box"><strong>Watch:</strong> ${tier.cons.map(escapeHtml).join(" · ")}</div>
+              </div>
+              <div class="option-actions">
+                <a class="btn btn-sm btn-glacier" href="${escapeHtml(tier.url)}" target="_blank" rel="noopener noreferrer">Open EL AL ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -624,16 +592,6 @@
     }
 
     // Wire option selectors
-    body.querySelectorAll("[data-select-flight]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedFlightId = btn.dataset.selectFlight;
-        saveState();
-        refreshAll();
-        openBookingModal("flights");
-        showToast("Updated active flight tier & budget.");
-      });
-    });
-
     body.querySelectorAll("[data-select-base1]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.selectedBase1Id = btn.dataset.selectBase1;
@@ -1187,32 +1145,6 @@
     }
   }
 
-  // Budget & Fare Cards
-  function renderQuickSelectors() {
-    const wrap = document.getElementById("fare-card-selector");
-    if (!wrap) return;
-    wrap.innerHTML = DATA.flightTiers
-      .map((f) => {
-        const active = state.selectedFlightId === f.id;
-        const tot = f.priceUsd + f.protectEstUsd;
-        const shortName = f.name.replace("Economy ", "");
-        const tag = f.id === "classic" ? "Best value" : f.id === "flex" ? "Most flex" : "No bag";
-        return `<button type="button" class="fare-card ${active ? "active" : ""}" data-pick-fare="${escapeHtml(f.id)}">
-          <span class="fare-card-name">${escapeHtml(shortName)}</span>
-          <strong class="fare-card-price">${f.protectEstUsd ? "~" : ""}${fmtUsd(tot)}</strong>
-          <small>${tag}</small>
-        </button>`;
-      })
-      .join("");
-    wrap.querySelectorAll("[data-pick-fare]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.selectedFlightId = btn.dataset.pickFare;
-        saveState();
-        refreshAll();
-      });
-    });
-  }
-
   function renderBudget() {
     const calc = calculateBudget();
     const ledger = document.getElementById("budget-ledger");
@@ -1516,7 +1448,6 @@
     renderCountdown();
     renderHeaderAndHero();
     renderBookings();
-    renderQuickSelectors();
     renderBudget();
     renderChecklist("shabbat", "checklist-shabbat", "shabbat-count");
     renderChecklist("timeline", "checklist-timeline", "timeline-count");
@@ -1676,19 +1607,6 @@
   }
 
   function wireGlobalEvents() {
-    const themeBtn = document.getElementById("theme-toggle-btn");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        applyTheme(next);
-        try {
-          localStorage.setItem(THEME_KEY, next);
-        } catch {
-          // Ignore storage errors
-        }
-      });
-    }
-
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
     document.getElementById("detail-modal-backdrop").addEventListener("click", (e) => {
       if (e.target.id === "detail-modal-backdrop") closeModal();
@@ -1822,7 +1740,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    applyTheme(loadInitialTheme());
+    delete document.documentElement.dataset.theme;
+    try {
+      localStorage.removeItem("switzerland_trip_2027_theme_v1");
+    } catch {
+      // Ignore storage errors
+    }
     refreshAll();
     renderItinerary();
     renderSwapsTab();

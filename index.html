@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229r" />
+  <link rel="stylesheet" href="styles.css?v=20261229s" />
 </head>
 <body>
   <header class="site-header">
@@ -40,10 +40,9 @@
       </nav>
 
       <div class="header-right">
-        <button class="theme-toggle-btn" id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Switch light/dark theme">☾</button>
         <a class="header-kpi" href="#budget" data-page-link="budget" id="header-budget-kpi">
-          <strong class="kpi-value" id="header-total-usd">$5,572</strong>
-          <span class="kpi-sub" id="header-budget-pill">$228 left</span>
+          <strong class="kpi-value" id="header-total-usd">$5,620</strong>
+          <span class="kpi-sub" id="header-budget-pill">$180 left</span>
         </a>
       </div>
     </div>
@@ -102,8 +101,8 @@
           <span class="lerno-kpi-label">Trip budget ($5,800 cap)</span>
           <div class="lerno-kpi-main">
             <span class="lerno-kpi-icon is-ok" id="home-budget-icon" aria-hidden="true">$</span>
-            <strong class="lerno-kpi-val" id="hero-budget-total">$5,572</strong>
-            <span class="lerno-kpi-delta is-ok" id="hero-budget-left">+$228 buffer</span>
+            <strong class="lerno-kpi-val" id="hero-budget-total">$5,620</strong>
+            <span class="lerno-kpi-delta is-ok" id="hero-budget-left">+$180 buffer</span>
           </div>
         </a>
 
@@ -140,7 +139,7 @@
                   <small>EL AL LY347 · 07:50 → 11:15</small>
                 </div>
               </div>
-              <span class="badge badge-neutral">Opens Aug '26</span>
+              <span class="badge badge-neutral">Live · Book Now</span>
               <span class="lerno-row-date">Jun 6</span>
               <span class="lerno-row-arrow" aria-hidden="true">↗</span>
             </button>
@@ -327,7 +326,7 @@
       <div class="section-head">
         <div>
           <h2>Budget</h2>
-          <p class="section-desc">Live estimate vs. $5,800 cap (1 CHF ≈ $1.16).</p>
+          <p class="section-desc">Live estimate vs. $5,800 cap (1 CHF ≈ $1.15).</p>
         </div>
         <div class="section-actions">
           <button class="btn btn-ghost-danger btn-sm" id="reset-state-btn" type="button">Reset Checks</button>
@@ -338,27 +337,22 @@
         <div class="card budget-card">
           <div class="card-header-row">
             <h3>Spending Overview</h3>
-            <span class="badge badge-success" id="budget-status-badge">$228 under $5,800</span>
+            <span class="badge badge-success" id="budget-status-badge">$180 under $5,800</span>
           </div>
 
           <div class="budget-analytics-top">
             <div class="donut-wrap" aria-label="Budget donut chart">
               <svg viewBox="0 0 120 120" class="donut-svg" id="budget-donut-svg"></svg>
               <div class="donut-center">
-                <strong id="budget-donut-pct">96%</strong>
+                <strong id="budget-donut-pct">97%</strong>
                 <small>of $5.8k</small>
               </div>
             </div>
             <div class="budget-analytics-meta">
-              <div class="budget-big-num" id="budget-big-total">$5,572</div>
+              <div class="budget-big-num" id="budget-big-total">$5,620</div>
               <span class="budget-big-sub">Estimated total for 2 adults</span>
               <div class="breakdown-legend" id="budget-breakdown-legend"></div>
             </div>
-          </div>
-
-          <div class="fare-selector-wrap">
-            <span class="stat-label" style="display:block;margin-bottom:6px;">EL AL Fare Tier (2 Adults)</span>
-            <div class="fare-cards" id="fare-card-selector"></div>
           </div>
 
           <div class="budget-bar-wrap" aria-label="Budget progress bar">
@@ -366,7 +360,7 @@
               <div class="budget-bar-fill" id="budget-bar-fill"></div>
             </div>
             <div class="budget-bar-labels">
-              <span id="budget-bar-spent">$5,572 estimated</span>
+              <span id="budget-bar-spent">$5,620 estimated</span>
               <span>$5,800 cap</span>
             </div>
           </div>
@@ -439,7 +433,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Swiss 2027 · 1 CHF ≈ $1.16 · Saved privately on this device.</p>
+      <p>Swiss 2027 · 1 CHF ≈ $1.15 · Saved privately on this device.</p>
       <p class="footer-links">
         <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer">SBB</a> ·
         <a href="https://www.elal.com" target="_blank" rel="noopener noreferrer">EL AL</a> ·
@@ -496,7 +490,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229r"></script>
-  <script src="app.js?v=20261229r"></script>
+  <script src="data.js?v=20261229s"></script>
+  <script src="app.js?v=20261229s"></script>
 </body>
 </html>
