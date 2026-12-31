@@ -5817,24 +5817,27 @@ body {
 }
 
 .lerno-goal-pct {
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 600;
   color: var(--emerald);
   line-height: 1;
 }
 
 .lerno-spectrum-track {
-  height: 36px;
-  border-radius: 8px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 9px;
   background: var(--surface-alt);
   border: 1px solid var(--border);
+  overflow: hidden;
 }
 
 .lerno-spectrum-fill {
+  height: 100%;
   background: linear-gradient(90deg, #e5c69b 0%, #98bca6 58%, #3c6e5c 100%);
   box-shadow: none;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 
 .lerno-spectrum-label {
@@ -5845,9 +5848,7 @@ body {
 }
 
 .lerno-spectrum-tick {
-  width: 2px;
-  height: 42px;
-  background: var(--text);
+  display: none;
 }
 
 .lerno-kpi-label {
