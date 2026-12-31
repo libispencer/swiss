@@ -8,8 +8,8 @@ window.TRIP_DATA = {
     returnDeadline: "Return 15 June 2027",
     fxRate: 1.15, // 1 CHF = $1.15 USD (mid-market Dec 2026)
     ilsRate: 3.865, // 1 CHF = 3.865 ILS (mid-market Dec 2026)
-    heroPhoto: "https://commons.wikimedia.org/wiki/Special:FilePath/Lauterbrunnen-valley.jpg?width=1600",
-    budgetCap: 5800
+    heroPhoto: "https://commons.wikimedia.org/wiki/Special:FilePath/Lauterbrunnen_valley_in_summer.jpg?width=1600",
+    budgetCap: 6000
   },
 
   flightTiers: [
@@ -45,7 +45,7 @@ window.TRIP_DATA = {
       cons: ["Compact 20 m² & small bath", "No post-checkout luggage storage (take bags to Brienz!)"],
       url: "https://www.airbnb.com/rooms/29800993?adults=2&check_in=2027-06-06&check_out=2027-06-10&currency=CHF",
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Matten+bei+Interlaken+Switzerland",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Brienzersee_Sonne_Berge_Berneroberland-Interlaken.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Brienz_and_Brienzersee_from_Brienzergrat_Trail.jpg?width=960",
       statusTag: "Booked Base 1",
       declined: false
     }
@@ -296,7 +296,7 @@ window.TRIP_DATA = {
       base: "Base 1 · Interlaken",
       cardType: "travel",
       title: "Arrival in Zurich → Train Straight to Interlaken",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Brienzersee_Sonne_Berge_Berneroberland-Interlaken.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Brienz_and_Brienzersee_from_Brienzergrat_Trail.jpg?width=960",
       pace: "Travel · Easy",
       transitShort: "2h15 rail",
       elevation: "568m",
@@ -353,7 +353,7 @@ window.TRIP_DATA = {
       base: "Base 1 · Interlaken",
       cardType: "normal",
       title: "Oeschinensee Alpine Lake (Kandersteg)",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Oeschinensee,_Switzerland.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/20190725_Oeschinensee-Panorama,_Kandersteg_(06540-42_stitch).jpg?width=960",
       pace: "Moderate · Lake",
       transitShort: "55–70m",
       elevation: "1,578m",
@@ -381,7 +381,7 @@ window.TRIP_DATA = {
       base: "Base 1 · Interlaken",
       cardType: "normal",
       title: "Grindelwald-First & Bachalpsee Hike",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Grindelwald_Bachalpsee.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Bachalpsee_summer.jpg?width=960",
       pace: "Moderate · Hike",
       transitShort: "35m + lift",
       elevation: "2,265m",
@@ -525,7 +525,7 @@ window.TRIP_DATA = {
       base: "Base 2 · Lucerne",
       cardType: "normal",
       title: "Stoos Ridge Hike (Klingenstock → Fronalpstock)",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Stoos_Gratwanderweg.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Fronalpstock_big.jpg?width=960",
       pace: "Moderate · Ridge",
       transitShort: "1h20 + lift",
       elevation: "1,922m",
@@ -553,7 +553,7 @@ window.TRIP_DATA = {
       base: "Base 2 · Lucerne",
       cardType: "normal",
       title: "Mt. Titlis + Glasi Hergiswil (Glassworks)",
-      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Titlis_Cliff_Walk.jpg?width=960",
+      photo: "https://commons.wikimedia.org/wiki/Special:FilePath/TitlisVonSchoneggGesehen.jpg?width=960",
       pace: "Easy · Glacier",
       transitShort: "45m direct",
       elevation: "3,020m",
