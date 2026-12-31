@@ -4783,18 +4783,68 @@ main.container {
   width: 100%;
 }
 
-/* Isolate header & ambient canvas to stop backdrop-filter seam on card hover */
+/* Move ambient mist directly onto body to eliminate backdrop-filter seam on card hover */
 body::before {
-  transform: translateZ(0);
-  will-change: transform;
+  display: none !important;
+  content: none !important;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(58% 48% at 8% 6%, rgba(244, 218, 203, 0.68), transparent 68%),
+    radial-gradient(56% 48% at 90% 8%, rgba(196, 232, 223, 0.72), transparent 68%),
+    radial-gradient(60% 52% at 82% 88%, rgba(214, 205, 240, 0.72), transparent 70%),
+    radial-gradient(54% 48% at 14% 92%, rgba(195, 223, 245, 0.64), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(58% 48% at 10% 8%, rgba(243, 148, 68, 0.16), transparent 68%),
+    radial-gradient(56% 48% at 88% 12%, rgba(32, 92, 126, 0.3), transparent 68%),
+    radial-gradient(60% 52% at 78% 90%, rgba(107, 78, 255, 0.14), transparent 70%),
+    radial-gradient(52% 46% at 16% 88%, rgba(16, 185, 129, 0.11), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media print {
+  body {
+    background-image: none !important;
+  }
 }
 
 .site-header {
-  transform: translateZ(0);
-  isolation: isolate;
+  transform: none;
+  will-change: auto;
+  isolation: auto;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-/* Replace translateY GPU-layer promotion on frosted hover with clean surface elevation */
+[data-theme="dark"] .site-header {
+  background: rgba(12, 16, 22, 0.8);
+}
+
+/* Keep hover changes to crisp border + background updates with no compositor layer shifts */
+.booking-card,
+.portal-card,
+.hero-budget-card,
+.milestone-chip,
+button.cal-cell {
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.card-arrow-btn {
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
 .booking-card:hover,
 .portal-card:hover,
 .hero-budget-card:hover,
@@ -4802,5 +4852,10 @@ body::before {
 button.cal-cell:hover {
   transform: none;
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-md), var(--glass-specular);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+.booking-card:hover .card-arrow-btn,
+.portal-card:hover .card-arrow-btn {
+  transform: none;
 }
