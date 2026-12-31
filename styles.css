@@ -4762,3 +4762,45 @@ button.cal-cell:hover {
     display: flex;
   }
 }
+
+/* ==========================================================================
+   Sticky Bottom Footer & Header Compositor Fix
+   ========================================================================== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main.container {
+  flex: 1 0 auto;
+  width: 100%;
+  padding-bottom: 32px;
+}
+
+.site-footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Isolate header & ambient canvas to stop backdrop-filter seam on card hover */
+body::before {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.site-header {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+/* Replace translateY GPU-layer promotion on frosted hover with clean surface elevation */
+.booking-card:hover,
+.portal-card:hover,
+.hero-budget-card:hover,
+.milestone-chip:hover,
+button.cal-cell:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md), var(--glass-specular);
+}
