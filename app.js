@@ -45,6 +45,11 @@
   let activeWebcamId = "first";
   let webcamLoaded = false;
   let activeItineraryView = "list";
+  let activeItinFilter = "all";
+  let splitMapInstance = null;
+  let splitMarkersById = {};
+  let convTargetCur = "ILS";
+  let convReversed = false;
   let selectedCalDate = 6;
   let activeModalBookingId = null;
 
@@ -372,12 +377,10 @@
     if (heroLeft) {
       if (calc.remaining >= 0) {
         heroLeft.textContent = `+${fmtUsd(calc.remaining)} buffer`;
-        heroLeft.className = calc.remaining < 180 ? "lerno-kpi-delta is-warn" : "lerno-kpi-delta is-ok";
-        if (homeBudgetIcon) homeBudgetIcon.className = calc.remaining < 180 ? "lerno-kpi-icon is-warn" : "lerno-kpi-icon is-ok";
+        heroLeft.className = calc.remaining < 180 ? "at-kpi-meta is-warn" : "at-kpi-meta is-ok";
       } else {
         heroLeft.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
-        heroLeft.className = "lerno-kpi-delta is-over";
-        if (homeBudgetIcon) homeBudgetIcon.className = "lerno-kpi-icon is-over";
+        heroLeft.className = "at-kpi-meta is-over";
       }
     }
     const heroMiniBar = document.getElementById("hero-budget-mini-bar");
@@ -446,17 +449,17 @@
           const dates = b.id === "base1" ? "Sun 6 – Thu 10 Jun" : "Thu 10 – Tue 15 Jun";
           return `
             <button class="booking-card stay-key-card" type="button" data-booking-id="${escapeHtml(b.id)}">
+              <div class="at-photo-frame stay-photo-wrap">
+                ${opt.photo ? `<img src="${escapeHtml(opt.photo)}" alt="${escapeHtml(opt.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />` : ""}
+                <span class="at-photo-badge ${meta.status === "Booked" ? "is-booked" : ""}">${meta.status === "Booked" ? "✓ Booked" : escapeHtml(meta.status)} · ${nights}</span>
+              </div>
               <div class="booking-card-top">
-                <div class="stay-head-badges">
-                  <span class="night-pill">${nights}</span>
-                  <span class="booking-category">${escapeHtml(b.category)}</span>
-                </div>
-                <span class="badge ${statusBadgeClass(meta.status)}">${meta.status === "Booked" ? "✓ " : ""}${escapeHtml(meta.status)}</span>
+                <span class="booking-category">${escapeHtml(b.category)}</span>
+                <span class="price-sub">${escapeHtml(opt.platform)}</span>
               </div>
               <h3>${escapeHtml(opt.name)}</h3>
-              <p class="booking-subtitle">${escapeHtml(opt.area)} · ${escapeHtml(opt.platform)}</p>
+              <p class="booking-subtitle">${escapeHtml(opt.area)} · ${dates}</p>
               <div class="stay-date-strip">
-                <span>${dates}</span>
                 <span class="booking-deadline">${escapeHtml(opt.cancelDeadline)}</span>
               </div>
               <div class="booking-card-foot">
@@ -848,49 +851,56 @@
     miniMapsByDay = {};
 
     const container = document.getElementById("itinerary-list");
+    const filterMatch = (d) => {
+      if (activeItinFilter === "base1") return d.dayNum <= 4;
+      if (activeItinFilter === "base2") return d.dayNum >= 5;
+      if (activeItinFilter === "flex") return [2, 3, 4, 8, 9].includes(d.dayNum);
+      return true;
+    };
+
     const chapters = [
       {
         title: "Interlaken & Bernese Oberland",
         meta: "Sun 6 – Wed 9 June · Studio Regina",
-        days: DATA.itinerary.filter((d) => d.dayNum <= 4)
+        days: DATA.itinerary.filter((d) => d.dayNum <= 4 && filterMatch(d))
       },
       {
         title: "Lucerne & Central Alps",
         meta: "Thu 10 – Tue 15 June · Appartements Hofquartier",
-        days: DATA.itinerary.filter((d) => d.dayNum >= 5)
+        days: DATA.itinerary.filter((d) => d.dayNum >= 5 && filterMatch(d))
       }
-    ];
+    ].filter((ch) => ch.days.length > 0);
 
     const renderDayCard = (day) => {
       const isOpen = !!state.expandedDays[day.dayNum];
-      const cardCls =
-        day.cardType === "holiday"
-          ? "holiday-card"
-          : day.cardType === "travel"
-          ? "travel-card"
-          : "";
-      const parts = String(day.dateLabel || "").split(" ");
-      const wd = parts[0] || "";
-      const dNum = parts[1] ? String(parts[1]).padStart(2, "0") : String(day.dayNum).padStart(2, "0");
-      const mon = parts[2] || "";
       const holidayLabel = day.dayNum === 6 ? "Shavuot" : day.dayNum === 7 ? "Shabbat" : "";
+      const isFlex = [2, 3, 4, 8, 9].includes(day.dayNum);
 
       return `
-        <article class="day-card ${cardCls} ${isOpen ? "open" : ""}" data-day="${day.dayNum}">
-          <button class="day-header" type="button" aria-expanded="${isOpen}">
-            <div class="day-left">
-              <div class="day-cal-block">
-                <span class="day-cal-num">${escapeHtml(dNum)}</span>
-                <span class="day-cal-meta">${escapeHtml(wd)} ${escapeHtml(mon)}</span>
-              </div>
-              <div class="day-title-wrap">
-                <h3>${escapeHtml(day.title)}</h3>
-              </div>
+        <article class="day-card ${isOpen ? "open" : ""}" data-day="${day.dayNum}" data-map-pin="${escapeHtml(day.mapPinId || "")}">
+          <button class="day-card-main day-header" type="button" aria-expanded="${isOpen}">
+            <div class="day-photo-wrap">
+              ${day.photo ? `<img src="${escapeHtml(day.photo)}" alt="${escapeHtml(day.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />` : ""}
+              <span class="day-photo-date">${escapeHtml(day.dateLabel)}</span>
             </div>
-            <div class="day-right">
-              ${day.cardType === "travel" ? '<span class="day-transit-tag">Transit</span>' : ""}
-              ${holidayLabel ? `<span class="day-holiday-tag">${holidayLabel}</span>` : ""}
-              <span class="day-toggle-icon" aria-hidden="true">▾</span>
+            <div class="day-card-info">
+              <div class="day-info-top">
+                <div class="day-tags-row">
+                  <span class="badge badge-neutral">${escapeHtml(day.weekday)}</span>
+                  ${day.cardType === "travel" ? '<span class="badge badge-pine">Transit</span>' : ""}
+                  ${holidayLabel ? `<span class="badge badge-purple">${holidayLabel}</span>` : ""}
+                  ${isFlex ? '<span class="badge badge-info">Weather-Flex</span>' : ""}
+                </div>
+                <span class="day-toggle-pill" aria-hidden="true">▾</span>
+              </div>
+              <h3>${escapeHtml(day.title)}</h3>
+              <p class="day-card-summary">${escapeHtml(day.summary)}</p>
+              <div class="day-stat-strip">
+                <div class="day-stat-item"><span>Pace</span><strong>${escapeHtml(day.pace || "Flexible")}</strong></div>
+                <div class="day-stat-item"><span>Transit</span><strong>${escapeHtml(day.transitShort || "Rail")}</strong></div>
+                <div class="day-stat-item"><span>Cost</span><strong>${escapeHtml(day.costShort || "Varies")}</strong></div>
+                <div class="day-stat-item"><span>Peak</span><strong>${escapeHtml(day.elevation || "—")}</strong></div>
+              </div>
             </div>
           </button>
           <div class="day-body">
@@ -964,7 +974,7 @@
             <h3>${escapeHtml(ch.title)}</h3>
             <span>${escapeHtml(ch.meta)}</span>
           </div>
-          <div class="chapter-card">
+          <div class="chapter-days-stack">
             ${ch.days.map(renderDayCard).join("")}
           </div>
         </section>
@@ -981,6 +991,17 @@
         btn.setAttribute("aria-expanded", String(nowOpen));
         state.expandedDays[dayNum] = nowOpen;
         saveState();
+        if (nowOpen && activeItineraryView === "split" && card.dataset.mapPin) {
+          focusSplitMapPin(card.dataset.mapPin);
+        }
+      });
+    });
+
+    container.querySelectorAll(".day-card").forEach((card) => {
+      card.addEventListener("mouseenter", () => {
+        if (activeItineraryView === "split" && card.dataset.mapPin) {
+          focusSplitMapPin(card.dataset.mapPin);
+        }
       });
     });
 
@@ -1477,20 +1498,246 @@
     renderWebcams();
   }
 
+  function initSplitMap() {
+    if (!window.L) return;
+    const host = document.getElementById("itinerary-split-map");
+    if (!host) return;
+    if (splitMapInstance) {
+      setTimeout(() => splitMapInstance.invalidateSize(), 60);
+      return;
+    }
+
+    splitMapInstance = L.map("itinerary-split-map", { scrollWheelZoom: false }).setView([46.88, 8.2], 9);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 18
+    }).addTo(splitMapInstance);
+
+    L.polyline(DATA.routePolyline, { color: "#1f4430", weight: 4, opacity: 0.85 }).addTo(splitMapInstance);
+    L.polyline(DATA.returnPolyline, { color: "#2b5f7a", weight: 3, opacity: 0.75, dashArray: "7, 7" }).addTo(splitMapInstance);
+
+    const group = L.featureGroup();
+    splitMarkersById = {};
+    DATA.locations.forEach((loc) => {
+      const m = L.marker(loc.coords, { icon: makePinIcon(loc.group, loc.badge) }).bindPopup(`
+        <div>
+          <h4 class="popup-title">${escapeHtml(loc.name)}</h4>
+          <p class="popup-meta">${escapeHtml(loc.day)}</p>
+          <p class="popup-desc" style="margin-bottom:0;">${escapeHtml(loc.desc)}</p>
+        </div>
+      `);
+      m.addTo(group);
+      splitMarkersById[loc.id] = m;
+    });
+    group.addTo(splitMapInstance);
+    setTimeout(() => {
+      splitMapInstance.invalidateSize();
+      splitMapInstance.fitBounds(group.getBounds().pad(0.15));
+    }, 80);
+  }
+
+  function focusSplitMapPin(pinId) {
+    if (!splitMapInstance || !splitMarkersById[pinId]) return;
+    const m = splitMarkersById[pinId];
+    splitMapInstance.setView(m.getLatLng(), 11, { animate: true });
+    m.openPopup();
+  }
+
+  function weatherEmoji(code) {
+    if (code === 0 || code === 1) return "☀";
+    if (code === 2 || code === 3) return "⛅";
+    if (code >= 45 && code <= 48) return "🌫";
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "🌧";
+    if (code >= 71 && code <= 77) return "❄";
+    if (code >= 95) return "⛈";
+    return "⛅";
+  }
+
+  function fetchLiveWeather() {
+    const items = [
+      { id: "weather-interlaken", label: "Interlaken", lat: 46.6863, lon: 7.8632, fallback: "18°" },
+      { id: "weather-lucerne", label: "Lucerne", lat: 47.0502, lon: 8.3093, fallback: "20°" }
+    ];
+    items.forEach((loc) => {
+      const el = document.getElementById(loc.id);
+      if (!el) return;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&timezone=Europe%2FZurich`;
+      fetch(url)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data || !data.current) return;
+          const temp = Math.round(data.current.temperature_2m);
+          const icon = weatherEmoji(data.current.weather_code);
+          el.innerHTML = `<span class="at-w-icon" aria-hidden="true">${icon}</span><span>${loc.label}</span><strong>${temp}°C</strong>`;
+        })
+        .catch(() => {
+          // Leave clean placeholder if offline or blocked
+        });
+    });
+  }
+
+  function initConverter() {
+    const input = document.getElementById("conv-input");
+    const output = document.getElementById("conv-output");
+    const fromLabel = document.getElementById("conv-from-label");
+    const toLabel = document.getElementById("conv-to-label");
+    const note = document.getElementById("conv-rate-note");
+    const swapBtn = document.getElementById("conv-swap-btn");
+    if (!input || !output) return;
+
+    const getRate = () => (convTargetCur === "ILS" ? (DATA.meta.ilsRate || 3.865) : DATA.meta.fxRate);
+    const getSym = (cur) => (cur === "ILS" ? "₪" : cur === "USD" ? "$" : "CHF ");
+
+    const update = () => {
+      const rate = getRate();
+      const amount = parseFloat(input.value) || 0;
+      const from = convReversed ? convTargetCur : "CHF";
+      const to = convReversed ? "CHF" : convTargetCur;
+      const converted = convReversed ? amount / rate : amount * rate;
+
+      if (fromLabel) fromLabel.textContent = from;
+      if (toLabel) toLabel.textContent = to;
+      if (note) {
+        note.textContent = convTargetCur === "ILS"
+          ? `1 CHF ≈ ₪${rate.toFixed(2)} (mid-market ref)`
+          : `1 CHF ≈ $${rate.toFixed(2)} (mid-market ref)`;
+      }
+      output.textContent = `${getSym(to)}${converted.toLocaleString("en-US", {
+        minimumFractionDigits: converted < 1000 ? 2 : 0,
+        maximumFractionDigits: converted < 1000 ? 2 : 0
+      })}`;
+      document.querySelectorAll("[data-conv-cur]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.convCur === convTargetCur);
+      });
+    };
+
+    input.addEventListener("input", update);
+    document.querySelectorAll("[data-conv-cur]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        convTargetCur = btn.dataset.convCur;
+        update();
+      });
+    });
+    if (swapBtn) {
+      swapBtn.addEventListener("click", () => {
+        convReversed = !convReversed;
+        update();
+      });
+    }
+    document.querySelectorAll("[data-conv-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        convReversed = false;
+        input.value = btn.dataset.convPreset;
+        update();
+      });
+    });
+
+    update();
+  }
+
+  function renderHomeHighlights() {
+    const grid = document.getElementById("home-highlights-grid");
+    if (!grid) return;
+
+    const b1 = getSelectedBase1();
+    const b2 = getSelectedBase2();
+    const dayIds = [3, 4, 8, 9];
+    const dayCards = dayIds
+      .map((n) => DATA.itinerary.find((d) => d.dayNum === n))
+      .filter(Boolean);
+
+    const stayHtml = [
+      { id: "base1", opt: b1, badge: "✓ Booked · 4N", dates: "Sun 6 – Thu 10 Jun", chf: b1.priceChf },
+      { id: "base2", opt: b2, badge: "✓ Booked · 5N", dates: "Thu 10 – Tue 15 Jun", chf: b2.priceChf }
+    ]
+      .map(
+        (s) => `
+        <button type="button" class="at-photo-card" data-open-booking="${s.id}">
+          <div class="at-photo-frame">
+            <img src="${escapeHtml(s.opt.photo || "")}" alt="${escapeHtml(s.opt.name)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+            <span class="at-photo-badge is-booked">${s.badge}</span>
+          </div>
+          <div class="at-photo-meta">
+            <div class="at-photo-top-row">
+              <span class="at-photo-title">${escapeHtml(s.opt.name)}</span>
+              <span class="at-photo-right">CHF ${s.chf.toLocaleString("en-US")}</span>
+            </div>
+            <span class="at-photo-sub">${escapeHtml(s.opt.area)}</span>
+            <span class="at-photo-stats">${s.dates} · ${escapeHtml(s.opt.platform)}</span>
+          </div>
+        </button>`
+      )
+      .join("");
+
+    const daysHtml = dayCards
+      .map(
+        (d) => `
+        <button type="button" class="at-photo-card" data-open-day="${d.dayNum}">
+          <div class="at-photo-frame">
+            <img src="${escapeHtml(d.photo || "")}" alt="${escapeHtml(d.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+            <span class="at-photo-badge">${escapeHtml(d.dateLabel)}</span>
+          </div>
+          <div class="at-photo-meta">
+            <div class="at-photo-top-row">
+              <span class="at-photo-title">${escapeHtml(d.title.split(" (")[0])}</span>
+              <span class="at-photo-right">${escapeHtml(d.elevation || "")}</span>
+            </div>
+            <span class="at-photo-sub">${escapeHtml(d.base)}</span>
+            <span class="at-photo-stats">${escapeHtml(d.pace || "")} · ${escapeHtml(d.transitShort || "")} · ${escapeHtml(d.costShort || "")}</span>
+          </div>
+        </button>`
+      )
+      .join("");
+
+    grid.innerHTML = stayHtml + daysHtml;
+
+    grid.querySelectorAll("[data-open-booking]").forEach((btn) => {
+      btn.addEventListener("click", () => openBookingModal(btn.dataset.openBooking));
+    });
+    grid.querySelectorAll("[data-open-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dn = Number(btn.dataset.openDay);
+        activeItinFilter = "all";
+        document.querySelectorAll("[data-itin-filter]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.itinFilter === "all");
+        });
+        state.expandedDays[dn] = true;
+        saveState();
+        renderItinerary();
+        navigateToPage("itinerary");
+        setItineraryView("list");
+        setTimeout(() => {
+          const card = document.querySelector(`.day-card[data-day="${dn}"]`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      });
+    });
+  }
+
   function setItineraryView(view) {
-    activeItineraryView = view === "calendar" ? "calendar" : "list";
+    activeItineraryView = view === "calendar" ? "calendar" : view === "split" ? "split" : "list";
     const calEl = document.getElementById("itinerary-calendar");
-    const listEl = document.getElementById("itinerary-list");
+    const wsEl = document.getElementById("itinerary-workspace");
+    const splitPane = document.getElementById("itinerary-split-pane");
+    const filterBar = document.getElementById("itinerary-filter-bar");
     const ctrlEl = document.getElementById("itinerary-list-controls");
+
     if (calEl) calEl.hidden = activeItineraryView !== "calendar";
-    if (listEl) listEl.hidden = activeItineraryView === "calendar";
+    if (wsEl) {
+      wsEl.hidden = activeItineraryView === "calendar";
+      wsEl.classList.toggle("is-split", activeItineraryView === "split");
+    }
+    if (splitPane) splitPane.hidden = activeItineraryView !== "split";
+    if (filterBar) filterBar.hidden = activeItineraryView === "calendar";
     if (ctrlEl) ctrlEl.hidden = activeItineraryView === "calendar";
+
     document.querySelectorAll("[data-itin-view]").forEach((btn) => {
       const isActive = btn.dataset.itinView === activeItineraryView;
       btn.classList.toggle("active", isActive);
       btn.setAttribute("aria-selected", String(isActive));
     });
     if (activeItineraryView === "calendar") renderCalendarOverview();
+    if (activeItineraryView === "split") initSplitMap();
   }
 
   function renderCalendarOverview() {
@@ -1639,6 +1886,16 @@
       btn.addEventListener("click", () => setItineraryView(btn.dataset.itinView));
     });
 
+    document.querySelectorAll("[data-itin-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeItinFilter = btn.dataset.itinFilter;
+        document.querySelectorAll("[data-itin-filter]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.itinFilter === activeItinFilter);
+        });
+        renderItinerary();
+      });
+    });
+
     const homeCalBtn = document.getElementById("home-open-calendar");
     if (homeCalBtn) {
       homeCalBtn.addEventListener("click", () => {
@@ -1767,6 +2024,9 @@
       // Ignore storage errors
     }
     refreshAll();
+    renderHomeHighlights();
+    initConverter();
+    fetchLiveWeather();
     renderItinerary();
     renderSwapsTab();
     wireGlobalEvents();

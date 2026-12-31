@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf8f4" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swiss 2027 — 6–15 June</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link
@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229w" />
+  <link rel="stylesheet" href="styles.css?v=20270101a" />
 </head>
 <body>
   <header class="site-header">
@@ -49,170 +49,176 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Home Landing Page (Lerno Clean Editorial Layout) -->
+    <!-- Home Landing Page (AllTrails × Airbnb × Navica) -->
     <section id="home" class="section page-view active" data-page="home">
-      <!-- Band 1: Countdown + Spectrum Milestone Progress Bar -->
-      <div class="lerno-hero-band">
-        <div class="lerno-countdown-col">
-          <span class="lerno-eyebrow">Switzerland · 6–15 June 2027</span>
-          <strong class="lerno-big-num" id="countdown-num">—</strong>
-          <span class="lerno-big-unit" id="countdown-unit">days to takeoff</span>
-          <small class="lerno-big-sub" id="countdown-sub">Sun 6 Jun · LY347 07:50 TLV → ZRH</small>
+      <!-- Hero Alpine Photo Banner -->
+      <div class="at-hero">
+        <img
+          class="at-hero-img"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Lauterbrunnen-valley.jpg?width=1600"
+          alt="Lauterbrunnen Valley in the Swiss Alps"
+          loading="eager"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <div class="at-hero-scrim" aria-hidden="true"></div>
+
+        <div class="at-hero-top">
+          <span class="at-hero-eyebrow">6–15 June 2027 · 9 Nights · 2 Adults</span>
+          <div class="at-weather-pills" aria-label="Current Switzerland weather">
+            <span class="at-weather-pill" id="weather-interlaken">
+              <span class="at-w-icon" aria-hidden="true">☀</span>
+              <span>Interlaken</span>
+              <strong>—°</strong>
+            </span>
+            <span class="at-weather-pill" id="weather-lucerne">
+              <span class="at-w-icon" aria-hidden="true">⛅</span>
+              <span>Lucerne</span>
+              <strong>—°</strong>
+            </span>
+          </div>
         </div>
 
-        <div class="lerno-goal-col">
-          <div class="lerno-goal-head">
-            <div class="lerno-goal-title">
-              <strong class="lerno-goal-pct" id="home-readiness-count">2 of 6</strong>
+        <div class="at-hero-bottom">
+          <div class="at-hero-copy">
+            <h2>Switzerland 2027</h2>
+            <div class="at-countdown-line">
+              <strong id="countdown-num">—</strong>
+              <span id="countdown-unit">days to takeoff</span>
+            </div>
+            <p id="countdown-sub">Sun 6 Jun · LY347 07:50 TLV → ZRH · Half Fare Swiss rail</p>
+          </div>
+
+          <div class="at-hero-actions">
+            <button type="button" class="btn btn-hero-solid" id="home-today-btn" hidden>Jump to Today</button>
+            <button type="button" class="btn btn-hero-solid" id="home-open-calendar">Open Calendar</button>
+            <a class="btn btn-hero-ghost" href="#itinerary" data-page-link="itinerary">Full Itinerary</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Borderless Soft Pebble Summary Band -->
+      <div class="at-summary-band">
+        <div class="at-progress-col">
+          <div class="at-progress-head">
+            <div class="at-progress-title">
+              <strong id="home-readiness-count">2 of 6</strong>
               <span>bookings locked in</span>
-              <span class="lerno-goal-pct-pill" id="home-readiness-pct">33%</span>
+              <span class="at-pct-pill" id="home-readiness-pct">33%</span>
             </div>
-            <div class="lerno-goal-actions">
-              <button type="button" class="btn btn-sm btn-primary" id="home-today-btn" hidden>Jump to Today</button>
-              <button type="button" class="btn btn-sm btn-primary" id="home-open-calendar">Open Calendar</button>
-              <a class="btn btn-sm btn-secondary" href="#itinerary" data-page-link="itinerary">Itinerary</a>
-            </div>
+            <a class="at-inline-link" href="#bookings" data-page-link="bookings">All bookings ↗</a>
           </div>
-
           <div class="milestone-seg-bar" id="home-milestone-segs" role="progressbar" aria-label="Booking progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2"></div>
+          <div class="milestone-chips" id="hero-milestones" aria-label="Booking milestones"></div>
+        </div>
 
-          <div class="milestone-chips lerno-milestones" id="hero-milestones" aria-label="Booking milestones"></div>
+        <div class="at-kpi-row" aria-label="Trip summary">
+          <button type="button" class="at-kpi-item" data-open-booking="flights">
+            <span class="at-kpi-label">Next Up</span>
+            <strong class="at-kpi-val">Jan '27</strong>
+            <small class="at-kpi-meta">Book EL AL + insurance (7d)</small>
+          </button>
+
+          <a class="at-kpi-item" href="#budget" data-page-link="budget">
+            <span class="at-kpi-label">Trip Budget</span>
+            <strong class="at-kpi-val" id="hero-budget-total">$5,620</strong>
+            <small class="at-kpi-meta is-ok" id="hero-budget-left">+$180 buffer</small>
+          </a>
+
+          <a class="at-kpi-item" href="#pack" data-page-link="pack">
+            <span class="at-kpi-label">Packing Prep</span>
+            <div class="at-kpi-ring-row">
+              <svg class="at-mini-ring" viewBox="0 0 28 28" aria-hidden="true">
+                <circle class="at-mini-track" cx="14" cy="14" r="11" />
+                <circle class="at-mini-fill" id="home-pack-ring" cx="14" cy="14" r="11" stroke-dasharray="69.12" stroke-dashoffset="69.12" />
+              </svg>
+              <strong class="at-kpi-val" id="home-pack-pct">0%</strong>
+            </div>
+            <small class="at-kpi-meta" id="home-pack-summary">0/32 packed · 0/5 Shabbat</small>
+          </a>
         </div>
       </div>
 
-      <!-- Band 2: 3-Column Hairline KPI Strip -->
-      <div class="lerno-kpi-strip" aria-label="Trip summary metrics">
-        <a class="lerno-kpi-col" href="#bookings" data-page-link="bookings">
-          <span class="lerno-kpi-label">Booked lodging</span>
-          <div class="lerno-kpi-main">
-            <span class="lerno-kpi-icon is-ok" aria-hidden="true">✓</span>
-            <strong class="lerno-kpi-val">9 / 9</strong>
-            <span class="lerno-kpi-delta is-ok">nights · Interlaken 4N · Lucerne 5N</span>
+      <!-- Navica Travel Essentials Row (Flight Arc + CHF ↔ Shekel Converter) -->
+      <div class="at-essentials-row">
+        <button type="button" class="at-flight-panel" data-open-booking="flights">
+          <div class="at-panel-head">
+            <div>
+              <span class="at-panel-eyebrow">EL AL Nonstop · Economy Classic + Protect</span>
+              <h3>Flight Route</h3>
+            </div>
+            <span class="badge badge-pine">Live · Book Now</span>
           </div>
-        </a>
 
-        <a class="lerno-kpi-col" href="#budget" data-page-link="budget">
-          <span class="lerno-kpi-label">Trip budget ($5,800 cap)</span>
-          <div class="lerno-kpi-main">
-            <span class="lerno-kpi-icon is-ok" id="home-budget-icon" aria-hidden="true">$</span>
-            <strong class="lerno-kpi-val" id="hero-budget-total">$5,620</strong>
-            <span class="lerno-kpi-delta is-ok" id="hero-budget-left">+$180 buffer</span>
-          </div>
-        </a>
+          <div class="at-arc-legs">
+            <div class="at-arc-leg">
+              <div class="at-arc-end"><strong>TLV</strong><small>07:50</small></div>
+              <div class="at-arc-mid">
+                <span>LY347 · Sun 6 Jun · 4h25m</span>
+                <div class="at-arc-track"><i class="at-arc-dot"></i><span class="at-arc-dash"></span><span class="at-arc-plane" aria-hidden="true">✈</span><span class="at-arc-dash"></span><i class="at-arc-dot"></i></div>
+              </div>
+              <div class="at-arc-end right"><strong>ZRH</strong><small>11:15</small></div>
+            </div>
 
-        <a class="lerno-kpi-col" href="#pack" data-page-link="pack">
-          <span class="lerno-kpi-label">Packing &amp; Shabbat prep</span>
-          <div class="lerno-kpi-main">
-            <svg class="lerno-mini-ring" viewBox="0 0 28 28" aria-hidden="true">
-              <circle class="lerno-mini-track" cx="14" cy="14" r="11" />
-              <circle class="lerno-mini-fill" id="home-pack-ring" cx="14" cy="14" r="11" stroke-dasharray="69.12" stroke-dashoffset="69.12" />
-            </svg>
-            <strong class="lerno-kpi-val" id="home-pack-pct">0%</strong>
-            <span class="lerno-kpi-delta" id="home-pack-summary">0/32 packed · 0/5 Shabbat</span>
+            <div class="at-arc-leg">
+              <div class="at-arc-end"><strong>ZRH</strong><small>12:30</small></div>
+              <div class="at-arc-mid">
+                <span>LY348 · Tue 15 Jun · 3h55m</span>
+                <div class="at-arc-track"><i class="at-arc-dot"></i><span class="at-arc-dash"></span><span class="at-arc-plane" aria-hidden="true">✈</span><span class="at-arc-dash"></span><i class="at-arc-dot"></i></div>
+              </div>
+              <div class="at-arc-end right"><strong>TLV</strong><small>17:25</small></div>
+            </div>
           </div>
-        </a>
+
+          <div class="at-flight-foot">
+            <span>2 adults · 1× 23 kg bag each</span>
+            <strong>$1,160 + ~$200 Protect →</strong>
+          </div>
+        </button>
+
+        <div class="at-converter-panel" aria-label="Currency converter">
+          <div class="at-panel-head">
+            <div>
+              <span class="at-panel-eyebrow" id="conv-rate-note">1 CHF ≈ ₪3.87 (live ref)</span>
+              <h3>Quick Converter</h3>
+            </div>
+            <div class="at-seg-toggle" role="group" aria-label="Target currency">
+              <button type="button" class="at-seg-btn active" data-conv-cur="ILS">₪ ILS</button>
+              <button type="button" class="at-seg-btn" data-conv-cur="USD">$ USD</button>
+            </div>
+          </div>
+
+          <div class="at-conv-body">
+            <label class="at-conv-input-box">
+              <span id="conv-from-label">CHF</span>
+              <input id="conv-input" type="number" min="0" step="1" value="100" inputmode="decimal" aria-label="Amount to convert" />
+            </label>
+            <button type="button" class="at-conv-swap" id="conv-swap-btn" aria-label="Swap conversion direction" title="Swap direction">⇄</button>
+            <div class="at-conv-result-box">
+              <span id="conv-to-label">ILS</span>
+              <strong id="conv-output">₪386.50</strong>
+            </div>
+          </div>
+
+          <div class="at-conv-presets" aria-label="Quick Swiss amounts">
+            <button type="button" class="at-preset-chip" data-conv-preset="16.5">CHF 16.50</button>
+            <button type="button" class="at-preset-chip" data-conv-preset="46">CHF 46</button>
+            <button type="button" class="at-preset-chip" data-conv-preset="150">CHF 150</button>
+            <button type="button" class="at-preset-chip" data-conv-preset="300">CHF 300</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Band 3: 2-Column Route & Section Split -->
-      <div class="lerno-lower-split">
-        <div class="lerno-route-panel">
-          <div class="lerno-panel-head">
-            <div>
-              <h2>Route &amp; Bases</h2>
-              <span class="lerno-panel-sub">2 adults · 100% Swiss trains (Half Fare)</span>
-            </div>
-            <a class="lerno-text-link" href="#bookings" data-page-link="bookings">All bookings ↗</a>
+      <!-- Borderless Photo-First Bases & Alpine Highlights (AllTrails / Airbnb style) -->
+      <div class="at-highlights-section">
+        <div class="at-section-bar">
+          <div>
+            <h2>Bases &amp; Alpine Highlights</h2>
+            <p>Borderless views of your booked stays and top days — tap any photo to open details.</p>
           </div>
-
-          <div class="lerno-list" aria-label="Route overview">
-            <button type="button" class="lerno-row" data-open-booking="flights">
-              <div class="lerno-row-main">
-                <i class="route-dot dot-hub" aria-hidden="true"></i>
-                <div>
-                  <strong>TLV → ZRH</strong>
-                  <small>EL AL LY347 · 07:50 → 11:15</small>
-                </div>
-              </div>
-              <span class="badge badge-neutral">Live · Book Now</span>
-              <span class="lerno-row-date">Jun 6</span>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </button>
-
-            <button type="button" class="lerno-row" data-open-booking="base1">
-              <div class="lerno-row-main">
-                <i class="route-dot dot-base1" aria-hidden="true"></i>
-                <div>
-                  <strong>Interlaken · 4 Nights</strong>
-                  <small>Studio Regina · Bernese Oberland</small>
-                </div>
-              </div>
-              <span class="badge badge-success">Booked</span>
-              <span class="lerno-row-date">Jun 6–10</span>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </button>
-
-            <button type="button" class="lerno-row" data-open-booking="base2">
-              <div class="lerno-row-main">
-                <i class="route-dot dot-base2" aria-hidden="true"></i>
-                <div>
-                  <strong>Lucerne · 5 Nights</strong>
-                  <small>Hofquartier · Shavuot &amp; Shabbat</small>
-                </div>
-              </div>
-              <span class="badge badge-success">Booked</span>
-              <span class="lerno-row-date">Jun 10–15</span>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </button>
-
-            <button type="button" class="lerno-row" data-open-booking="flights">
-              <div class="lerno-row-main">
-                <i class="route-dot dot-hub" aria-hidden="true"></i>
-                <div>
-                  <strong>ZRH → TLV</strong>
-                  <small>EL AL LY348 · 12:30 → 17:25</small>
-                </div>
-              </div>
-              <span class="badge badge-neutral">Return</span>
-              <span class="lerno-row-date">Jun 15</span>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </button>
-          </div>
+          <a class="at-inline-link" href="#itinerary" data-page-link="itinerary">All 10 days ↗</a>
         </div>
-
-        <div class="lerno-explore-panel">
-          <div class="lerno-panel-head">
-            <div>
-              <h2>Jump to section</h2>
-              <span class="lerno-panel-sub">Plan &amp; tools</span>
-            </div>
-          </div>
-
-          <div class="lerno-explore-list">
-            <a class="lerno-explore-row" href="#itinerary" data-page-link="itinerary">
-              <div>
-                <strong>Itinerary &amp; Calendar</strong>
-                <small>10 days · 2 chapters · List &amp; Calendar</small>
-              </div>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="lerno-explore-row" href="#map" data-page-link="map">
-              <div>
-                <strong>Map &amp; Live Webcams</strong>
-                <small>15 rail stops · 4 live alpine cams</small>
-              </div>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="lerno-explore-row" href="#pack" data-page-link="pack">
-              <div>
-                <strong>Packing &amp; Kosher Lists</strong>
-                <small>Fish-free pantry, Shabbat &amp; SIG links</small>
-              </div>
-              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
+        <div class="at-photo-grid" id="home-highlights-grid"></div>
       </div>
     </section>
 
@@ -221,7 +227,7 @@
       <div class="section-head">
         <div>
           <h2>Bookings</h2>
-          <p class="section-desc">Tap a card for full details, deadlines, and direct links.</p>
+          <p class="section-desc">Tap any stay or item for full details, deadlines, and official links.</p>
         </div>
         <div class="section-actions">
           <span class="badge badge-success" id="bookings-progress-badge">2/6 Booked</span>
@@ -236,8 +242,8 @@
     <section id="map-section" class="section page-view" data-page="map">
       <div class="section-head">
         <div>
-          <h2>Map</h2>
-          <p class="section-desc">Filter by base or tap any pin for official links and directions.</p>
+          <h2>Map &amp; Webcams</h2>
+          <p class="section-desc">Filter by base, jump straight to any stop, or check live mountain cams.</p>
         </div>
       </div>
 
@@ -265,28 +271,29 @@
       <div class="map-pin-chips" id="map-pin-chips" aria-label="Jump to location on map"></div>
 
       <div class="card webcam-card">
-        <div class="card-header-row" style="margin-bottom:10px;">
+        <div class="card-header-row">
           <div>
             <h3>Live Mountain Webcams</h3>
-            <p class="section-desc" id="webcam-meta" style="font-size:0.78rem;margin-top:2px;">Tap a peak to load the live feed.</p>
+            <p class="section-desc" id="webcam-meta">Tap a peak to load the live feed.</p>
           </div>
-          <a class="btn btn-sm btn-glacier" id="webcam-external-link" href="https://jungfrau.roundshot.com/first-schreckfeld/" target="_blank" rel="noopener noreferrer">Open Full Cam ↗</a>
+          <a class="btn btn-sm btn-secondary" id="webcam-external-link" href="https://jungfrau.roundshot.com/first-schreckfeld/" target="_blank" rel="noopener noreferrer">Open Full Cam ↗</a>
         </div>
         <div class="tabs-bar tabs-bar-compact" id="webcam-tabs" role="tablist" aria-label="Choose mountain webcam"></div>
         <div class="webcam-stage" id="webcam-stage"></div>
       </div>
     </section>
 
-    <!-- Day-by-Day Itinerary Page -->
+    <!-- Day-by-Day Itinerary Page (AllTrails Day Cards + Optional Split Map) -->
     <section id="itinerary" class="section page-view" data-page="itinerary">
       <div class="section-head">
         <div>
           <h2>Itinerary</h2>
-          <p class="section-desc">Tap any day for transit, cost estimates, links, and map jumps.</p>
+          <p class="section-desc">Photo-guided daily cards with transit times, lift costs, and elevation.</p>
         </div>
         <div class="section-actions">
           <div class="view-toggle" role="tablist" aria-label="Itinerary view">
-            <button class="view-toggle-btn active" type="button" data-itin-view="list" role="tab" aria-selected="true">List</button>
+            <button class="view-toggle-btn active" type="button" data-itin-view="list" role="tab" aria-selected="true">Cards</button>
+            <button class="view-toggle-btn hide-mobile" type="button" data-itin-view="split" role="tab" aria-selected="false">Split Map</button>
             <button class="view-toggle-btn" type="button" data-itin-view="calendar" role="tab" aria-selected="false">Calendar</button>
           </div>
           <div class="section-actions" id="itinerary-list-controls">
@@ -296,14 +303,32 @@
         </div>
       </div>
 
+      <div class="tabs-bar tabs-bar-compact" id="itinerary-filter-bar" role="tablist" aria-label="Filter itinerary days">
+        <button class="tab-btn active" type="button" data-itin-filter="all">All 10 Days</button>
+        <button class="tab-btn" type="button" data-itin-filter="base1">Interlaken (4N)</button>
+        <button class="tab-btn" type="button" data-itin-filter="base2">Lucerne (5N)</button>
+        <button class="tab-btn" type="button" data-itin-filter="flex">Weather-Flex</button>
+      </div>
+
       <div class="calendar-overview" id="itinerary-calendar" hidden></div>
 
-      <div class="itinerary-list" id="itinerary-list"></div>
+      <div class="itinerary-workspace" id="itinerary-workspace">
+        <div class="itinerary-list" id="itinerary-list"></div>
+        <aside class="itinerary-split-map-pane" id="itinerary-split-pane" hidden>
+          <div class="split-map-sticky">
+            <div class="split-map-head">
+              <strong>Swiss Rail Loop</strong>
+              <span>Hover or click a day to focus</span>
+            </div>
+            <div id="itinerary-split-map" aria-label="Sticky itinerary map"></div>
+          </div>
+        </aside>
+      </div>
 
       <div id="swaps" class="swaps-sub">
         <div class="swaps-sub-head">
           <h3>Swaps &amp; Backups</h3>
-          <p>Flexible plans, weather rules, and thrill toggles.</p>
+          <p>Flexible plans, weather rules, and optional thrill toggles.</p>
         </div>
         <div class="tabs-bar tabs-bar-compact" role="tablist" aria-label="Swap option categories">
           <button class="tab-btn active" data-tab="thu10" role="tab" aria-selected="true">Thu 10 Jun</button>
@@ -320,10 +345,10 @@
       <div class="section-head">
         <div>
           <h2>Budget</h2>
-          <p class="section-desc">Live estimate vs. $5,800 cap (1 CHF ≈ $1.15).</p>
+          <p class="section-desc">Live estimate vs. $5,800 cap (1 CHF ≈ $1.15 · ₪3.87).</p>
         </div>
         <div class="section-actions">
-          <button class="btn btn-ghost-danger btn-sm" id="reset-state-btn" type="button">Reset Checks</button>
+          <button class="btn btn-secondary btn-sm" id="reset-state-btn" type="button">Reset Checks</button>
         </div>
       </div>
 
@@ -368,7 +393,7 @@
               <h3>Shabbat &amp; Shavuot Checks</h3>
               <span class="badge badge-neutral" id="shabbat-count">0/5</span>
             </div>
-            <div class="mini-progress-track" style="margin-bottom:10px;" aria-hidden="true">
+            <div class="mini-progress-track" aria-hidden="true">
               <div class="mini-progress-fill" id="shabbat-progress" style="width:0%"></div>
             </div>
             <div id="checklist-shabbat" class="checklist-items"></div>
@@ -379,7 +404,7 @@
               <h3>Next Steps</h3>
               <span class="badge badge-neutral" id="timeline-count">1/6</span>
             </div>
-            <div class="mini-progress-track" style="margin-bottom:10px;" aria-hidden="true">
+            <div class="mini-progress-track" aria-hidden="true">
               <div class="mini-progress-fill" id="timeline-progress" style="width:17%"></div>
             </div>
             <div id="checklist-timeline" class="checklist-items"></div>
@@ -427,7 +452,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Swiss 2027 · 1 CHF ≈ $1.15 · Saved privately on this device.</p>
+      <p>Swiss 2027 · 1 CHF ≈ $1.15 · ₪3.87 · Saved privately on this device.</p>
       <p class="footer-links">
         <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer">SBB</a> ·
         <a href="https://www.elal.com" target="_blank" rel="noopener noreferrer">EL AL</a> ·
@@ -484,7 +509,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229w"></script>
-  <script src="app.js?v=20261229w"></script>
+  <script src="data.js?v=20270101a"></script>
+  <script src="app.js?v=20270101a"></script>
 </body>
 </html>
