@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229v" />
+  <link rel="stylesheet" href="styles.css?v=20261229w" />
 </head>
 <body>
   <header class="site-header">
@@ -63,8 +63,9 @@
         <div class="lerno-goal-col">
           <div class="lerno-goal-head">
             <div class="lerno-goal-title">
-              <strong class="lerno-goal-pct" id="home-readiness-pct">33%</strong>
-              <span>of trip milestones locked in</span>
+              <strong class="lerno-goal-pct" id="home-readiness-count">2 of 6</strong>
+              <span>bookings locked in</span>
+              <span class="lerno-goal-pct-pill" id="home-readiness-pct">33%</span>
             </div>
             <div class="lerno-goal-actions">
               <button type="button" class="btn btn-sm btn-primary" id="home-today-btn" hidden>Jump to Today</button>
@@ -73,14 +74,7 @@
             </div>
           </div>
 
-          <div class="lerno-spectrum-wrap">
-            <div class="lerno-spectrum-track" role="progressbar" aria-label="Booking progress">
-              <div class="lerno-spectrum-fill" id="home-readiness-fill" style="width: 33.3%">
-                <span class="lerno-spectrum-label" id="home-bar-badge">2/6</span>
-              </div>
-              <span class="lerno-spectrum-tick" id="home-readiness-tick" aria-hidden="true"></span>
-            </div>
-          </div>
+          <div class="milestone-seg-bar" id="home-milestone-segs" role="progressbar" aria-label="Booking progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2"></div>
 
           <div class="milestone-chips lerno-milestones" id="hero-milestones" aria-label="Booking milestones"></div>
         </div>
@@ -490,7 +484,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229v"></script>
-  <script src="app.js?v=20261229v"></script>
+  <script src="data.js?v=20261229w"></script>
+  <script src="app.js?v=20261229w"></script>
 </body>
 </html>

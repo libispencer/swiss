@@ -314,12 +314,32 @@
       ringEl.setAttribute("stroke-dashoffset", String((circ * (1 - pct)).toFixed(2)));
     }
 
+    const homeCountEl = document.getElementById("home-readiness-count");
+    if (homeCountEl) homeCountEl.textContent = `${readyCount} of ${totalCount}`;
     const homePctEl = document.getElementById("home-readiness-pct");
     if (homePctEl) homePctEl.textContent = `${Math.round(pct * 100)}%`;
-    const homeBarBadge = document.getElementById("home-bar-badge");
-    if (homeBarBadge) homeBarBadge.textContent = `${readyCount}/${totalCount}`;
-    const homeBarFill = document.getElementById("home-readiness-fill");
-    if (homeBarFill) homeBarFill.style.width = `${Math.max(12, Math.round(pct * 1000) / 10)}%`;
+
+    const orderedBookings = [...DATA.bookings].sort((a, b) => {
+      const aDone = getBookingStatus(a.id) === "Booked" || getBookingStatus(a.id) === "On Hold" ? 0 : 1;
+      const bDone = getBookingStatus(b.id) === "Booked" || getBookingStatus(b.id) === "On Hold" ? 0 : 1;
+      return aDone - bDone;
+    });
+
+    const segsEl = document.getElementById("home-milestone-segs");
+    if (segsEl) {
+      segsEl.setAttribute("aria-valuenow", String(readyCount));
+      segsEl.setAttribute("aria-valuemax", String(totalCount));
+      segsEl.innerHTML = orderedBookings
+        .map((b) => {
+          const st = getBookingStatus(b.id);
+          const done = st === "Booked" || st === "On Hold";
+          return `<button type="button" class="milestone-seg ${done ? "is-done" : ""}" data-open-milestone="${escapeHtml(b.id)}" title="${escapeHtml(b.title)} — ${escapeHtml(st)}" aria-label="${escapeHtml(b.title)}: ${escapeHtml(st)}"></button>`;
+        })
+        .join("");
+      segsEl.querySelectorAll("[data-open-milestone]").forEach((btn) => {
+        btn.addEventListener("click", () => openBookingModal(btn.dataset.openMilestone));
+      });
+    }
 
     const milestonesEl = document.getElementById("hero-milestones");
     if (milestonesEl) {
@@ -331,7 +351,7 @@
         half_fare: "Half Fare",
         spring_checks: "Spring"
       };
-      milestonesEl.innerHTML = DATA.bookings
+      milestonesEl.innerHTML = orderedBookings
         .map((b) => {
           const st = getBookingStatus(b.id);
           const done = st === "Booked" || st === "On Hold";

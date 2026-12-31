@@ -6196,3 +6196,75 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+/* ==========================================================================
+   Clean 6-Segment Alpine Sage Milestone Bar & Solid Progress Bars
+   ========================================================================== */
+.lerno-goal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lerno-goal-pct {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lerno-goal-pct-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.milestone-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.milestone-seg {
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.milestone-seg:hover {
+  background: var(--surface-hover);
+  border-color: var(--text-soft);
+}
+
+.milestone-seg.is-done {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.milestone-seg.is-done:hover {
+  background: #234c3f;
+  border-color: #234c3f;
+}
+
+#budget-bar-fill,
+.mini-progress-fill {
+  background: var(--emerald);
+}
+
+#budget-bar-fill.near-cap {
+  background: var(--amber);
+}
+
+#budget-bar-fill.over-cap {
+  background: var(--swiss-red);
+}
