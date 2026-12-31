@@ -4982,8 +4982,6 @@ body,
 .card,
 .booking-card,
 .map-card,
-.itinerary-chapter,
-.calendar-overview,
 .swap-card,
 .packing-hero,
 .packing-group,
@@ -4994,7 +4992,6 @@ body,
 .portal-card,
 .landing-hero,
 .landing-route-card,
-#itinerary .itinerary-list,
 .budget-card,
 .checklist-card {
   background: var(--surface);
@@ -5917,8 +5914,6 @@ body {
 .card,
 .booking-card,
 .map-card,
-.itinerary-chapter,
-.calendar-overview,
 .swap-card,
 .packing-hero,
 .packing-group,
@@ -6148,4 +6143,56 @@ body {
   .chapter-head h3 {
     font-size: 1.45rem;
   }
+}
+
+/* Fix nested borders: keep layout wrappers transparent & style inner cards only */
+#itinerary .itinerary-list,
+.itinerary-chapter,
+.calendar-overview {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+}
+
+.itinerary-chapter {
+  gap: 10px;
+}
+
+.chapter-head {
+  padding: 4px 2px 0;
+}
+
+.chapter-card,
+.roadmap-card,
+.cal-card {
+  background: var(--surface);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+#itinerary .day-card {
+  border-radius: 8px;
+}
+
+#itinerary .day-card:not(.open) + .day-card:not(.open) {
+  border-top: 1px solid var(--border);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.roadmap-head strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.roadmap-item-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
