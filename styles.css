@@ -4859,3 +4859,714 @@ button.cal-cell:hover {
 .portal-card:hover .card-arrow-btn {
   transform: none;
 }
+
+/* ==========================================================================
+   Lerno Clean Editorial Design System
+   Pure white flat canvas, 1px hairlines, near-black pill actions,
+   and spectrum data-viz accents (zero glass haze / blur seams).
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f6f7f9;
+  --border: #eaecef;
+  --border-strong: #d7dbe2;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --text-soft: #9ca3af;
+  --primary: #111827;
+  --primary-contrast: #ffffff;
+  --primary-soft: #f3f4f6;
+  --emerald: #1f9d55;
+  --emerald-soft: #eaf8ef;
+  --danger: #c95b55;
+  --danger-soft: #fdeeec;
+  --periwinkle: #858dd3;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 10px rgba(17, 24, 39, 0.05);
+  --glass-bg: #ffffff;
+  --glass-bg-hover: #f6f7f9;
+  --glass-sub: #f6f7f9;
+  --glass-border: #eaecef;
+  --glass-shadow: none;
+  --glass-specular: none;
+  --glass-header: #ffffff;
+  --dock-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #131820;
+  --surface-alt: #1a202b;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-soft: #6b7280;
+  --primary: #f9fafb;
+  --primary-contrast: #0d1117;
+  --primary-soft: rgba(255, 255, 255, 0.08);
+  --emerald: #4ade80;
+  --emerald-soft: rgba(74, 222, 128, 0.12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --periwinkle: #a5acec;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --glass-bg: #131820;
+  --glass-bg-hover: #1a202b;
+  --glass-sub: #1a202b;
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: none;
+  --glass-specular: none;
+  --glass-header: #0d1117;
+  --dock-bg: #131820;
+}
+
+body,
+[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image: none !important;
+}
+
+.site-header,
+.site-footer,
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .site-footer {
+  background: var(--bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.swiss-cross {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.top-nav {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 999px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none;
+}
+
+.top-nav a.active {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  box-shadow: none;
+}
+
+.theme-toggle-btn,
+.header-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.theme-toggle-btn:hover,
+.header-kpi:hover {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+
+/* Strip glass blur everywhere in favor of crisp hairline surfaces */
+.card,
+.booking-card,
+.map-card,
+.itinerary-chapter,
+.calendar-overview,
+.swap-card,
+.packing-hero,
+.packing-group,
+.kosher-banner,
+.webcam-card,
+.hero-readiness,
+.hero-budget-card,
+.portal-card,
+.landing-hero,
+.landing-route-card,
+#itinerary .itinerary-list,
+.budget-card,
+.checklist-card {
+  background: var(--surface);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  border-radius: 14px;
+}
+
+.booking-card:hover,
+.portal-card:hover,
+.hero-budget-card:hover,
+.milestone-chip:hover,
+button.cal-cell:hover {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+  box-shadow: none;
+  transform: none;
+}
+
+#itinerary .day-card.open,
+#itinerary .day-card.open.travel-card,
+[data-theme="dark"] #itinerary .day-card.open,
+[data-theme="dark"] #itinerary .day-card.open.travel-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+.mobile-bottom-nav {
+  background: var(--surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+.mobile-bottom-nav a.active {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+[data-theme="dark"] .mobile-bottom-nav {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Primary/secondary pill buttons tuned to Lerno */
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-soft);
+}
+
+/* Spectrum progress bars & periwinkle rings */
+#budget-bar-fill,
+.mini-progress-fill {
+  background: linear-gradient(90deg, #f2a194 0%, #f7d78a 48%, #9ce38d 100%);
+}
+
+.ring-fill {
+  stroke: var(--periwinkle);
+  stroke-width: 4.5;
+}
+
+.ring-track {
+  stroke: var(--border);
+}
+
+.budget-bar-track,
+.mini-progress-track {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Lerno Home Flat-Sheet Layout (3 Hairline Bands)
+   ========================================================================== */
+#home.section {
+  padding-top: 8px;
+}
+
+.lerno-hero-band {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.42fr) minmax(0, 1fr);
+  gap: 28px 36px;
+  align-items: center;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lerno-countdown-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lerno-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.lerno-big-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.lerno-big-unit {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.lerno-big-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lerno-goal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lerno-goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lerno-goal-title {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lerno-goal-pct {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.lerno-goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lerno-spectrum-wrap {
+  padding: 2px 0;
+}
+
+.lerno-spectrum-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  overflow: visible;
+}
+
+.lerno-spectrum-fill {
+  height: 100%;
+  min-width: 56px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #f2a194 0%, #f7d78a 48%, #9ce38d 100%);
+  box-shadow: 0 10px 22px -8px rgba(156, 227, 141, 0.52), 0 8px 18px -8px rgba(242, 161, 148, 0.44);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  transition: width 0.35s ease;
+}
+
+.lerno-spectrum-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.lerno-spectrum-tick {
+  width: 2.5px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--text);
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.lerno-milestones {
+  margin-top: 2px;
+  gap: 6px;
+}
+
+.lerno-milestones .milestone-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  padding: 5px 10px;
+  box-shadow: none;
+}
+
+.lerno-milestones .milestone-chip.done {
+  background: var(--emerald-soft);
+  border-color: rgba(31, 157, 85, 0.24);
+  color: var(--emerald);
+}
+
+/* Band 2: 3-Column Hairline KPI Strip */
+.lerno-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.lerno-kpi-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  color: inherit;
+  min-width: 0;
+  transition: background 0.15s ease;
+}
+
+.lerno-kpi-col:first-child {
+  padding-left: 0;
+}
+
+.lerno-kpi-col:last-child {
+  padding-right: 0;
+}
+
+.lerno-kpi-col + .lerno-kpi-col {
+  border-left: 1px solid var(--border);
+}
+
+.lerno-kpi-col:hover {
+  text-decoration: none;
+  background: var(--surface-alt);
+}
+
+.lerno-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lerno-kpi-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lerno-kpi-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.lerno-kpi-icon.is-ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.lerno-kpi-icon.is-warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.lerno-kpi-icon.is-over {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.lerno-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.lerno-kpi-delta {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lerno-kpi-delta.is-ok {
+  color: var(--emerald);
+}
+
+.lerno-kpi-delta.is-warn {
+  color: #b45309;
+}
+
+.lerno-kpi-delta.is-over {
+  color: var(--danger);
+}
+
+.lerno-mini-ring {
+  width: 26px;
+  height: 26px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.lerno-mini-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.6;
+}
+
+.lerno-mini-fill {
+  fill: none;
+  stroke: var(--periwinkle);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+/* Band 3: Lower 2-Column Split */
+.lerno-lower-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  padding: 26px 0 8px;
+}
+
+.lerno-route-panel {
+  padding-right: 32px;
+  min-width: 0;
+}
+
+.lerno-explore-panel {
+  padding-left: 32px;
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+
+.lerno-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lerno-panel-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.lerno-panel-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.lerno-text-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.lerno-text-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lerno-list,
+.lerno-explore-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lerno-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 66px 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 10px;
+  margin: 0 -10px;
+  width: calc(100% + 20px);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.lerno-row:last-child,
+.lerno-explore-row:last-child {
+  border-bottom: 0;
+}
+
+.lerno-row:hover,
+.lerno-explore-row:hover {
+  background: var(--surface-alt);
+  text-decoration: none;
+}
+
+.lerno-row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lerno-row-main > div,
+.lerno-explore-row > div {
+  min-width: 0;
+}
+
+.lerno-row strong,
+.lerno-explore-row strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.lerno-row small,
+.lerno-explore-row small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lerno-row-date {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lerno-row-arrow {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  text-align: right;
+}
+
+.lerno-row:hover .lerno-row-arrow,
+.lerno-explore-row:hover .lerno-row-arrow {
+  color: var(--text);
+}
+
+.lerno-explore-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 10px;
+  margin: 0 -10px;
+  width: calc(100% + 20px);
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+  color: inherit;
+  transition: background 0.14s ease;
+}
+
+@media (max-width: 768px) {
+  .lerno-hero-band {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px 0 22px;
+  }
+
+  .lerno-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .lerno-kpi-col,
+  .lerno-kpi-col:first-child,
+  .lerno-kpi-col:last-child {
+    padding: 16px 4px;
+  }
+
+  .lerno-kpi-col + .lerno-kpi-col {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .lerno-lower-split {
+    grid-template-columns: 1fr;
+    padding: 18px 0 4px;
+  }
+
+  .lerno-route-panel {
+    padding-right: 0;
+    padding-bottom: 22px;
+  }
+
+  .lerno-explore-panel {
+    padding-left: 0;
+    padding-top: 22px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .lerno-row {
+    grid-template-columns: minmax(0, 1fr) auto 14px;
+    gap: 8px;
+  }
+
+  .lerno-row-date {
+    display: none;
+  }
+}

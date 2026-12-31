@@ -287,7 +287,9 @@
 
   function updateHomePackSummary() {
     const el = document.getElementById("home-pack-summary");
-    if (!el || !DATA.packingGroups || !DATA.checklists) return;
+    const pctEl = document.getElementById("home-pack-pct");
+    const ringEl = document.getElementById("home-pack-ring");
+    if (!DATA.packingGroups || !DATA.checklists) return;
     let packTotal = 0;
     let packDone = 0;
     DATA.packingGroups.forEach((g) => {
@@ -298,7 +300,13 @@
     });
     const shabbatItems = DATA.checklists.shabbat || [];
     const shabbatDone = shabbatItems.filter((i) => !!state.checks[i.id]).length;
-    el.textContent = `${packDone}/${packTotal} packed · ${shabbatDone}/${shabbatItems.length} Shabbat`;
+    if (el) el.textContent = `${packDone}/${packTotal} packed · ${shabbatDone}/${shabbatItems.length} Shabbat`;
+    const packPct = packTotal ? Math.round((packDone / packTotal) * 100) : 0;
+    if (pctEl) pctEl.textContent = `${packPct}%`;
+    if (ringEl) {
+      const circ = 2 * Math.PI * 11;
+      ringEl.setAttribute("stroke-dashoffset", String((circ * (1 - packDone / (packTotal || 1))).toFixed(2)));
+    }
   }
 
   function renderHeaderAndHero() {
@@ -330,6 +338,13 @@
       ringEl.setAttribute("stroke-dashoffset", String((circ * (1 - pct)).toFixed(2)));
     }
 
+    const homePctEl = document.getElementById("home-readiness-pct");
+    if (homePctEl) homePctEl.textContent = `${Math.round(pct * 100)}%`;
+    const homeBarBadge = document.getElementById("home-bar-badge");
+    if (homeBarBadge) homeBarBadge.textContent = `${readyCount}/${totalCount}`;
+    const homeBarFill = document.getElementById("home-readiness-fill");
+    if (homeBarFill) homeBarFill.style.width = `${Math.max(12, Math.round(pct * 1000) / 10)}%`;
+
     const milestonesEl = document.getElementById("hero-milestones");
     if (milestonesEl) {
       const shortLabels = {
@@ -357,13 +372,16 @@
     const heroTotal = document.getElementById("hero-budget-total");
     if (heroTotal) heroTotal.textContent = fmtUsd(calc.total);
     const heroLeft = document.getElementById("hero-budget-left");
+    const homeBudgetIcon = document.getElementById("home-budget-icon");
     if (heroLeft) {
       if (calc.remaining >= 0) {
         heroLeft.textContent = `+${fmtUsd(calc.remaining)} buffer`;
-        heroLeft.className = calc.remaining < 180 ? "badge badge-warn" : "badge badge-success";
+        heroLeft.className = calc.remaining < 180 ? "lerno-kpi-delta is-warn" : "lerno-kpi-delta is-ok";
+        if (homeBudgetIcon) homeBudgetIcon.className = calc.remaining < 180 ? "lerno-kpi-icon is-warn" : "lerno-kpi-icon is-ok";
       } else {
         heroLeft.textContent = `-${fmtUsd(Math.abs(calc.remaining))} over`;
-        heroLeft.className = "badge badge-danger";
+        heroLeft.className = "lerno-kpi-delta is-over";
+        if (homeBudgetIcon) homeBudgetIcon.className = "lerno-kpi-icon is-over";
       }
     }
     const heroMiniBar = document.getElementById("hero-budget-mini-bar");
@@ -1714,6 +1732,10 @@
         setItineraryView("calendar");
       });
     }
+
+    document.querySelectorAll("#home [data-open-booking]").forEach((btn) => {
+      btn.addEventListener("click", () => openBookingModal(btn.dataset.openBooking));
+    });
 
     document.getElementById("expand-all-days").addEventListener("click", () => {
       DATA.itinerary.forEach((d) => { state.expandedDays[d.dayNum] = true; });

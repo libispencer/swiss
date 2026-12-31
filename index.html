@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f2f6f7" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swiss 2027 — 6–15 June</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,7 +17,7 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin=""
   />
-  <link rel="stylesheet" href="styles.css?v=20261229p" />
+  <link rel="stylesheet" href="styles.css?v=20261229q" />
 </head>
 <body>
   <header class="site-header">
@@ -50,115 +50,176 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Home Landing Page -->
+    <!-- Home Landing Page (Lerno Clean Editorial Layout) -->
     <section id="home" class="section page-view active" data-page="home">
-      <div class="landing-hero">
-        <div class="landing-hero-main">
-          <span class="stat-label">Switzerland · 6–15 June 2027</span>
-          <div class="countdown-row">
-            <strong class="countdown-num" id="countdown-num">—</strong>
-            <div class="countdown-meta">
-              <span id="countdown-unit">days to takeoff</span>
-              <small id="countdown-sub">Sun 6 Jun · LY347 07:50 TLV → ZRH</small>
-            </div>
-          </div>
-          <p class="landing-overview-copy">
-            2 adults · 9 nights · 100% Swiss trains (Half Fare) · Interlaken (4N) &amp; Lucerne (5N) · Shavuot &amp; Shabbat in Lucerne.
-          </p>
-          <div class="landing-actions">
-            <button type="button" class="btn btn-sm btn-primary" id="home-today-btn" hidden>Jump to Today</button>
-            <button type="button" class="btn btn-sm btn-primary" id="home-open-calendar">Open Calendar</button>
-            <a class="btn btn-sm btn-secondary" href="#itinerary" data-page-link="itinerary">Full Itinerary</a>
-            <a class="btn btn-sm btn-glacier" href="#bookings" data-page-link="bookings">Bookings</a>
-          </div>
+      <!-- Band 1: Countdown + Spectrum Milestone Progress Bar -->
+      <div class="lerno-hero-band">
+        <div class="lerno-countdown-col">
+          <span class="lerno-eyebrow">Switzerland · 6–15 June 2027</span>
+          <strong class="lerno-big-num" id="countdown-num">—</strong>
+          <span class="lerno-big-unit" id="countdown-unit">days to takeoff</span>
+          <small class="lerno-big-sub" id="countdown-sub">Sun 6 Jun · LY347 07:50 TLV → ZRH</small>
         </div>
 
-        <div class="landing-route-card" aria-label="Route overview">
-          <div class="route-stop">
-            <i class="route-dot dot-hub"></i>
-            <div><strong>TLV → ZRH · Sun 6 Jun</strong><small>EL AL LY347 · 07:50 → 11:15</small></div>
+        <div class="lerno-goal-col">
+          <div class="lerno-goal-head">
+            <div class="lerno-goal-title">
+              <strong class="lerno-goal-pct" id="home-readiness-pct">33%</strong>
+              <span>of trip milestones locked in</span>
+            </div>
+            <div class="lerno-goal-actions">
+              <button type="button" class="btn btn-sm btn-primary" id="home-today-btn" hidden>Jump to Today</button>
+              <button type="button" class="btn btn-sm btn-primary" id="home-open-calendar">Open Calendar</button>
+              <a class="btn btn-sm btn-secondary" href="#itinerary" data-page-link="itinerary">Itinerary</a>
+            </div>
           </div>
-          <div class="route-stop">
-            <i class="route-dot dot-base1"></i>
-            <div><strong>Interlaken · 4 Nights</strong><small>Studio Regina · 6–10 Jun</small></div>
-            <span class="badge badge-success">Booked</span>
+
+          <div class="lerno-spectrum-wrap">
+            <div class="lerno-spectrum-track" role="progressbar" aria-label="Booking progress">
+              <div class="lerno-spectrum-fill" id="home-readiness-fill" style="width: 33.3%">
+                <span class="lerno-spectrum-label" id="home-bar-badge">2/6</span>
+              </div>
+              <span class="lerno-spectrum-tick" id="home-readiness-tick" aria-hidden="true"></span>
+            </div>
           </div>
-          <div class="route-stop">
-            <i class="route-dot dot-base2"></i>
-            <div><strong>Lucerne · 5 Nights</strong><small>Hofquartier · 10–15 Jun · Shavuot &amp; Shabbat</small></div>
-            <span class="badge badge-success">Booked</span>
-          </div>
-          <div class="route-stop">
-            <i class="route-dot dot-hub"></i>
-            <div><strong>ZRH → TLV · Tue 15 Jun</strong><small>EL AL LY348 · 12:30 → 17:25</small></div>
-          </div>
+
+          <div class="milestone-chips lerno-milestones" id="hero-milestones" aria-label="Booking milestones"></div>
         </div>
       </div>
 
-      <div class="hero-bento" aria-label="Trip readiness and budget overview">
-        <div class="hero-readiness">
-          <div class="hero-readiness-top">
-            <div class="ring-wrap" aria-hidden="true">
-              <svg viewBox="0 0 64 64" class="ring-svg">
-                <circle class="ring-track" cx="32" cy="32" r="26" />
-                <circle class="ring-fill" id="hero-ring-fill" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="108.9" />
-              </svg>
-              <span class="ring-center" id="hero-progress">2/6</span>
-            </div>
-            <div class="hero-readiness-copy">
-              <span class="stat-label">Readiness</span>
-              <h2>Bookings Progress</h2>
-              <small>Tap any item below to view details</small>
-            </div>
-            <a class="card-arrow-btn hero-readiness-arrow" href="#bookings" data-page-link="bookings" aria-label="Open Bookings">↗</a>
+      <!-- Band 2: 3-Column Hairline KPI Strip -->
+      <div class="lerno-kpi-strip" aria-label="Trip summary metrics">
+        <a class="lerno-kpi-col" href="#bookings" data-page-link="bookings">
+          <span class="lerno-kpi-label">Booked lodging</span>
+          <div class="lerno-kpi-main">
+            <span class="lerno-kpi-icon is-ok" aria-hidden="true">✓</span>
+            <strong class="lerno-kpi-val">9 / 9</strong>
+            <span class="lerno-kpi-delta is-ok">nights · Interlaken 4N · Lucerne 5N</span>
           </div>
-          <div class="milestone-chips" id="hero-milestones" aria-label="Booking milestones"></div>
-        </div>
+        </a>
 
-        <a class="hero-budget-card" href="#budget" data-page-link="budget">
-          <div class="hero-budget-top">
-            <span class="stat-label">Budget Snapshot</span>
-            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+        <a class="lerno-kpi-col" href="#budget" data-page-link="budget">
+          <span class="lerno-kpi-label">Trip budget ($5,800 cap)</span>
+          <div class="lerno-kpi-main">
+            <span class="lerno-kpi-icon is-ok" id="home-budget-icon" aria-hidden="true">$</span>
+            <strong class="lerno-kpi-val" id="hero-budget-total">$5,572</strong>
+            <span class="lerno-kpi-delta is-ok" id="hero-budget-left">+$228 buffer</span>
           </div>
-          <div class="hero-budget-num" id="hero-budget-total">$5,572</div>
-          <div class="hero-budget-meta">
-            <span class="badge badge-success" id="hero-budget-left">+$228 buffer</span>
-            <small>of $5,800 cap</small>
+        </a>
+
+        <a class="lerno-kpi-col" href="#pack" data-page-link="pack">
+          <span class="lerno-kpi-label">Packing &amp; Shabbat prep</span>
+          <div class="lerno-kpi-main">
+            <svg class="lerno-mini-ring" viewBox="0 0 28 28" aria-hidden="true">
+              <circle class="lerno-mini-track" cx="14" cy="14" r="11" />
+              <circle class="lerno-mini-fill" id="home-pack-ring" cx="14" cy="14" r="11" stroke-dasharray="69.12" stroke-dashoffset="69.12" />
+            </svg>
+            <strong class="lerno-kpi-val" id="home-pack-pct">0%</strong>
+            <span class="lerno-kpi-delta" id="home-pack-summary">0/32 packed · 0/5 Shabbat</span>
           </div>
-          <div class="breakdown-bar hero-mini-bar" id="hero-budget-mini-bar"></div>
         </a>
       </div>
 
-      <div class="home-portals-row" aria-label="Explore trip sections">
-        <a class="portal-card" href="#itinerary" data-page-link="itinerary">
-          <div class="portal-top">
-            <span class="stat-label">10 Days · 2 Chapters</span>
-            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+      <!-- Band 3: 2-Column Route & Section Split -->
+      <div class="lerno-lower-split">
+        <div class="lerno-route-panel">
+          <div class="lerno-panel-head">
+            <div>
+              <h2>Route &amp; Bases</h2>
+              <span class="lerno-panel-sub">2 adults · 100% Swiss trains (Half Fare)</span>
+            </div>
+            <a class="lerno-text-link" href="#bookings" data-page-link="bookings">All bookings ↗</a>
           </div>
-          <h3>Itinerary &amp; Calendar</h3>
-          <p>Interlaken (Gorges, Oeschinensee, First) and Lucerne (Shavuot, Stoos, Titlis + Glasi).</p>
-          <span class="badge badge-alpine">List &amp; Calendar views</span>
-        </a>
 
-        <a class="portal-card" href="#map" data-page-link="map">
-          <div class="portal-top">
-            <span class="stat-label">15 Stops · 4 Live Cams</span>
-            <span class="card-arrow-btn" aria-hidden="true">↗</span>
-          </div>
-          <h3>Map &amp; Webcams</h3>
-          <p>Interactive rail loop with quick-jump pins plus live alpine cams for First, Oeschinensee, Titlis &amp; Stoos.</p>
-          <span class="badge badge-info">Live weather check</span>
-        </a>
+          <div class="lerno-list" aria-label="Route overview">
+            <button type="button" class="lerno-row" data-open-booking="flights">
+              <div class="lerno-row-main">
+                <i class="route-dot dot-hub" aria-hidden="true"></i>
+                <div>
+                  <strong>TLV → ZRH</strong>
+                  <small>EL AL LY347 · 07:50 → 11:15</small>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Opens Aug '26</span>
+              <span class="lerno-row-date">Jun 6</span>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </button>
 
-        <a class="portal-card" href="#pack" data-page-link="pack">
-          <div class="portal-top">
-            <span class="stat-label">Checklists &amp; Kosher</span>
-            <span class="card-arrow-btn" aria-hidden="true">↗</span>
+            <button type="button" class="lerno-row" data-open-booking="base1">
+              <div class="lerno-row-main">
+                <i class="route-dot dot-base1" aria-hidden="true"></i>
+                <div>
+                  <strong>Interlaken · 4 Nights</strong>
+                  <small>Studio Regina · Bernese Oberland</small>
+                </div>
+              </div>
+              <span class="badge badge-success">Booked</span>
+              <span class="lerno-row-date">Jun 6–10</span>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button type="button" class="lerno-row" data-open-booking="base2">
+              <div class="lerno-row-main">
+                <i class="route-dot dot-base2" aria-hidden="true"></i>
+                <div>
+                  <strong>Lucerne · 5 Nights</strong>
+                  <small>Hofquartier · Shavuot &amp; Shabbat</small>
+                </div>
+              </div>
+              <span class="badge badge-success">Booked</span>
+              <span class="lerno-row-date">Jun 10–15</span>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button type="button" class="lerno-row" data-open-booking="flights">
+              <div class="lerno-row-main">
+                <i class="route-dot dot-hub" aria-hidden="true"></i>
+                <div>
+                  <strong>ZRH → TLV</strong>
+                  <small>EL AL LY348 · 12:30 → 17:25</small>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Return</span>
+              <span class="lerno-row-date">Jun 15</span>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </button>
           </div>
-          <h3>Packing &amp; Shopping</h3>
-          <p>Fish-free pantry, Shabbat &amp; Shavuot gear, alpine layers, and official Swiss Kosher Lists (SIG).</p>
-          <span class="badge badge-neutral" id="home-pack-summary">0/32 packed · 0/5 Shabbat</span>
-        </a>
+        </div>
+
+        <div class="lerno-explore-panel">
+          <div class="lerno-panel-head">
+            <div>
+              <h2>Jump to section</h2>
+              <span class="lerno-panel-sub">Plan &amp; tools</span>
+            </div>
+          </div>
+
+          <div class="lerno-explore-list">
+            <a class="lerno-explore-row" href="#itinerary" data-page-link="itinerary">
+              <div>
+                <strong>Itinerary &amp; Calendar</strong>
+                <small>10 days · 2 chapters · List &amp; Calendar</small>
+              </div>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="lerno-explore-row" href="#map" data-page-link="map">
+              <div>
+                <strong>Map &amp; Live Webcams</strong>
+                <small>15 rail stops · 4 live alpine cams</small>
+              </div>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="lerno-explore-row" href="#pack" data-page-link="pack">
+              <div>
+                <strong>Packing &amp; Kosher Lists</strong>
+                <small>Fish-free pantry, Shabbat &amp; SIG links</small>
+              </div>
+              <span class="lerno-row-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -435,7 +496,7 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
-  <script src="data.js?v=20261229p"></script>
-  <script src="app.js?v=20261229p"></script>
+  <script src="data.js?v=20261229q"></script>
+  <script src="app.js?v=20261229q"></script>
 </body>
 </html>
