@@ -183,7 +183,7 @@ window.TRIP_DATA = {
     { id: "ballenberg", name: "Ballenberg Open-Air Museum", coords: [46.7510, 8.0885], group: "optional", badge: "M", day: "Thu 10 Jun (Plan A)", desc: "100+ historic Swiss chalets, crafts & farm animals (10:00–17:00, CHF 32, 10% off online). 10-min bus from Brienz.", links: [{ label: "Ballenberg", url: "https://ballenberg.ch/en/" }] },
     { id: "giessbach", name: "Giessbach Falls", coords: [46.7347, 8.0241], group: "optional", badge: "W", day: "Thu 10 Jun (Plan B, no boat)", desc: "15-min bus from Brienz to walk behind 14-tier waterfalls + hike ~5 km Giessbach→Brienz trail.", links: [{ label: "Giessbach", url: "https://www.giessbach.ch/en/" }] },
     { id: "lungern", name: "Lake Lungern", coords: [46.7867, 8.1575], group: "optional", badge: "L", day: "Thu 10 Jun (Plan C)", desc: "Emerald-green alpine lake with flat peaceful shoreline walk right on the Brienz→Lucerne train line.", links: [{ label: "SBB Timetable", url: "https://www.sbb.ch/en" }] },
-    { id: "lucerne", name: "Lucerne — Hofquartier (Base 2)", coords: [47.0558, 8.3133], group: "base", badge: "2", day: "Thu 10 – Tue 15 Jun (5 nights)", desc: "Appartements Hofquartier (CHF 1,126 Genius · 9.3/10). 17 min Chabad, 20 min Shul (no eruv), 13 min Luzern Bhf.", links: [{ label: "Hofquartier", url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF" }, { label: "Chabad Lucerne", url: "https://www.chabadluzern.com" }] },
+    { id: "lucerne", name: "Lucerne — Hofquartier (Base 2)", coords: [47.0565, 8.3134], group: "base", badge: "2", day: "Thu 10 – Tue 15 Jun (5 nights)", desc: "Appartements Hofquartier (CHF 1,126 Genius · 9.3/10). 17 min Chabad, 20 min Shul (no eruv), 13 min Luzern Bhf.", links: [{ label: "Hofquartier", url: "https://www.booking.com/hotel/ch/appartements-hofquartier.html?checkin=2027-06-10&checkout=2027-06-15&group_adults=2&no_rooms=1&selected_currency=CHF" }, { label: "Chabad Lucerne", url: "https://www.chabadluzern.com" }] },
     { id: "titlis", name: "Mt. Titlis (Engelberg)", coords: [46.7720, 8.4378], group: "base2", badge: "M", day: "Mon 14 Jun (weather-flex)", desc: "Rotating cable car (08:30–17:00, last up 15:30), Cliff Walk, Glacier Cave & Ice Flyer. ~45 min direct from Luzern Bhf!", links: [{ label: "Mt. Titlis", url: "https://www.titlis.ch/en" }] },
     { id: "glasi", name: "Glasi Hergiswil (Glassworks)", coords: [46.9834, 8.3125], group: "base2", badge: "G", day: "Mon 14 Jun afternoon (closed Sun)", desc: "Live Swiss glassblowing, museum (CHF 7), glass labyrinth (CHF 5) & optional blow-your-own ball (CHF 20). 3-min walk from Hergiswil station (right on the Engelberg → Luzern train line; Mon–Fri 09:00–17:00, lunch pause 13:00–13:30).", links: [{ label: "Glasi Hergiswil", url: "https://www.glasi.ch/en/" }] },
     { id: "stoos", name: "Stoos Ridge (Klingenstock–Fronalpstock)", coords: [46.9688, 8.6373], group: "base2", badge: "S", day: "Sun 13 Jun (weather-flex)", desc: "Klingenstock chairlift opens Sat 12 June 2027! Iconic panoramic ridge hike (~1h15–1h25 from Lucerne).", links: [{ label: "Stoos", url: "https://www.stoos.ch/en" }] }
@@ -191,14 +191,14 @@ window.TRIP_DATA = {
 
   routePolyline: [
     [47.4582, 8.5555], // ZRH
-    [47.0558, 8.3133], // Lucerne (Hofquartier)
+    [47.0565, 8.3134], // Lucerne (Hofquartier)
     [46.7867, 8.1575], // Lungern
     [46.7544, 8.0379], // Brienz
     [46.6788, 7.8662]  // Interlaken/Matten
   ],
 
   returnPolyline: [
-    [47.0558, 8.3133], // Lucerne
+    [47.0565, 8.3134], // Lucerne
     [47.4582, 8.5555]  // ZRH
   ],
 
@@ -373,16 +373,16 @@ window.TRIP_DATA = {
         tip: "Timing tip: Geographic order and best-time order match! Hit Victorinox (closes 18:30) & small boutiques first, then loop back via Chapel Bridge & Schwanenplatz for golden-hour photos and late-night Thursday shops (20:00–21:00). Most shops close Sundays.",
         miniMap: {
           stops: [
-            { badge: "H", name: "Appartements Hofquartier (Start & End)", note: "Lucerne 6006 · Start SW toward Löwenplatz", coords: [47.0558, 8.3133], isBase: true },
-            { badge: "1", name: "1. Hertensteinstrasse", note: "Pedestrian shopping street (~4 min from Hofquartier)", coords: [47.0540, 8.3080] },
-            { badge: "2", name: "2. Weggisgasse", note: "Schweizer Heimatwerk & Old Town shops", coords: [47.0531, 8.3061] },
-            { badge: "3", name: "3. Hirschenplatz (Victorinox)", note: "Victorinox Flagship No. 12 — closes 18:30 Thu", coords: [47.0522, 8.3046] },
-            { badge: "4", name: "4. Weinmarkt", note: "Painted fresco square & small boutiques", coords: [47.0521, 8.3037] },
-            { badge: "5", name: "5. Kornmarkt", note: "Old Town Hall & Reuss riverfront", coords: [47.0518, 8.3054] },
-            { badge: "6", name: "6. Kapellgasse & Kapellplatz", note: "Souvenir shops & Chapel Bridge", coords: [47.0522, 8.3075] },
-            { badge: "7", name: "7. Schwanenplatz", note: "Lakefront shops → 7 min back to Hofquartier", coords: [47.0533, 8.3097] }
+            { badge: "H", name: "Appartements Hofquartier (Dreilindenstrasse 9)", note: "Lucerne 6006 · Start SW toward Hertensteinstrasse", coords: [47.0565, 8.3134], isBase: true },
+            { badge: "1", name: "1. Hertensteinstrasse", note: "Pedestrian shopping street (~4 min from Hofquartier)", coords: [47.0548, 8.3088] },
+            { badge: "2", name: "2. Weggisgasse", note: "Schweizer Heimatwerk & Old Town shops", coords: [47.0535, 8.3064] },
+            { badge: "3", name: "3. Hirschenplatz (Victorinox)", note: "Victorinox Flagship No. 12 — closes 18:30 Thu", coords: [47.0534, 8.3044] },
+            { badge: "4", name: "4. Weinmarkt", note: "Painted fresco square & small boutiques", coords: [47.0531, 8.3036] },
+            { badge: "5", name: "5. Kornmarkt", note: "Old Town Hall & Reuss riverfront", coords: [47.0525, 8.3049] },
+            { badge: "6", name: "6. Kapellgasse & Kapellplatz", note: "Souvenir shops & Chapel Bridge", coords: [47.0524, 8.3073] },
+            { badge: "7", name: "7. Schwanenplatz", note: "Lakefront shops → 7 min back to Hofquartier", coords: [47.0536, 8.3086] }
           ],
-          googleMapsWalkUrl: "https://www.google.com/maps/dir/Appartements+Hofquartier,+Lucerne/Hertensteinstrasse,+Lucerne/Weggisgasse,+Lucerne/Victorinox+Store+Lucerne,+Hirschenplatz+12/Weinmarkt,+Lucerne/Kornmarkt,+Lucerne/Kapellgasse,+Lucerne/Schwanenplatz,+Lucerne/Appartements+Hofquartier,+Lucerne/?travelmode=walking"
+          googleMapsWalkUrl: "https://www.google.com/maps/dir/?api=1&origin=Dreilindenstrasse+9,+6006+Luzern,+Switzerland&destination=Dreilindenstrasse+9,+6006+Luzern,+Switzerland&waypoints=Hertensteinstrasse+30,+6004+Luzern|Weggisgasse+20,+6004+Luzern|Hirschenplatz+12,+6004+Luzern|Weinmarkt,+6004+Luzern|Kornmarkt,+6004+Luzern|Kapellgasse+14,+6004+Luzern|Schwanenplatz,+6004+Luzern&travelmode=walking"
         }
       }
     },
